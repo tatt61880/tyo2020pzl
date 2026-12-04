@@ -1849,7 +1849,7 @@
         id = Number(digits);
         i = end;
       } else {
-        throw new Error(`${i + 1}文字目(${char})が想定外です。`);
+        throw new Error(`${i + 1}文字目（${char}）が想定外です。`);
       }
       moves.push({ id, position: start + 1 });
     }

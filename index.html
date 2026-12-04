@@ -49,12 +49,14 @@
       <div id="right">
         <!-- セーブデータ -->
         <div class="round savedata" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedata')" class="round savedata-category" aria-controls="savedata" aria-expanded="false">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedata')" class="round savedata-category"
+            aria-controls="savedata" aria-expanded="false">
             <span id="savedataTitle">セーブデータ</span>
           </button>
           <div id="savedata" style="display: none; clear: both;">
             <div class="round savedata-sub">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr')" class="round savedata-category" aria-controls="savedataStr" aria-expanded="false">
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr')" class="round savedata-category"
+                aria-controls="savedataStr" aria-expanded="false">
                 <span id="savedataStrTitle">テキストエリア</span>
               </button>
               <div id="savedataStr" style="display: none; clear: both;">
@@ -97,7 +99,8 @@
               </label>
             </div>
             <div class="history-playback" role="group" aria-label="手順の再生">
-              <button type="button" class="playback-button" id="buttonHistoryStart" aria-label="先頭に戻す" title="先頭に戻す" disabled>
+              <button type="button" class="playback-button" id="buttonHistoryStart" aria-label="先頭に戻す" title="先頭に戻す"
+                disabled>
                 <svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true">
                   <circle id="playback-face" r="28" fill="lightgreen" stroke="green" stroke-width="4" />
                   <g id="playback-jump" fill="green">
@@ -116,8 +119,10 @@
                   </g>
                 </svg>
               </button>
-              <input type="range" class="history-seek" id="historySeek" min="0" max="0" value="0" aria-label="再生位置" title="再生位置" disabled>
-              <button type="button" class="playback-button" id="buttonHistoryEnd" aria-label="最後に進める" title="最後に進める" disabled>
+              <input type="range" class="history-seek" id="historySeek" min="0" max="0" value="0" aria-label="再生位置"
+                title="再生位置" disabled>
+              <button type="button" class="playback-button" id="buttonHistoryEnd" aria-label="最後に進める" title="最後に進める"
+                disabled>
                 <svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true">
                   <use href="#playback-face" />
                   <use href="#playback-jump" transform="scale(-1 1)" />
@@ -125,7 +130,8 @@
               </button>
             </div>
             <div class="round savedata-sub">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata')" class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata')"
+                class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
                 <span id="usageForSavedataTitle">セーブデータの使い方</span>
               </button>
               <div id="usageForSavedata" style="display: none; clear: both;">
@@ -148,12 +154,14 @@
 
         <!-- オプション -->
         <div class="round option" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('option')" class="round option-category" aria-controls="option" aria-expanded="false">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('option')" class="round option-category"
+            aria-controls="option" aria-expanded="false">
             <span id="optionTitle">オプション</span>
           </button>
           <div id="option" style="display: none; clear: both;">
             <div class="round option-sub">
-              <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('HueCircle')" class="round option-category" aria-controls="HueCircle" aria-expanded="false">
+              <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('HueCircle')"
+                class="round option-category" aria-controls="HueCircle" aria-expanded="false">
                 <span id="HueCircleTitle">色</span>
               </button>
               <div id="HueCircle" style="display: none; clear: both;">
@@ -167,7 +175,8 @@
             </div>
 
             <div class="round option-sub">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('pattern')" class="round option-category" aria-controls="pattern" aria-expanded="false">
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('pattern')" class="round option-category"
+                aria-controls="pattern" aria-expanded="false">
                 <span id="patternTitle">模様</span>
               </button>
               <div id="pattern" style="display: none; clear: both;">
@@ -252,7 +261,8 @@
             </div>
 
             <div class="round option-sub">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('otherOptions')" class="round option-category" aria-controls="otherOptions" aria-expanded="false">
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('otherOptions')" class="round option-category"
+                aria-controls="otherOptions" aria-expanded="false">
                 <span id="otherOptionsTitle">その他</span>
               </button>
               <div id="otherOptions" style="display: none; clear: both;">
@@ -309,7 +319,8 @@
 
         <!-- ランダム動作 -->
         <div class="round option" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('random')" class="round option-category" aria-controls="random" aria-expanded="false">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('random')" class="round option-category"
+            aria-controls="random" aria-expanded="false">
             <span id="randomTitle">ランダム動作</span>
           </button>
           <div id="random" style="display: none; clear: both; text-align: center;">
@@ -322,7 +333,8 @@
 
         <!-- レベル -->
         <div class="round level" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('levelSelect')" class="round level-category" aria-controls="levelSelect" aria-expanded="false">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('levelSelect')" class="round level-category"
+            aria-controls="levelSelect" aria-expanded="false">
             <span id="levelSelectTitle">レベル</span>
           </button>
           <div id="levelSelect" style="display: none; clear: both; padding-bottom: 5px">
@@ -450,7 +462,7 @@
             <img src="./images/tatt61880.png" alt="（Tattアイコン）">
           </td>
           <td>
-            たっと（Tatt） <a href="https://twitter.com/tatt61880">@tatt61880</a>
+            たっと（Tatt）: <a href="https://twitter.com/tatt61880">@tatt61880</a>
           </td>
         </tr>
       </table>
@@ -460,7 +472,7 @@
         不具合を発見された場合は、報告していただけると幸いです。よろしくお願いします。<br>
         要望がある場合も是非。<br>
         Twitterで気軽にリプライしていただいて構いません。<br>
-        ちなみに、ハッシュタグは<a href="https://twitter.com/search?q=%23tyo2020pzl">#tyo2020pzl</a>に決定しました（よんますさん、ありがとうございます）。
+        ちなみに、ハッシュタグは <a href="https://twitter.com/search?q=%23tyo2020pzl">#tyo2020pzl</a> に決定しました。よんますさん、提案ありがとうございます。
       </p>
       <h3>改善したい内容</h3>
       <ul>
@@ -485,21 +497,28 @@
       <p>
         沢山遊んでくださり、ありがとうございます！<br>
         2026/12/04現在、ノーマルモードの最短手数は83手です。<br>
-        以下の手順のURLは、ページが読み込まれた直後は完成形になっています。セーブデータのUndo機能を使うことで、巻き戻しながら手順を確認できます。
+        以下の手順のURLは、ページが読み込まれた直後は完成形になっています。<br>
+        セーブデータの再生機能で手順を確認できます。
       </p>
       <ul>
         <li> <a
-            href="./index.html?level=12&amp;s=45312EHJF8KHJF8766666110111C9EED88HECK072B8FEJHLKA77AHEHE9JI8DCIFH1HF8798C0FD90A7GGDC">85手の手順</a>（<a href="https://twitter.com/moririncross/status/736372984089182208">@moririncross</a>さんの解法） </li>
+            href="./index.html?level=12&amp;s=45312EHJF8KHJF8766666110111C9EED88HECK072B8FEJHLKA77AHEHE9JI8DCIFH1HF8798C0FD90A7GGDC">85手の手順</a>（<a
+            href="https://twitter.com/moririncross/status/736372984089182208">@moririncross</a>さんの解法） </li>
         <li> <a
-            href="./index.html?level=12&amp;s=15275HJF8KHJFD822650111155555ADD6DBFG8F7I8GFI0KLLAB77EFEEJJ8D9IDA8E9HEAIC9111D8ED7GDC">85手の手順</a>（<a href="https://twitter.com/hiiro_157/status/736351646997827584">@hiiro_157</a>さんの解法） </li>
+            href="./index.html?level=12&amp;s=15275HJF8KHJFD822650111155555ADD6DBFG8F7I8GFI0KLLAB77EFEEJJ8D9IDA8E9HEAIC9111D8ED7GDC">85手の手順</a>（<a
+            href="https://twitter.com/hiiro_157/status/736351646997827584">@hiiro_157</a>さんの解法） </li>
         <li> <a
-            href="./index.html?level=12&amp;s=4164270KHJF8EIGD56666611111117ADFI01911G8IBF9FEHGC6DB666CL9CJ8D7FIFFAJKD9HD8DAFDBGGDC">85手の手順</a>（<a href="https://twitter.com/melqtva/status/737091682437472256">@melqtva</a>さんの解法） </li>
+            href="./index.html?level=12&amp;s=4164270KHJF8EIGD56666611111117ADFI01911G8IBF9FEHGC6DB666CL9CJ8D7FIFFAJKD9HD8DAFDBGGDC">85手の手順</a>（<a
+            href="https://twitter.com/melqtva/status/737091682437472256">@melqtva</a>さんの解法） </li>
         <li> <a
-            href="./index.html?level=12&amp;s=EHGDBFC60H37C79C420165666F6C6F0F801GD80BEAA77CFC9C9EFEDGFFFCECD891J1H1H191AFHIAFB01">83手の手順</a>（ChatGPT 6 Pro の解法） </li>
+            href="./index.html?level=12&amp;s=EHGDBFC60H37C79C420165666F6C6F0F801GD80BEAA77CFC9C9EFEDGFFFCECD891J1H1H191AFHIAFB01">83手の手順</a>（ChatGPT
+          6 Pro の解法） </li>
         <li> <a
-            href="./index.html?level=12&amp;s=H53EIB5131GDEE37F759EC446E05GF57957HD5G78G6BF1J87128J22E79EDEI9CDAC97FHEC7F89EGH9EA">83手の手順</a>（ChatGPT 6.2 Astra の解法） </li>
+            href="./index.html?level=12&amp;s=H53EIB5131GDEE37F759EC446E05GF57957HD5G78G6BF1J87128J22E79EDEI9CDAC97FHEC7F89EGH9EA">83手の手順</a>（ChatGPT
+          6.2 Astra の解法） </li>
         <li> <a
-            href="./index.html?level=12&amp;s=131E45543G9J9BH8HB74GD648780007IH64GHF64EDB6CDD0BF1A1J8HGEBADH9EHDA7HEB89EADAGJE6AA">83手の手順</a>（Claude Opus 5.5 の解法） </li>
+            href="./index.html?level=12&amp;s=131E45543G9J9BH8HB74GD648780007IH64GHF64EDB6CDD0BF1A1J8HGEBADH9EHDA7HEB89EADAGJE6AA">83手の手順</a>（Claude
+          Opus 5.5 の解法） </li>
       </ul>
 
       <h3>いろんな模様</h3>
@@ -520,7 +539,8 @@
             href="./index.html?level=18&amp;s=AAAAAAAAHIIIIAHJJJBGJKCGIDGEEEEEG8988H9A9999H9B9AAAAAAAGA9AAA0BAAAAAAJFFJ3334EE4EH4DH3DGH5B4F5EDFD7988886D6D5DCCFIH112EDH0BDDDCDCDQBCCCCBCCCCCSBCCCCCCVQAEFFFEAFMJWPEALIEAFIJDSGNAEGGGAEDTBHE0HH0III0MKGE0FKE0JMCJCEHHDDLBKNCENDGGGDIPE1WELKJVE0TT989DFEE45EFEDLN33AKKLSIJLDEBBLDE9AAABA8LJ3BA24329EUC3DHAMTQYQ56EFNCNEMLILMMMMLLMV62IC8EYWZc66QfNbPbVcWZXXXeWcQQOXBNJUOXXKXXbKKXDDQ2333V2D6FI34AG5586D6364MFACMUNJ69DMSWNOWNWKRVL7PTKPLUNUOUONUWQVEMULSIAAAHGHLOMGROFFGGHGHGHGHHIKIKOIGJEBJGIIHIPLMPH1EFT0EFFQFGGGKHKIHJ000012DBBBDLBKDLGIKFMLFFKDKNGHFIADNBDBPHK997BE676AM97BMEEGLDGLFMJCFJEFJFJDEDLIHDJL97D7879K9CMFJEICEDC2B54E338CFFDBHCL000FH10K2CGJHFC1GF64CMEOLHEGG0C00484EM444K4B1IGGKJK1315448C8HE9B932F50OQ4NERQ85G5EO3P3OKMSQMNJCC7780C111DCDHKLGCHJHELKLIJIKDKKC9BBBBBBJJKEGKDJDK67ED9F99KHKH99HKDMMDMDEIFC7BBBB9BJKGBDBCGGGCI999JECDC9AH5009MC99999FLNLDNCEEFFMBKIGE7LCBCCC8888BIIDJCCEIDDC88IIKHHJIKCHJIEJIKEHEKEEEC1ABBBBB9FFHHHHDIJHBJFKFF0HGKLIIILMI2222HKKJLGIMCB3ABBB1AKHLIIJG1F1111EGJ100JKFDEKFEIF">Level18</a>
         </li>
         <li> <a
-            href="./index.html?level=20&amp;s=9XJJJNRVTPLI9KOSWUQMHKOROLI91IEDEFFFFFFAAAAAAIKJJJJIJ011111113NOOOOO8999997OPOO3NTT6NUTS45TUTNOO56766Oc6ARWNNN6ATe0005QRQP555QYZYN6RWO006RXVjJ5QPQWJcJhN0222003001P1P1P10AQZYN0889VaM00MMMVL0T0S0dfjlOhOY2333XXXXQUTOeQNbRRRRRQQQQQQYR7777OOnMRckVOMXXTX5555555M7Pm898888WBLNAAASW8A8TOWAQSBBBBBBQafbgSOXAhPP5hhOPajchkkjjikik2l22NVdkO3OWlPVdbdh4OQR8aWIBCCCCCCCCBCCCBCBCBOO333333WWO4QQOAAWd2PAPMeXp3hQZRbLo8iRoCTcehVQY9afkml2QZbd3RbkflicVLk8lRnEDDTdaVQY9hd3333HVGGVGGcUUUAAAALYk9TpQZoGGGGGGGlllHAAGHITHALXb9SmQZlTJVVVVHHHHHHO1SIIIIIHII1QYTUUUU72Q2S2S2Sdfedd4444448ZYk788cqhXgXbXlGGFcp7ihZjkVbg8Xi333333ESRRRdA99KUS8QfOaeTUTcdEdRSSSS1NZHHHGIGH2NLN44444444qqdffhrkTgYQdTTTTogtkUjdTFSRFFRRcEDDfiUl43333333a44bj34355NNogFUD3333STSUog77hgAhaIIH9PVUUUALKLAAPHnJAABABAKKKBIHIIEEEEEEDRRRE2ELljdHP77AOelcbHhF77777GnjbdkdplImV444444p3333433TIdccjkgbkqbGGUiiFFFFjG2sWqFGGGFGnGjmFFFFoFppGGFFFHk44X4H444mj333333sjW6WMeccqcVhqpVVEEjtqEkroEkWiggjijRBBBCDSDABB2DBBBDDDEFFeSSSGFGGCIkhdWUUUQWWCCCQCUdCZWfDBBVWWCXZBCDWCghTShhhkUeYcCbCSTWTTTUBASBFAAABSQBDAGGGRGGCCCCCCPZXOfXNOiicaHSfKSRJTYRJdJ66KdTZTdabddaK76LK7ddK766LLdbdecbZeSaTeK0gKJ63333bciehbeZc2II11aXbJRRK660fUWQR9aJ0ePWcRWXbcSdbadQXZcdZaZYUU">Level20（完成形?）</a>（TokusiNさんが作成）</li>
+            href="./index.html?level=20&amp;s=9XJJJNRVTPLI9KOSWUQMHKOROLI91IEDEFFFFFFAAAAAAIKJJJJIJ011111113NOOOOO8999997OPOO3NTT6NUTS45TUTNOO56766Oc6ARWNNN6ATe0005QRQP555QYZYN6RWO006RXVjJ5QPQWJcJhN0222003001P1P1P10AQZYN0889VaM00MMMVL0T0S0dfjlOhOY2333XXXXQUTOeQNbRRRRRQQQQQQYR7777OOnMRckVOMXXTX5555555M7Pm898888WBLNAAASW8A8TOWAQSBBBBBBQafbgSOXAhPP5hhOPajchkkjjikik2l22NVdkO3OWlPVdbdh4OQR8aWIBCCCCCCCCBCCCBCBCBOO333333WWO4QQOAAWd2PAPMeXp3hQZRbLo8iRoCTcehVQY9afkml2QZbd3RbkflicVLk8lRnEDDTdaVQY9hd3333HVGGVGGcUUUAAAALYk9TpQZoGGGGGGGlllHAAGHITHALXb9SmQZlTJVVVVHHHHHHO1SIIIIIHII1QYTUUUU72Q2S2S2Sdfedd4444448ZYk788cqhXgXbXlGGFcp7ihZjkVbg8Xi333333ESRRRdA99KUS8QfOaeTUTcdEdRSSSS1NZHHHGIGH2NLN44444444qqdffhrkTgYQdTTTTogtkUjdTFSRFFRRcEDDfiUl43333333a44bj34355NNogFUD3333STSUog77hgAhaIIH9PVUUUALKLAAPHnJAABABAKKKBIHIIEEEEEEDRRRE2ELljdHP77AOelcbHhF77777GnjbdkdplImV444444p3333433TIdccjkgbkqbGGUiiFFFFjG2sWqFGGGFGnGjmFFFFoFppGGFFFHk44X4H444mj333333sjW6WMeccqcVhqpVVEEjtqEkroEkWiggjijRBBBCDSDABB2DBBBDDDEFFeSSSGFGGCIkhdWUUUQWWCCCQCUdCZWfDBBVWWCXZBCDWCghTShhhkUeYcCbCSTWTTTUBASBFAAABSQBDAGGGRGGCCCCCCPZXOfXNOiicaHSfKSRJTYRJdJ66KdTZTdabddaK76LK7ddK766LLdbdecbZeSaTeK0gKJ63333bciehbeZc2II11aXbJRRK660fUWQR9aJ0ePWcRWXbcSdbadQXZcdZaZYUU">Level20（完成形?）</a>（TokusiNさんが作成）
+        </li>
         <li> <a
             href="./index.html?level=12&amp;s=122201111CC5BGJE1112CF1FC52F0J1KCO1OCN1H111112C5EE2E0NBP1QLOCR1K122222230CCRDU1P">Level12規則的な並び</a>
         </li>
