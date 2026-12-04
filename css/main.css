@@ -80,7 +80,6 @@ div.savedata {
 }
 
 button.savedata-category {
-  padding: 0 5px;
   font-weight: bold;
   color: #245a8d;
   background-color: #dbeafe;
@@ -156,7 +155,6 @@ div.option-sub {
 }
 
 button.option-category {
-  padding: 0 5px;
   font-weight: bold;
   color: #245a8d;
   background-color: #d8e8f7;
@@ -185,7 +183,6 @@ div.level {
 }
 
 button.level-category {
-  padding: 0 5px;
   font-weight: bold;
   color: #245a8d;
   background-color: #dbe7f5;
@@ -235,6 +232,7 @@ button.round {
   display: block;
   width: calc(100% - 10px);
   min-height: 36px;
+  padding: 0 5px 0 10px;
   margin: 3px 5px;
   text-align: left;
   cursor: pointer;
@@ -243,6 +241,28 @@ button.round {
 
 button.round span {
   margin: 0;
+}
+
+button[aria-expanded] > span::before {
+  display: inline-block;
+  height: 14px;
+  aspect-ratio: cos(30deg);
+  margin-right: 6px;
+  vertical-align: -1px;
+  forced-color-adjust: preserve-parent-color;
+  content: "";
+  background-color: currentcolor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+button[aria-expanded="true"] > span::before {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button[aria-expanded] > span::before {
+    transition: transform 150ms ease;
+  }
 }
 
 #left {
