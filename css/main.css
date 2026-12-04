@@ -104,6 +104,9 @@ input[type="button"].savedata {
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safariでの長押しによる文字選択を防ぐ */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .history-button {
@@ -116,7 +119,6 @@ input[type="button"].savedata {
   color: #456581;
   touch-action: none;
   cursor: pointer;
-  user-select: none;
   background: transparent;
   border: none;
 }
