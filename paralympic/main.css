@@ -121,3 +121,8 @@ canvas {
   font-size: 1.3rem;
   font-weight: bold;
 }
+
+.option-polygon input.is-held {
+  filter: brightness(0.94);
+  transform: translateY(1px);
+}

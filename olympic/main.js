@@ -71,8 +71,8 @@
     elemDec = document.getElementById('button-dec');
     elemInc = document.getElementById('button-inc');
 
-    elemDec.addEventListener('click', decNum, false);
-    elemInc.addEventListener('click', incNum, false);
+    window.initEmblemStepButton(elemDec, decNum);
+    window.initEmblemStepButton(elemInc, incNum);
 
     update();
   };
@@ -449,8 +449,7 @@
     }
   }
 
-  function incNum(event) {
-    event.preventDefault(); // iOSで連続でボタンを押しているとダブルクリック判定されて画面が移動してしまったりするので。
+  function incNum() {
     showElem(elemDec);
     if (num < numMax) {
       num += numDiff;
@@ -461,8 +460,7 @@
     }
   }
 
-  function decNum(event) {
-    event.preventDefault(); // iOSで連続でボタンを押しているとダブルクリック判定されて画面が移動してしまったりするので。
+  function decNum() {
     showElem(elemInc);
     if (num > numMin) {
       num -= numDiff;
