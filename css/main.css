@@ -172,6 +172,11 @@ input[type="button"].option {
   border-radius: 12px;
 }
 
+/* stylelint-disable-next-line selector-id-pattern -- 既存の「1手動かす」ボタンの ID */
+#buttonRandom {
+  touch-action: none;
+}
+
 hr.savedata,
 hr.option {
   border: none;

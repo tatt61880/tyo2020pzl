@@ -74,7 +74,7 @@
 
     buttonDefaultColor: { click: onButtonClickDefaultColor },
     buttonResetShape: { click: onButtonClickResetShape },
-    buttonRandom: { click: onButtonClickRandom },
+    buttonRandom: {},
     buttonRandomInterval: { click: onButtonClickRandomInterval },
     buttonRandomIntervalStop: { click: onButtonClickRandomIntervalStop },
     rangeRandom: { change: oninputRange, input: oninputRange },
@@ -134,7 +134,7 @@
 
       elems[elemId] = elem;
     }
-    initHistoryControls();
+    initRepeatControls();
 
     const myFile = document.getElementById('myFile');
     // 画像ファイル選択時の処理です。
@@ -590,10 +590,15 @@
     }
   }
 
-  function initHistoryControls() {
+  function initRepeatControls() {
     const repeatIntervalMs = 140;
-    const { buttonUndo, buttonRedo } = elems;
+    const { buttonUndo, buttonRedo, buttonRandom } = elems;
     let held = null;
+
+    function stepButton(button) {
+      if (button === buttonRandom) moveRandom();
+      else stepHistory(button);
+    }
 
     function stopRepeat() {
       if (!held) return;
@@ -614,7 +619,7 @@
       step();
 
       function step() {
-        stepHistory(button);
+        stepButton(button);
         if (button.disabled) stopRepeat();
       }
     }
@@ -626,16 +631,17 @@
       },
       true
     );
-    for (const button of [buttonUndo, buttonRedo]) {
+    for (const button of [buttonUndo, buttonRedo, buttonRandom]) {
       button.addEventListener('pointerdown', (event) => {
         if (!event.isPrimary || event.button !== 0) return;
         event.preventDefault();
+        if (button === buttonRandom) button.focus({ preventScroll: true });
         button.setPointerCapture(event.pointerId);
         startRepeat(button, event);
       });
       // ポインターは押した時点で処理済み。キーボードや支援技術からのクリックも受け付ける。
       button.addEventListener('click', (event) => {
-        if (event.detail === 0) stepHistory(button);
+        if (event.detail === 0) stepButton(button);
       });
     }
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
@@ -668,6 +674,10 @@
         button = buttonUndo;
       } else if (key === 'y' || key === 'arrowright') {
         button = buttonRedo;
+      } else if (
+        event.target === buttonRandom && (key === ' ' || key === 'enter')
+      ) {
+        button = buttonRandom;
       } else {
         return;
       }
@@ -680,6 +690,7 @@
       if (key === held?.key) stopRepeat();
     });
     document.addEventListener('focusin', stopRepeat);
+    buttonRandom.addEventListener('blur', stopRepeat);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopRepeat();
     });
@@ -1783,11 +1794,6 @@
       clearInterval(timerRandom);
       setTimerRandom();
     }
-  }
-
-  function onButtonClickRandom(event) {
-    event.preventDefault();
-    moveRandom();
   }
 
   function parseSavedata(dataStr) {
