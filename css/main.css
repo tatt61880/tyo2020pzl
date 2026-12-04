@@ -223,7 +223,7 @@ input[type="button"].savedata {
   opacity: 0.45;
 }
 
-:is(button.round, input[type="button"]):enabled:is(:active, .is-held),
+:is(button.round, button.level-open, input[type="button"]):enabled:is(:active, .is-held),
 a.twitter-share-button:is(:active, .is-held) {
   filter: brightness(0.9) url("#button-press-offset");
 }
@@ -260,7 +260,8 @@ button.option-category {
   background-color: #d8e8f7;
 }
 
-input[type="button"].option {
+input[type="button"].option,
+button.level-open {
   height: 48px;
   padding: 0 10px;
   margin: 15px 5px;
@@ -290,6 +291,11 @@ div.level {
 button.level-category {
   font-weight: bold;
   color: #245a8d;
+  background-color: #dbe7f5;
+}
+
+button.level-open {
+  margin: 5px 10px;
   background-color: #dbe7f5;
 }
 

@@ -27,7 +27,7 @@
     </filter>
   </svg>
   <div id="contents">
-    <form>
+    <div>
       <div id="left">
         <h1 id="upperTitle">東京オリンピック2020・エンブレム・パズル</h1>
         <div id="divTargetCanvas" style="display: none;">
@@ -323,12 +323,10 @@
             <span id="levelSelectTitle">レベル</span>
           </button>
           <div id="levelSelect" style="display: none; clear: both; padding-bottom: 5px">
-            <p>
-              <strong style="color: #F00;">【注意事項】</strong>レベルを変更するとページを再読み込みします。初期化されるのでご注意ください。
-            </p>
-            <label for="radioButtonModeEasy">
-              <input type="radio" name="radioButtonLevel" id="radioButtonModeEasy">レベル6 (イージーモード)
-            </label>
+            <p>現在のレベルは<output id="currentLevel">12</output>です。選んだレベルは別タブで開きます。</p>
+            <form action="./index.html" method="get" target="_blank" rel="noopener">
+              <button type="submit" class="level-open" name="level" value="6">レベル6 (イージーモード)</button>
+            </form>
             <table
               style="margin-left: auto; margin-right: auto; border: 1px solid #ddf; border-collapse: collapse; background-color: white;">
               <tr>
@@ -344,9 +342,9 @@
                 </td>
               </tr>
             </table>
-            <label for="radioButtonModeNormal">
-              <input type="radio" name="radioButtonLevel" id="radioButtonModeNormal" checked>レベル12 (ノーマルモード)
-            </label>
+            <form action="./index.html" method="get" target="_blank" rel="noopener">
+              <button type="submit" class="level-open" name="level" value="12">レベル12 (ノーマルモード)</button>
+            </form>
             <table
               style="margin-left: auto; margin-right: auto; border: 1px solid #ddf; border-collapse: collapse; background-color: white;">
               <tr>
@@ -362,9 +360,9 @@
                 </td>
               </tr>
             </table>
-            <div style="margin: 0px 15px">
+            <form action="./index.html" method="get" target="_blank" rel="noopener" style="margin: 0px 15px">
               完成状態が定義されているのは「レベル6 (イージーモード)」と「レベル12 (ノーマルモード)」のみですが、他のレベルでも遊べます。
-              <select id="selectLevel">
+              <select id="selectLevel" name="level" aria-label="開くレベル">
                 <option value="6">レベル6</option>
                 <option value="8">レベル8</option>
                 <option value="10">レベル10</option>
@@ -379,11 +377,12 @@
                 <option value="28">レベル28</option>
                 <option value="30">レベル30</option>
               </select>
-            </div>
+              <button type="submit" class="level-open">別タブで開く</button>
+            </form>
           </div>
         </div>
       </div>
-    </form>
+    </div>
 
     <div id="bottom" style="clear: both;">
       <h2>概要</h2>

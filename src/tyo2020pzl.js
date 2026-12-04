@@ -87,9 +87,6 @@
     buttonRandomIntervalStop: { click: onButtonClickRandomIntervalStop },
     rangeRandom: { change: oninputRange, input: oninputRange },
 
-    radioButtonModeEasy: { change: onRadioButtonChangeLevel },
-    radioButtonModeNormal: { change: onRadioButtonChangeLevel },
-
     canvasForColor: {},
   };
 
@@ -135,7 +132,7 @@
   function updateButtonPressed(event) {
     if (!event.isPrimary || event.pointerType === 'mouse') return;
     const button = event.target.closest?.(
-      'button.round, button.playback-button, input[type="button"], input[type="file"], a.twitter-share-button'
+      'button.round, button.playback-button, button.level-open, input[type="button"], input[type="file"], a.twitter-share-button'
     );
     button?.classList.toggle('is-held', event.type === 'pointerdown' && event.button === 0);
   }
@@ -280,15 +277,9 @@
       numChanged();
 
       document.getElementById('finish').style.display = 'none';
-      document.getElementById('radioButtonModeEasy').checked = num === 6;
-      document.getElementById('radioButtonModeNormal').checked = num === 12;
+      document.getElementById('currentLevel').value = String(num);
 
       const selectLevel = document.getElementById('selectLevel');
-      selectLevel.onchange = function () {
-        const selectedItem = this.options[this.selectedIndex];
-        num = Number(selectedItem.value);
-        numChanged();
-      };
       if (
         ![...selectLevel.options].some((option) => Number(option.value) === num)
       ) {
@@ -2025,17 +2016,6 @@
       elem.checked = false;
     }
     onOptionShapeChanged();
-  }
-
-  // ======================================================================
-  // レベル
-  function onRadioButtonChangeLevel() {
-    if (document.getElementById('radioButtonModeNormal').checked) {
-      num = 12;
-    } else if (document.getElementById('radioButtonModeEasy').checked) {
-      num = 6;
-    }
-    numChanged();
   }
 
   // ======================================================================
