@@ -53,14 +53,15 @@
             <span id="savedataTitle">セーブデータ</span>
           </button>
           <div id="savedata" style="display: none; clear: both;">
-            <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr')" class="round savedata-category" aria-controls="savedataStr" aria-expanded="false">
-              <span id="savedataStrTitle">テキストエリア</span>
-            </button>
-            <div id="savedataStr" style="display: none; clear: both;">
-              <textarea id="textareaSavedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
-                style="width: 98%; margin: 5px 1%; border: 1px solid #b0d4e5"></textarea>
-              <input type="button" class="savedata" value="Load" id="buttonLoad">
-              <hr class="savedata">
+            <div class="round savedata-sub">
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr')" class="round savedata-category" aria-controls="savedataStr" aria-expanded="false">
+                <span id="savedataStrTitle">テキストエリア</span>
+              </button>
+              <div id="savedataStr" style="display: none; clear: both;">
+                <textarea id="textareaSavedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
+                  style="width: 98%; margin: 5px 1%; border: 1px solid #b0d4e5"></textarea>
+                <input type="button" class="savedata" value="Load" id="buttonLoad">
+              </div>
             </div>
             <div class="savedata-controls">
               <button type="button" class="history-button" id="buttonUndo" aria-keyshortcuts="Z ArrowLeft" disabled>
@@ -123,22 +124,24 @@
                 </svg>
               </button>
             </div>
-            <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata')" class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
-              <span id="usageForSavedataTitle">セーブデータの使い方</span>
-            </button>
-            <div id="usageForSavedata" style="display: none; clear: both;">
-              <ul>
-                <li>テキストエリア内の文字列がセーブデータです。適宜更新されます。通常は1文字が1手に相当します。括弧で囲まれた数字も1手です。</li>
-                <li>【Load】セーブデータを読み込みます。</li>
-                <li>【1手戻す（Undo）】1手前の状態に戻します。読み込んだセーブデータも巻き戻せます。</li>
-                <li>【1手進める（Redo）】Undoで戻した操作を1手やり直します。新しい手を動かすと、戻した先の履歴は消えます。</li>
-                <li>【再生】現在の位置から手順を再生します。最後まで進んでいるときは先頭から再生します。再生中にもう一度押すと一時停止します。</li>
-                <li>左端のボタンで先頭に戻し、右端のボタンで最後に進めます。途中の手に移動するには再生位置のスライダーを使います。</li>
-                <li>Load・Undo・Redoを行うと、自動のランダム動作は停止します。</li>
-                <li>【おまけ機能】 半角のピリオド「.」でランダムな手が使えます。</li>
-                <li>【ショートカットキー】Z または ← で1手戻し、Y または → で1手進めます。ボタンもキーも長押しで繰り返せます。</li>
-                <li>テキストエリアを開いたままでも、入力欄からフォーカスを外すとショートカットキーが使えます。</li>
-              </ul>
+            <div class="round savedata-sub">
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata')" class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
+                <span id="usageForSavedataTitle">セーブデータの使い方</span>
+              </button>
+              <div id="usageForSavedata" style="display: none; clear: both;">
+                <ul>
+                  <li>テキストエリア内の文字列がセーブデータです。適宜更新されます。通常は1文字が1手に相当します。括弧で囲まれた数字も1手です。</li>
+                  <li>【Load】セーブデータを読み込みます。</li>
+                  <li>【1手戻す（Undo）】1手前の状態に戻します。読み込んだセーブデータも巻き戻せます。</li>
+                  <li>【1手進める（Redo）】Undoで戻した操作を1手やり直します。新しい手を動かすと、戻した先の履歴は消えます。</li>
+                  <li>【再生】現在の位置から手順を再生します。最後まで進んでいるときは先頭から再生します。再生中にもう一度押すと一時停止します。</li>
+                  <li>左端のボタンで先頭に戻し、右端のボタンで最後に進めます。途中の手に移動するには再生位置のスライダーを使います。</li>
+                  <li>Load・Undo・Redoを行うと、自動のランダム動作は停止します。</li>
+                  <li>【おまけ機能】 半角のピリオド「.」でランダムな手が使えます。</li>
+                  <li>【ショートカットキー】Z または ← で1手戻し、Y または → で1手進めます。ボタンもキーも長押しで繰り返せます。</li>
+                  <li>テキストエリアを開いたままでも、入力欄からフォーカスを外すとショートカットキーが使えます。</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

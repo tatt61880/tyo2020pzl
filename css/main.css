@@ -89,7 +89,7 @@ input[type="button"].savedata {
   display: block;
   height: 48px;
   padding: 0 10px;
-  margin: 0 1% 5px;
+  margin: 0 auto 5px;
   font-size: 130%;
   font-weight: bold;
   color: #245a8d;
@@ -250,6 +250,7 @@ div.option {
   background-color: #f3f8fd;
 }
 
+div.savedata-sub,
 div.option-sub {
   border: 5px solid #d8e8f7;
 }
@@ -278,7 +279,6 @@ button.level-open {
   touch-action: none;
 }
 
-hr.savedata,
 hr.option {
   border: none;
   border-top: dashed 5px #d8e8f7;
