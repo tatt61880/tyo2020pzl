@@ -81,6 +81,19 @@
                   <text class="history-key" y="3" dominant-baseline="middle" text-anchor="middle">Y</text>
                 </svg>
               </button>
+              <label class="history-speed" for="historySpeed">再生速度
+                <select id="historySpeed">
+                  <option value="0.25">x0.25</option>
+                  <option value="0.5">x0.50</option>
+                  <option value="0.75">x0.75</option>
+                  <option value="1" selected>x1.0</option>
+                  <option value="1.5">x1.5</option>
+                  <option value="2">x2.0</option>
+                  <option value="3">x3.0</option>
+                  <option value="5">x5.0</option>
+                  <option value="10">x10.0</option>
+                </select>
+              </label>
             </div>
             <div class="history-playback" role="group" aria-label="手順の再生">
               <button type="button" class="playback-button" id="buttonHistoryStart" aria-label="先頭に戻す" title="先頭に戻す" disabled>

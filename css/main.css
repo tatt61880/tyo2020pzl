@@ -333,6 +333,24 @@ textarea {
   font: inherit;
 }
 
+.history-speed {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 0 auto;
+  color: #205d30;
+  text-align: center;
+}
+
+.history-speed select {
+  min-height: 34px;
+  padding-inline: 6px;
+  font-size: 16px;
+  color: inherit;
+  background-color: white;
+  border: 2px solid green;
+  border-radius: 6px;
+}
+
 button.round {
   display: block;
   width: calc(100% - 10px);

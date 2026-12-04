@@ -73,6 +73,11 @@
       input: (event) => goToHistoryStep(event.currentTarget.valueAsNumber),
     },
     buttonHistoryEnd: { click: () => goToHistoryStep(history.length) },
+    historySpeed: {
+      change: () => {
+        if (playbackTimer !== null) startPlaybackTimer();
+      },
+    },
     textareaSavedata: { focus: () => setHistoryPlaying(false) },
 
     buttonDefaultColor: { click: onButtonClickDefaultColor },
@@ -1948,17 +1953,22 @@
     refreshState();
   }
 
+  function startPlaybackTimer() {
+    clearInterval(playbackTimer);
+    const stepIntervalMs = 280 / Number(elems.historySpeed.value);
+    playbackTimer = setInterval(() => {
+      seekHistory(historyIndex + 1);
+      if (historyIndex === history.length) setHistoryPlaying(false);
+    }, stepIntervalMs);
+  }
+
   function setHistoryPlaying(playing) {
     if (playing === (playbackTimer !== null)) return;
     if (playing) {
       if (history.length === 0) return;
       stopRandom();
       if (historyIndex === history.length) seekHistory(0);
-      const stepIntervalMs = 280;
-      playbackTimer = setInterval(() => {
-        seekHistory(historyIndex + 1);
-        if (historyIndex === history.length) setHistoryPlaying(false);
-      }, stepIntervalMs);
+      startPlaybackTimer();
     } else {
       clearInterval(playbackTimer);
       playbackTimer = null;
