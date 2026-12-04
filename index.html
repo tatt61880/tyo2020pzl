@@ -45,6 +45,14 @@
             <span id="savedataTitle">▼セーブデータ (クリックして開く)</span>
           </button>
           <div id="savedata" style="display: none; clear: both;">
+            <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr', 'テキストエリア')" class="round savedata-category" aria-controls="savedataStr" aria-expanded="false">
+              <span id="savedataStrTitle">▼テキストエリア (クリックして開く)</span>
+            </button>
+            <div id="savedataStr" style="display: none; clear: both;">
+              <textarea id="textareaSavedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
+                style="width: 98%; margin: 5px 1%; border: 1px solid #b0d4e5"></textarea>
+              <input type="button" class="savedata" value="Load" id="buttonLoad">
+            </div>
             <div class="savedata-controls">
               <button type="button" class="history-button" id="buttonUndo" aria-keyshortcuts="Z ArrowLeft" disabled>
                 1手戻す
@@ -64,14 +72,6 @@
                   <text class="history-key" y="3" dominant-baseline="middle" text-anchor="middle">Y</text>
                 </svg>
               </button>
-            </div>
-            <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr', 'テキストエリア')" class="round savedata-category" aria-controls="savedataStr" aria-expanded="false">
-              <span id="savedataStrTitle">▼テキストエリア (クリックして開く)</span>
-            </button>
-            <div id="savedataStr" style="display: none; clear: both;">
-              <textarea id="textareaSavedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
-                style="width: 98%; margin: 5px 1%; border: 1px solid #b0d4e5"></textarea>
-              <input type="button" class="savedata" value="Load" id="buttonLoad">
             </div>
             <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata', 'セーブデータの使い方')" class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
               <span id="usageForSavedataTitle">▼セーブデータの使い方 (クリックして開く)</span>
