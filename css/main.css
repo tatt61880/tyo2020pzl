@@ -130,6 +130,7 @@ input[type="button"].savedata {
   opacity: 0.45;
 }
 
+input[type="button"].savedata:enabled:is(:active, .is-held),
 .history-button:enabled:is(:active, .is-held) svg {
   filter: brightness(0.9);
   transform: translateY(1px);

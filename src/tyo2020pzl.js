@@ -62,7 +62,13 @@
   };
 
   const elems = {
-    buttonLoad: { click: onButtonClickSavedataLoad },
+    buttonLoad: {
+      click: onButtonClickSavedataLoad,
+      pointerdown: updateLoadPressed,
+      pointerup: updateLoadPressed,
+      pointercancel: updateLoadPressed,
+      lostpointercapture: updateLoadPressed,
+    },
     buttonUndo: {},
     buttonRedo: {},
 
@@ -1869,6 +1875,11 @@
 
   // ======================================================================
   // セーブデータ
+  function updateLoadPressed(event) {
+    if (!event.isPrimary || event.pointerType === 'mouse') return;
+    event.currentTarget.classList.toggle('is-held', event.type === 'pointerdown' && event.button === 0);
+  }
+
   function onButtonClickSavedataLoad(event) {
     event.preventDefault();
     loadData(document.getElementById('textareaSavedata').value);
