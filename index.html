@@ -98,15 +98,17 @@
             <span id="optionTitle">オプション</span>
           </button>
           <div id="option" style="display: block; clear: both;">
-            <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('HueCircle')" class="round option-category" aria-controls="HueCircle" aria-expanded="false">
-              <span id="HueCircleTitle">色</span>
-            </button>
-            <div id="HueCircle" style="display: none; clear: both;">
-              <div style="display: block; text-align: center;">
-                <canvas id="canvasForColor" class="color-canvas" height="240" width="240"></canvas>
-              </div>
-              <div style="text-align: center;">
-                <input type="button" class="option" value="色を元に戻す" id="buttonDefaultColor">
+            <div class="round option-sub">
+              <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('HueCircle')" class="round option-category" aria-controls="HueCircle" aria-expanded="false">
+                <span id="HueCircleTitle">色</span>
+              </button>
+              <div id="HueCircle" style="display: none; clear: both;">
+                <div style="display: block; text-align: center;">
+                  <canvas id="canvasForColor" class="color-canvas" height="240" width="240"></canvas>
+                </div>
+                <div style="text-align: center;">
+                  <input type="button" class="option" value="色を元に戻す" id="buttonDefaultColor">
+                </div>
               </div>
             </div>
 
@@ -193,67 +195,74 @@
                   <input type="radio" name="options-shape" value="none" id="options-shape-none">なし
                 </label>
               </div>
-              <hr class="option">
-
-              <div id="targetLocation">
-                <div style="margin: 1px 10px">
-                  完成状態の表示位置
-                </div>
-                <label for="options-target-topLeft">
-                  <input type="radio" name="options-target" value="topLeft" id="options-target-topLeft" checked>左上
-                </label>
-                <label for="options-target-front">
-                  <input type="radio" name="options-target" value="front" id="options-target-front">前面
-                </label>
-                <label for="options-target-back">
-                  <input type="radio" name="options-target" value="back" id="options-target-back">背面
-                </label>
-                <label for="options-target-other">
-                  <input type="radio" name="options-target" value="other" id="options-target-other">上
-                </label>
-                <hr class="option">
-              </div>
-              <div id="coloredProperPieces">
-                <label for="options-coloredProperPieces">
-                  <input type="checkbox" id="options-coloredProperPieces" checked>正しい位置のピースを薄い色で表示
-                </label>
-                <br>
-              </div>
-              <label for="options-showPoints">
-                <input type="checkbox" id="options-showPoints" checked>点
-              </label>
-              <label for="options-showLozenges">
-                <input type="checkbox" id="options-showLozenges" checked>境界線
-              </label>
-              <label for="options-showUnusedPieces">
-                <input type="checkbox" id="options-showUnusedPieces">すべてのピースに模様を表示
-              </label>
-              <br>
-              <label for="options-showIndex">
-                <input type="checkbox" id="options-showIndex">番号
-              </label>
-              <label for="options-showLines">
-                <input type="checkbox" id="options-showLines">隣接ピースの中央を結ぶ線
-              </label>
-              <hr class="option">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('random')" class="round option-category" aria-controls="random" aria-expanded="false">
-                <span id="randomTitle">ランダム動作</span>
-              </button>
-              <div id="random" style="display: none; clear: both; text-align: center;">
-                <input type="button" class="option" value="1手動かす" id="buttonRandom">
-                <input type="button" class="option" value="動かし続ける" id="buttonRandomInterval">
-                <input type="button" class="option" value="停止" id="buttonRandomIntervalStop" style="visibility: hidden">
-                <p>←遅い <input type="range" id="rangeRandom" min="50" max="500"> 速い→</p>
-              </div>
             </div>
 
             <div class="round option-sub">
-              <label for="options-showTweetButton">
-                <input type="checkbox" id="options-showTweetButton">未完成時用ツイートボタン
-              </label>
-              <br>
-              <p>※未完成時用ツイートボタンは、ツイート直前に表示すればOKです。表示中は盤面変更の度に更新します。</p>
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('otherOptions')" class="round option-category" aria-controls="otherOptions" aria-expanded="false">
+                <span id="otherOptionsTitle">その他</span>
+              </button>
+              <div id="otherOptions" style="display: none; clear: both;">
+                <div id="targetLocation">
+                  <div style="margin: 1px 10px">
+                    完成状態の表示位置
+                  </div>
+                  <label for="options-target-topLeft">
+                    <input type="radio" name="options-target" value="topLeft" id="options-target-topLeft" checked>左上
+                  </label>
+                  <label for="options-target-front">
+                    <input type="radio" name="options-target" value="front" id="options-target-front">前面
+                  </label>
+                  <label for="options-target-back">
+                    <input type="radio" name="options-target" value="back" id="options-target-back">背面
+                  </label>
+                  <label for="options-target-other">
+                    <input type="radio" name="options-target" value="other" id="options-target-other">上
+                  </label>
+                  <hr class="option">
+                </div>
+                <div id="coloredProperPieces">
+                  <label for="options-coloredProperPieces">
+                    <input type="checkbox" id="options-coloredProperPieces" checked>正しい位置のピースを薄い色で表示
+                  </label>
+                  <br>
+                </div>
+                <label for="options-showPoints">
+                  <input type="checkbox" id="options-showPoints" checked>点
+                </label>
+                <label for="options-showLozenges">
+                  <input type="checkbox" id="options-showLozenges" checked>境界線
+                </label>
+                <label for="options-showUnusedPieces">
+                  <input type="checkbox" id="options-showUnusedPieces">すべてのピースに模様を表示
+                </label>
+                <br>
+                <label for="options-showIndex">
+                  <input type="checkbox" id="options-showIndex">番号
+                </label>
+                <label for="options-showLines">
+                  <input type="checkbox" id="options-showLines">隣接ピースの中央を結ぶ線
+                </label>
+                <hr class="option">
+                <label for="options-showTweetButton">
+                  <input type="checkbox" id="options-showTweetButton">未完成時用ツイートボタン
+                </label>
+                <br>
+                <p>※未完成時用ツイートボタンは、ツイート直前に表示すればOKです。表示中は盤面変更の度に更新します。</p>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <!-- ランダム動作 -->
+        <div class="round option" style="margin-bottom: 5px; padding: 1px 0px;">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('random')" class="round option-category" aria-controls="random" aria-expanded="false">
+            <span id="randomTitle">ランダム動作</span>
+          </button>
+          <div id="random" style="display: none; clear: both; text-align: center;">
+            <input type="button" class="option" value="1手動かす" id="buttonRandom">
+            <input type="button" class="option" value="動かし続ける" id="buttonRandomInterval">
+            <input type="button" class="option" value="停止" id="buttonRandomIntervalStop" style="visibility: hidden">
+            <p>←遅い <input type="range" id="rangeRandom" min="50" max="500"> 速い→</p>
           </div>
         </div>
 
