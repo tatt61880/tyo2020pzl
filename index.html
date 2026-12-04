@@ -41,12 +41,12 @@
       <div id="right">
         <!-- セーブデータ -->
         <div class="round savedata" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedata', 'セーブデータ')" class="round savedata-category" aria-controls="savedata" aria-expanded="false">
-            <span id="savedataTitle">セーブデータ (クリックして開く)</span>
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedata')" class="round savedata-category" aria-controls="savedata" aria-expanded="false">
+            <span id="savedataTitle">セーブデータ</span>
           </button>
           <div id="savedata" style="display: none; clear: both;">
-            <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr', 'テキストエリア')" class="round savedata-category" aria-controls="savedataStr" aria-expanded="false">
-              <span id="savedataStrTitle">テキストエリア (クリックして開く)</span>
+            <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr')" class="round savedata-category" aria-controls="savedataStr" aria-expanded="false">
+              <span id="savedataStrTitle">テキストエリア</span>
             </button>
             <div id="savedataStr" style="display: none; clear: both;">
               <textarea id="textareaSavedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
@@ -74,8 +74,8 @@
                 </svg>
               </button>
             </div>
-            <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata', 'セーブデータの使い方')" class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
-              <span id="usageForSavedataTitle">セーブデータの使い方 (クリックして開く)</span>
+            <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata')" class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
+              <span id="usageForSavedataTitle">セーブデータの使い方</span>
             </button>
             <div id="usageForSavedata" style="display: none; clear: both;">
               <ul>
@@ -94,12 +94,12 @@
 
         <!-- オプション -->
         <div class="round option" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('option', 'オプション')" class="round option-category" aria-controls="option" aria-expanded="true">
-            <span id="optionTitle">オプション (クリックして閉じる)</span>
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('option')" class="round option-category" aria-controls="option" aria-expanded="true">
+            <span id="optionTitle">オプション</span>
           </button>
           <div id="option" style="display: block; clear: both;">
-            <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('HueCircle', '色')" class="round option-category" aria-controls="HueCircle" aria-expanded="false">
-              <span id="HueCircleTitle">色 (クリックして開く)</span>
+            <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('HueCircle')" class="round option-category" aria-controls="HueCircle" aria-expanded="false">
+              <span id="HueCircleTitle">色</span>
             </button>
             <div id="HueCircle" style="display: none; clear: both;">
               <div style="display: block; text-align: center;">
@@ -111,8 +111,8 @@
             </div>
 
             <div class="round option-sub">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('pattern', '模様')" class="round option-category" aria-controls="pattern" aria-expanded="false">
-                <span id="patternTitle">模様 (クリックして開く)</span>
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('pattern')" class="round option-category" aria-controls="pattern" aria-expanded="false">
+                <span id="patternTitle">模様</span>
               </button>
               <div id="pattern" style="display: none; clear: both;">
                 <input type="file" accept="image/*" id="myFile" class="shape-file" aria-label="模様に使う画像">
@@ -236,8 +236,8 @@
                 <input type="checkbox" id="options-showLines">隣接ピースの中央を結ぶ線
               </label>
               <hr class="option">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('random', 'ランダム動作')" class="round option-category" aria-controls="random" aria-expanded="false">
-                <span id="randomTitle">ランダム動作 (クリックして開く)</span>
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('random')" class="round option-category" aria-controls="random" aria-expanded="false">
+                <span id="randomTitle">ランダム動作</span>
               </button>
               <div id="random" style="display: none; clear: both; text-align: center;">
                 <input type="button" class="option" value="1手動かす" id="buttonRandom">
@@ -259,8 +259,8 @@
 
         <!-- レベル -->
         <div class="round level" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('levelSelect', 'レベル')" class="round level-category" aria-controls="levelSelect" aria-expanded="false">
-            <span id="levelSelectTitle">レベル (クリックして開く)</span>
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('levelSelect')" class="round level-category" aria-controls="levelSelect" aria-expanded="false">
+            <span id="levelSelectTitle">レベル</span>
           </button>
           <div id="levelSelect" style="display: none; clear: both; padding-bottom: 5px">
             <p>

@@ -2260,13 +2260,12 @@
     draw();
   }
 
-  function onClickOpenClose(clickId, str) {
+  function onClickOpenClose(clickId) {
     const obj = document.getElementById(clickId).style;
     const closedFlag = obj.display === 'none';
     obj.display = closedFlag ? 'block' : 'none';
     const title = document.getElementById(`${clickId}Title`);
     title.parentElement.setAttribute('aria-expanded', String(closedFlag));
-    title.textContent = `${str} (クリックして${closedFlag ? '閉じる' : '開く'})`;
   }
 
   window.tyo2020pzl.drawColorSelector = drawColorSelector;
