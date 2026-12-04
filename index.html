@@ -45,9 +45,27 @@
             <span id="savedataTitle">▼セーブデータ (クリックして開く)</span>
           </button>
           <div id="savedata" style="display: none; clear: both;">
-            <input type="button" class="savedata" value="Load" id="buttonLoad">
-            <input type="button" class="savedata" value="Undo" id="buttonUndo">
-            <input type="button" class="savedata" value="Redo" id="buttonRedo">
+            <div class="savedata-controls">
+              <input type="button" class="savedata" value="Load" id="buttonLoad">
+              <button type="button" class="history-button" id="buttonUndo" aria-keyshortcuts="Z ArrowLeft" disabled>
+                1手戻す
+                <svg width="48" height="48" viewBox="-31 -31 62 62" aria-hidden="true">
+                  <g id="history-arrow">
+                    <circle r="28" fill="#f1f8ff" stroke="#99ccff" stroke-width="4" />
+                    <path d="M -14,0 a 14,14 0 1 0 14,-14" fill="none" stroke="#99ccff" stroke-width="4" />
+                    <path d="M 1,-20.5 l -13,9 14.5,5.2 z" fill="#99ccff" />
+                  </g>
+                  <text class="history-key" y="3" dominant-baseline="middle" text-anchor="middle">Z</text>
+                </svg>
+              </button>
+              <button type="button" class="history-button" id="buttonRedo" aria-keyshortcuts="Y ArrowRight" disabled>
+                1手進める
+                <svg width="48" height="48" viewBox="-31 -31 62 62" aria-hidden="true">
+                  <use href="#history-arrow" transform="scale(-1 1)" />
+                  <text class="history-key" y="3" dominant-baseline="middle" text-anchor="middle">Y</text>
+                </svg>
+              </button>
+            </div>
             <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr', 'テキストエリア')" class="round savedata-category" aria-controls="savedataStr" aria-expanded="false">
               <span id="savedataStrTitle">▼テキストエリア (クリックして開く)</span>
             </button>
@@ -62,11 +80,12 @@
               <ul>
                 <li>テキストエリア内の文字列がセーブデータです。適宜更新されます。通常は1文字が1手に相当します。括弧で囲まれた数字も1手です。</li>
                 <li>【Load】セーブデータを読み込みます。</li>
-                <li>【Undo】1手前の状態に戻します。読み込んだセーブデータも巻き戻せます。</li>
-                <li>【Redo】Undoで戻した操作を1手やり直します。新しい手を動かすと、戻した先の履歴は消えます。</li>
+                <li>【1手戻す（Undo）】1手前の状態に戻します。読み込んだセーブデータも巻き戻せます。</li>
+                <li>【1手進める（Redo）】Undoで戻した操作を1手やり直します。新しい手を動かすと、戻した先の履歴は消えます。</li>
                 <li>Load・Undo・Redoを行うと、自動のランダム動作は停止します。</li>
                 <li>【おまけ機能】 半角のピリオド「.」でランダムな手が使えます。</li>
-                <li>【ショートカットキー】アローキー(←→)でもUndo, Redoできます。(※テキストエリアを閉じ、入力欄やボタンにフォーカスしていないときに使えます)</li>
+                <li>【ショートカットキー】Z または ← で1手戻し、Y または → で1手進めます。ボタンもキーも長押しで繰り返せます。</li>
+                <li>テキストエリアを開いたままでも、入力欄からフォーカスを外すとショートカットキーが使えます。</li>
               </ul>
             </div>
           </div>

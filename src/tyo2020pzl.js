@@ -63,8 +63,8 @@
 
   const elems = {
     buttonLoad: { click: onButtonClickSavedataLoad },
-    buttonUndo: { click: onButtonClickSavedataUndo },
-    buttonRedo: { click: onButtonClickSavedataRedo },
+    buttonUndo: {},
+    buttonRedo: {},
 
     buttonDefaultColor: { click: onButtonClickDefaultColor },
     buttonResetShape: { click: onButtonClickResetShape },
@@ -128,6 +128,7 @@
 
       elems[elemId] = elem;
     }
+    initHistoryControls();
 
     const myFile = document.getElementById('myFile');
     // 画像ファイル選択時の処理です。
@@ -583,38 +584,101 @@
     }
   }
 
-  document.addEventListener(
-    'keydown',
-    function (event) {
+  function initHistoryControls() {
+    const repeatIntervalMs = 140;
+    const { buttonUndo, buttonRedo } = elems;
+    let held = null;
+
+    function stopRepeat() {
+      if (!held) return;
+      clearInterval(held.timer);
+      held.button.classList.remove('is-held');
+      held = null;
+    }
+
+    function startRepeat(button, { code, key, pointerId }) {
+      if (button.disabled) return;
+      button.classList.add('is-held');
+      held = {
+        button,
+        key: code || key?.toLowerCase(),
+        pointerId,
+        timer: setInterval(step, repeatIntervalMs),
+      };
+      step();
+
+      function step() {
+        stepHistory(button);
+        if (button.disabled) stopRepeat();
+      }
+    }
+
+    document.addEventListener(
+      'pointerdown',
+      (event) => {
+        if (event.isPrimary && event.button === 0) stopRepeat();
+      },
+      true
+    );
+    for (const button of [buttonUndo, buttonRedo]) {
+      button.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        event.preventDefault();
+        button.setPointerCapture(event.pointerId);
+        startRepeat(button, event);
+      });
+      // ポインターは押した時点で処理済み。キーボードや支援技術からのクリックも受け付ける。
+      button.addEventListener('click', (event) => {
+        if (event.detail === 0) stepHistory(button);
+      });
+    }
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      document.addEventListener(
+        type,
+        (event) => {
+          if (event.pointerId === held?.pointerId) stopRepeat();
+        },
+        true
+      );
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (!event.repeat) stopRepeat();
       if (
-        !canvas ||
         event.defaultPrevented ||
         event.isComposing ||
         event.ctrlKey ||
         event.metaKey ||
         event.altKey ||
         event.shiftKey ||
-        event.target.closest(
-          'input, textarea, select, button, [contenteditable]'
-        ) ||
-        (document.getElementById('savedataStr').style.display !== 'none' &&
-          document.getElementById('savedata').style.display !== 'none')
+        event.target.closest?.(
+          'textarea, select, input:not([type="button"]), [contenteditable]'
+        )
       )
         return;
-      if (event.key === 'ArrowLeft') {
-        // [←]キー
-        if (historyIndex > 0) {
-          onButtonClickSavedataUndo(event);
-        }
-      } else if (event.key === 'ArrowRight') {
-        // [→]キー
-        if (historyIndex < history.length) {
-          onButtonClickSavedataRedo(event);
-        }
+      const key = event.key.toLowerCase();
+      let button;
+      if (key === 'z' || key === 'arrowleft') {
+        button = buttonUndo;
+      } else if (key === 'y' || key === 'arrowright') {
+        button = buttonRedo;
+      } else {
+        return;
       }
-    },
-    false
-  );
+      if (button.disabled) return;
+      event.preventDefault();
+      if (!event.repeat) startRepeat(button, event);
+    });
+    document.addEventListener('keyup', (event) => {
+      const key = event.code || event.key.toLowerCase();
+      if (key === held?.key) stopRepeat();
+    });
+    document.addEventListener('focusin', stopRepeat);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopRepeat();
+    });
+    window.addEventListener('blur', stopRepeat);
+  }
 
   function init() {
     document.getElementById('textClickCount').innerText = '初期化中…';
@@ -1816,24 +1880,18 @@
     elems.buttonRandomIntervalStop.style.visibility = 'hidden';
   }
 
-  function onButtonClickSavedataUndo(event) {
-    event.preventDefault();
+  function stepHistory(button) {
+    if (button.disabled) return;
     stopRandom();
-    if (historyIndex === 0) return;
-    const entry = history[--historyIndex];
-    restoreState(entry.before);
-    dataCurrent = dataCurrent.slice(0, -entry.token.length);
-    calcClickPoints();
-    refreshState();
-  }
-
-  function onButtonClickSavedataRedo(event) {
-    event.preventDefault();
-    stopRandom();
-    if (historyIndex === history.length) return;
-    const entry = history[historyIndex++];
-    restoreState(entry.after);
-    dataCurrent += entry.token;
+    if (button === elems.buttonUndo) {
+      const entry = history[--historyIndex];
+      restoreState(entry.before);
+      dataCurrent = dataCurrent.slice(0, -entry.token.length);
+    } else {
+      const entry = history[historyIndex++];
+      restoreState(entry.after);
+      dataCurrent += entry.token;
+    }
     calcClickPoints();
     refreshState();
   }
