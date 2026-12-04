@@ -46,7 +46,6 @@
           </button>
           <div id="savedata" style="display: none; clear: both;">
             <div class="savedata-controls">
-              <input type="button" class="savedata" value="Load" id="buttonLoad">
               <button type="button" class="history-button" id="buttonUndo" aria-keyshortcuts="Z ArrowLeft" disabled>
                 1手戻す
                 <svg width="48" height="48" viewBox="-31 -31 62 62" aria-hidden="true">
@@ -72,6 +71,7 @@
             <div id="savedataStr" style="display: none; clear: both;">
               <textarea id="textareaSavedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
                 style="width: 98%; margin: 5px 1%; border: 1px solid #b0d4e5"></textarea>
+              <input type="button" class="savedata" value="Load" id="buttonLoad">
             </div>
             <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata', 'セーブデータの使い方')" class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
               <span id="usageForSavedataTitle">▼セーブデータの使い方 (クリックして開く)</span>
