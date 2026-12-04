@@ -129,7 +129,12 @@ input[type="button"].savedata {
   opacity: 0.45;
 }
 
-input[type="button"].savedata:enabled:is(:active, .is-held),
+:is(button.round, input[type="button"]):enabled:is(:active, .is-held),
+a.twitter-share-button:is(:active, .is-held) {
+  filter: brightness(0.9) url("#button-press-offset");
+}
+
+input[type="file"]:enabled:is(:active, .is-held)::file-selector-button,
 .history-button:enabled:is(:active, .is-held) svg {
   filter: brightness(0.9);
   transform: translateY(1px);

@@ -18,6 +18,14 @@
 </head>
 
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+    <filter id="button-press-offset">
+      <feOffset dy="1" result="pressed" />
+      <!-- 押下中もボタンの元の上端をクリックできるよう、透明な背景を残す。 -->
+      <feFlood flood-opacity="0" result="clear" />
+      <feComposite in="pressed" in2="clear" operator="over" />
+    </filter>
+  </svg>
   <div id="contents">
     <form>
       <div id="left">

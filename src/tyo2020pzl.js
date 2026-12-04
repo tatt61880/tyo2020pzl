@@ -62,13 +62,7 @@
   };
 
   const elems = {
-    buttonLoad: {
-      click: onButtonClickSavedataLoad,
-      pointerdown: updateLoadPressed,
-      pointerup: updateLoadPressed,
-      pointercancel: updateLoadPressed,
-      lostpointercapture: updateLoadPressed,
-    },
+    buttonLoad: { click: onButtonClickSavedataLoad },
     buttonUndo: {},
     buttonRedo: {},
 
@@ -124,7 +118,18 @@
 
   window.addEventListener('DOMContentLoaded', onLoad);
 
+  function updateButtonPressed(event) {
+    if (!event.isPrimary || event.pointerType === 'mouse') return;
+    const button = event.target.closest?.(
+      'button.round, input[type="button"], input[type="file"], a.twitter-share-button'
+    );
+    button?.classList.toggle('is-held', event.type === 'pointerdown' && event.button === 0);
+  }
+
   function initEventListener() {
+    for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'lostpointercapture']) {
+      document.addEventListener(type, updateButtonPressed);
+    }
     for (const elemId in elems) {
       const elem = document.getElementById(elemId);
       const elemInfo = elems[elemId];
@@ -1881,11 +1886,6 @@
 
   // ======================================================================
   // セーブデータ
-  function updateLoadPressed(event) {
-    if (!event.isPrimary || event.pointerType === 'mouse') return;
-    event.currentTarget.classList.toggle('is-held', event.type === 'pointerdown' && event.button === 0);
-  }
-
   function onButtonClickSavedataLoad(event) {
     event.preventDefault();
     loadData(document.getElementById('textareaSavedata').value);
