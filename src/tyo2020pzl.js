@@ -36,6 +36,7 @@
   let dataCurrent = '';
   let history = [];
   let historyIndex = 0;
+  let playbackTimer = null;
   let firstCompletion = null;
 
   const OptionType = {
@@ -65,6 +66,14 @@
     buttonLoad: { click: onButtonClickSavedataLoad },
     buttonUndo: {},
     buttonRedo: {},
+    buttonHistoryStart: { click: () => goToHistoryStep(0) },
+    buttonHistoryPlay: { click: () => setHistoryPlaying(playbackTimer === null) },
+    historySeek: {
+      pointerdown: () => goToHistoryStep(historyIndex),
+      input: (event) => goToHistoryStep(event.currentTarget.valueAsNumber),
+    },
+    buttonHistoryEnd: { click: () => goToHistoryStep(history.length) },
+    textareaSavedata: { focus: () => setHistoryPlaying(false) },
 
     buttonDefaultColor: { click: onButtonClickDefaultColor },
     buttonResetShape: { click: onButtonClickResetShape },
@@ -121,7 +130,7 @@
   function updateButtonPressed(event) {
     if (!event.isPrimary || event.pointerType === 'mouse') return;
     const button = event.target.closest?.(
-      'button.round, input[type="button"], input[type="file"], a.twitter-share-button'
+      'button.round, button.playback-button, input[type="button"], input[type="file"], a.twitter-share-button'
     );
     button?.classList.toggle('is-held', event.type === 'pointerdown' && event.button === 0);
   }
@@ -697,7 +706,10 @@
     document.addEventListener('focusin', stopRepeat);
     buttonRandom.addEventListener('blur', stopRepeat);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopRepeat();
+      if (document.hidden) {
+        stopRepeat();
+        setHistoryPlaying(false);
+      }
     });
     window.addEventListener('blur', stopRepeat);
   }
@@ -1719,10 +1731,18 @@
   }
 
   function refreshState(updateText = true) {
-    if (updateText)
-      document.getElementById('textareaSavedata').value = dataCurrent;
+    if (updateText) elems.textareaSavedata.value = dataCurrent;
     elems.buttonUndo.disabled = historyIndex === 0;
     elems.buttonRedo.disabled = historyIndex === history.length;
+    elems.buttonHistoryStart.disabled = historyIndex === 0;
+    elems.buttonHistoryEnd.disabled = historyIndex === history.length;
+    elems.buttonHistoryPlay.disabled = history.length === 0;
+    const seek = elems.historySeek;
+    seek.disabled = history.length === 0;
+    seek.max = history.length;
+    seek.value = historyIndex;
+    seek.setAttribute('aria-valuetext', `${history.length}手中${historyIndex}手目`);
+    seek.style.setProperty('--seek-progress', history.length ? historyIndex / history.length : 0);
     const finish = document.getElementById('finish');
     finish.style.display = firstCompletion === null ? 'none' : 'block';
     if (firstCompletion !== null) {
@@ -1760,6 +1780,7 @@
       }
     }
     if (clickID !== -1) {
+      setHistoryPlaying(false);
       movePieces(clickID);
       calcClickPoints();
       refreshState();
@@ -1767,6 +1788,7 @@
   }
 
   function moveRandom() {
+    setHistoryPlaying(false);
     if (clickPoints.length === 0) return;
     const clickID = Math.floor(Math.random() * clickPoints.length);
     movePieces(clickID);
@@ -1781,6 +1803,7 @@
     timerRandom = setInterval(moveRandom, randomSpeed);
   }
   function onButtonClickRandomInterval(event) {
+    setHistoryPlaying(false);
     elems.buttonRandomIntervalStop.style.visibility = 'visible';
     event.preventDefault();
     if (!bRandomInterval) {
@@ -1838,6 +1861,7 @@
   }
 
   function loadData(dataStr) {
+    setHistoryPlaying(false);
     stopRandom();
     let moves;
     try {
@@ -1888,7 +1912,7 @@
   // セーブデータ
   function onButtonClickSavedataLoad(event) {
     event.preventDefault();
-    loadData(document.getElementById('textareaSavedata').value);
+    loadData(elems.textareaSavedata.value);
   }
 
   function stopRandom() {
@@ -1899,18 +1923,51 @@
 
   function stepHistory(button) {
     if (button.disabled) return;
+    goToHistoryStep(historyIndex + (button === elems.buttonUndo ? -1 : 1));
+  }
+
+  function goToHistoryStep(index) {
+    setHistoryPlaying(false);
     stopRandom();
-    if (button === elems.buttonUndo) {
+    seekHistory(index);
+  }
+
+  function seekHistory(index) {
+    if (index === historyIndex) return;
+    while (historyIndex > index) {
       const entry = history[--historyIndex];
       restoreState(entry.before);
       dataCurrent = dataCurrent.slice(0, -entry.token.length);
-    } else {
+    }
+    while (historyIndex < index) {
       const entry = history[historyIndex++];
       restoreState(entry.after);
       dataCurrent += entry.token;
     }
     calcClickPoints();
     refreshState();
+  }
+
+  function setHistoryPlaying(playing) {
+    if (playing === (playbackTimer !== null)) return;
+    if (playing) {
+      if (history.length === 0) return;
+      stopRandom();
+      if (historyIndex === history.length) seekHistory(0);
+      const stepIntervalMs = 280;
+      playbackTimer = setInterval(() => {
+        seekHistory(historyIndex + 1);
+        if (historyIndex === history.length) setHistoryPlaying(false);
+      }, stepIntervalMs);
+    } else {
+      clearInterval(playbackTimer);
+      playbackTimer = null;
+    }
+    const button = elems.buttonHistoryPlay;
+    const label = playing ? '一時停止' : '再生';
+    button.classList.toggle('is-playing', playing);
+    button.setAttribute('aria-label', label);
+    button.title = label;
   }
 
   // ======================================================================
@@ -2269,6 +2326,7 @@
   function onClickOpenClose(clickId) {
     const obj = document.getElementById(clickId).style;
     const closedFlag = obj.display === 'none';
+    if (clickId === 'savedata' && !closedFlag) setHistoryPlaying(false);
     obj.display = closedFlag ? 'block' : 'none';
     const title = document.getElementById(`${clickId}Title`);
     title.parentElement.setAttribute('aria-expanded', String(closedFlag));

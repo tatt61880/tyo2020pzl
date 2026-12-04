@@ -82,6 +82,34 @@
                 </svg>
               </button>
             </div>
+            <div class="history-playback" role="group" aria-label="手順の再生">
+              <button type="button" class="playback-button" id="buttonHistoryStart" aria-label="先頭に戻す" title="先頭に戻す" disabled>
+                <svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true">
+                  <circle id="playback-face" r="28" fill="lightgreen" stroke="green" stroke-width="4" />
+                  <g id="playback-jump" fill="green">
+                    <path d="M 12,-13 l -18,13 18,13 z" />
+                    <rect x="-12" y="-13" width="6" height="26" />
+                  </g>
+                </svg>
+              </button>
+              <button type="button" class="playback-button" id="buttonHistoryPlay" aria-label="再生" title="再生" disabled>
+                <svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true" fill="green">
+                  <use href="#playback-face" />
+                  <path class="playback-play-icon" d="M -8,-13 l 21,13 -21,13 z" />
+                  <g class="playback-pause-icon">
+                    <rect x="-11" y="-13" rx="3" width="6" height="26" />
+                    <rect x="5" y="-13" rx="3" width="6" height="26" />
+                  </g>
+                </svg>
+              </button>
+              <input type="range" class="history-seek" id="historySeek" min="0" max="0" value="0" aria-label="再生位置" title="再生位置" disabled>
+              <button type="button" class="playback-button" id="buttonHistoryEnd" aria-label="最後に進める" title="最後に進める" disabled>
+                <svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true">
+                  <use href="#playback-face" />
+                  <use href="#playback-jump" transform="scale(-1 1)" />
+                </svg>
+              </button>
+            </div>
             <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata')" class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
               <span id="usageForSavedataTitle">セーブデータの使い方</span>
             </button>
@@ -91,6 +119,8 @@
                 <li>【Load】セーブデータを読み込みます。</li>
                 <li>【1手戻す（Undo）】1手前の状態に戻します。読み込んだセーブデータも巻き戻せます。</li>
                 <li>【1手進める（Redo）】Undoで戻した操作を1手やり直します。新しい手を動かすと、戻した先の履歴は消えます。</li>
+                <li>【再生】現在の位置から手順を再生します。最後まで進んでいるときは先頭から再生します。再生中にもう一度押すと一時停止します。</li>
+                <li>左端のボタンで先頭に戻し、右端のボタンで最後に進めます。途中の手に移動するには再生位置のスライダーを使います。</li>
                 <li>Load・Undo・Redoを行うと、自動のランダム動作は停止します。</li>
                 <li>【おまけ機能】 半角のピリオド「.」でランダムな手が使えます。</li>
                 <li>【ショートカットキー】Z または ← で1手戻し、Y または → で1手進めます。ボタンもキーも長押しで繰り返せます。</li>

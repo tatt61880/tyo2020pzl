@@ -124,7 +124,101 @@ input[type="button"].savedata {
   border: none;
 }
 
-.history-button:disabled {
+.history-playback {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 10px 8px;
+}
+
+.playback-button {
+  display: grid;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+}
+
+.playback-pause-icon,
+.is-playing .playback-play-icon {
+  display: none;
+}
+
+.is-playing .playback-pause-icon {
+  display: inline;
+}
+
+.history-seek {
+  --seek-color: green;
+  --seek-track-color: #cbd9cf;
+  --seek-position: calc(10px + (100% - 20px) * var(--seek-progress, 0));
+  --seek-background: linear-gradient(to right, var(--seek-color) var(--seek-position), var(--seek-track-color) var(--seek-position));
+
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  touch-action: pan-y;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.history-seek::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--seek-background);
+  border-radius: 3px;
+}
+
+.history-seek:enabled {
+  filter: drop-shadow(0 1px 1px #205d30);
+}
+
+.history-seek::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  appearance: none;
+  background: var(--seek-color);
+  border: none;
+  border-radius: 50%;
+}
+
+.history-seek::-moz-range-track {
+  height: 6px;
+  background: var(--seek-background);
+  border-radius: 3px;
+}
+
+.history-seek::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--seek-color);
+  border: none;
+  border-radius: 50%;
+}
+
+.history-seek::-moz-range-progress {
+  background: transparent;
+  border: none;
+}
+
+@media (forced-colors: active) {
+  .history-seek {
+    --seek-color: ButtonText;
+    --seek-track-color: GrayText;
+
+    forced-color-adjust: none;
+  }
+}
+
+.history-button:disabled,
+.playback-button:disabled,
+.history-seek:disabled {
   cursor: default;
   opacity: 0.45;
 }
@@ -135,7 +229,8 @@ a.twitter-share-button:is(:active, .is-held) {
 }
 
 input[type="file"]:enabled:is(:active, .is-held)::file-selector-button,
-.history-button:enabled:is(:active, .is-held) svg {
+.history-button:enabled:is(:active, .is-held) svg,
+.playback-button:enabled:is(:active, .is-held) svg {
   filter: brightness(0.9);
   transform: translateY(1px);
 }
