@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="110" viewBox="0 0 256 110">
+  <g id="arrangement">
+    <path d="M4.8 72.7 40.2 37.3 75.6 72.7 40.2 108.1Z" fill="none" stroke="#5588dd"/>
+    <path d="M22.5 90.4 22.5 55 57.9 55 57.9 90.4Z" fill="#004080"/>
+    <path d="M40.2 37.3 75.6 1.9 111 37.3 75.6 72.7Z" fill="none" stroke="#5588dd"/>
+    <rect x="52.9" y="50" width="10" height="10" fill="#0c0" stroke="#070"/>
+  </g>
+  <use href="#arrangement" transform="translate(256 110) rotate(180)"/>
+  <path d="M115 55h26m-21 -5 -5 5 5 5m16 -10 5 5 -5 5" fill="none" stroke="#536b80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
