@@ -333,7 +333,20 @@ div.round {
 }
 
 .move-point {
+  margin-inline: 0.25em;
   vertical-align: -1px;
+}
+
+li > .move-point:first-child {
+  margin-inline-start: 0;
+}
+
+.count-detail {
+  white-space: nowrap;
+}
+
+.count-detail .move-point {
+  margin-inline: 0 0.2em;
 }
 
 img.vertical-middle {
