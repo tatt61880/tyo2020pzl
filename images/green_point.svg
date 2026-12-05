@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="110" viewBox="0 0 256 110">
+  <rect width="100%" height="100%" fill="#fff"/>
   <g id="arrangement">
     <path d="M4.8 72.7 40.2 37.3 75.6 72.7 40.2 108.1Z" fill="none" stroke="#5588dd"/>
     <path d="M22.5 90.4 22.5 55 57.9 55 57.9 90.4Z" fill="#004080"/>
