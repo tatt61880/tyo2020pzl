@@ -711,8 +711,6 @@
   }
 
   function init() {
-    document.getElementById('textClickCount').innerText = '初期化中…';
-
     if (numPrev !== num) {
       numPrev = num;
       numChanged();
@@ -1307,10 +1305,16 @@
     ctx.restore();
   }
 
+  function updateMoveCount(id, label, count) {
+    const line = document.getElementById(id);
+    line.querySelector('.count-label').textContent = label;
+    line.querySelector('.red-count').textContent = count.red;
+    line.querySelector('.green-count').textContent = count.green;
+    line.querySelector('.count-detail').hidden = false;
+  }
+
   function draw() {
-    document.getElementById(
-      'textClickCount'
-    ).innerText = `現在${clickCount.total}手目です。（赤${clickCount.red}, 緑${clickCount.green}）`;
+    updateMoveCount('textClickCount', `現在${clickCount.total}手目です。`, clickCount);
     ctx.fillStyle = colorFillBackground;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctxTarget.fillStyle = colorFillBackground;
@@ -1743,9 +1747,7 @@
     finish.style.display = firstCompletion === null ? 'none' : 'block';
     if (firstCompletion !== null) {
       const count = firstCompletion.count;
-      document.getElementById(
-        'textFinishCount'
-      ).innerText = `${count.total}手目に完成！！（赤${count.red}, 緑${count.green}）`;
+      updateMoveCount('textFinishCount', `${count.total}手目に完成！！`, count);
       if (finish.dataset.savedata !== firstCompletion.data) {
         addTweetButton(true);
         finish.dataset.savedata = firstCompletion.data;

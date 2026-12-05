@@ -328,6 +328,14 @@ div.round {
   border-radius: 10px;
 }
 
+.move-count span {
+  margin: 0;
+}
+
+.move-point {
+  vertical-align: -1px;
+}
+
 img.vertical-middle {
   vertical-align: middle;
 }
