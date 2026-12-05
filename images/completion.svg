@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="86" viewBox="0 0 128 86">
+  <title>Congratulations! TOKYO 2020</title>
+  <g text-anchor="middle" font-family="sans-serif" font-weight="bold">
+    <text x="63" y="14" font-size="14" fill="#c62828">Congratulations!</text>
+    <text x="63" y="28" font-size="11" letter-spacing="1" fill="#193551">TOKYO 2020</text>
+  </g>
+  <g transform="translate(27 50) scale(.30457)" fill="none" stroke-width="9.5">
+    <circle r="49.25" stroke="#0078d0"/>
+    <circle cx="117" r="49.25" stroke="#000"/>
+    <circle cx="234" r="49.25" stroke="#f0282d"/>
+    <circle cx="58.5" cy="50" r="49.25" stroke="#ffb114"/>
+    <circle cx="175.5" cy="50" r="49.25" stroke="#00a651"/>
+    <!-- 上段の輪が手前を通る交点 -->
+    <path d="M39.4 -29.55a49.25 49.25 0 0 1 0 59.1" stroke="#0078d0"/>
+    <path d="M156.4 -29.55a49.25 49.25 0 0 1 0 59.1M117 49.25a49.25 49.25 0 0 1 -29.55 -9.85" stroke="#000"/>
+    <path d="M234 49.25a49.25 49.25 0 0 1 -29.55 -9.85" stroke="#f0282d"/>
+  </g>
+</svg>

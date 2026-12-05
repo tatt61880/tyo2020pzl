@@ -123,6 +123,12 @@
   const targetCys = [];
   const targetUnusedFlags = [];
 
+  const completionImage = new Image();
+  completionImage.onload = () => {
+    if (completedFlag) draw();
+  };
+  completionImage.src = './images/completion.svg?2026.12.05';
+
   const myImg = new Image();
   let bShapeImage = false;
   let imageUrl = null;
@@ -1245,50 +1251,6 @@
     ctx.restore();
   }
 
-  function drawCircle(x_, y_, rotStart, rotEnd, strokeStyle) {
-    ctx.save();
-
-    const radius = centerX / 20.0;
-    const x = x_ * radius;
-    const y = y_ * radius;
-
-    ctx.beginPath();
-    ctx.arc(x, y, radius, rotStart, rotEnd, false);
-
-    ctx.strokeStyle = 'white';
-    ctx.lineWidth = radius / 3.0;
-    ctx.stroke();
-
-    ctx.strokeStyle = strokeStyle;
-    ctx.lineWidth = radius / 4.0;
-    ctx.stroke();
-
-    ctx.restore();
-  }
-
-  function drawCongratulations() {
-    ctx.save();
-
-    ctx.font = 'bold 14px sans-serif';
-    ctx.translate(5, 15);
-    ctx.fillStyle = 'red';
-    ctx.fillText('Congratulations!', 0, 0);
-
-    ctx.fillStyle = 'navy';
-    ctx.fillText('TOKYO 2020', 0, 16);
-    ctx.restore();
-
-    ctx.save();
-    ctx.translate(-3, 50);
-    // 五輪マークを描画
-    drawCircle(2 + 0 / 60, 0, Math.PI * 0.0, Math.PI * 2.0, '#0081c8'); // 青
-    drawCircle(3 + 12 / 60, 1, -Math.PI * 0.5, Math.PI * 1.4, '#fcb131'); // 黄
-    drawCircle(4 + 24 / 60, 0, -Math.PI * 0.95, Math.PI * 0.95, 'black'); // 黒
-    drawCircle(5 + 36 / 60, 1, -Math.PI * 0.5, Math.PI * 1.4, '#00a651'); // 緑
-    drawCircle(6 + 48 / 60, 0, -Math.PI * 0.95, Math.PI * 0.95, '#ee334e'); // 赤
-    ctx.restore();
-  }
-
   function drawLines() {
     ctx.save();
     ctx.strokeStyle = 'magenta';
@@ -1341,8 +1303,8 @@
       drawLines();
     }
 
-    if (completedFlag) {
-      drawCongratulations();
+    if (completedFlag && completionImage.complete && completionImage.naturalWidth) {
+      ctx.drawImage(completionImage, 0, 0);
     }
   }
 
