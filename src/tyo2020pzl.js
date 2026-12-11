@@ -105,6 +105,8 @@
 
   const rectTypes = [];
   const rots = [];
+  // rots は接続判定にも使うため、画像の半回転は別に記録する。
+  const halfTurns = [];
   const cxs = [];
   const cys = [];
   const unusedFlags = [];
@@ -431,6 +433,7 @@
         rectTypes[idx] = 4 * j < num - 2 ? j : num / 2 - 2 - j;
         cxs[idx] = cx;
         cys[idx] = cy;
+        halfTurns[idx] = false;
         rots[idx] = 4 * j < num - 2 ? rot : (rot + num / 2) % (2 * num);
         unusedFlags[idx] = false;
         if (j + 1 < index && index < num - j) {
@@ -938,8 +941,10 @@
     const type = rectTypes[id];
     const angle = rots[id] * 180 / num;
     const group = svg('g');
+    let shape;
+    let label;
     if (!unusedFlags[id] || options.showUnusedPieces) {
-      const shape = createShape(boardMain, type, unusedFlags[id], false);
+      shape = createShape(boardMain, type, unusedFlags[id], false);
       if (shape) {
         shape.setAttribute('transform', `rotate(${angle})`);
         group.append(shape);
@@ -953,14 +958,14 @@
       }));
     }
     if (options.showIndex) {
-      const label = svg('text', {
+      label = svg('text', {
         x: -4, y: 4, 'font-size': 10, 'font-family': 'sans-serif',
         fill: unusedFlags[id] ? colorFillUnusedPieceIndex : 'var(--index-color)',
       });
       label.textContent = id;
       group.append(label);
     }
-    return { group };
+    return { group, shape, label };
   }
 
   function createTarget(board) {
@@ -1066,13 +1071,54 @@
     updateBoard();
   }
 
-  function updateBoard() {
+  const turnAnimations = [];
+
+  function turnDuration() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    const duration = 120;
+    // 連続動作中も次の手までに回転を終える。
+    if (playbackTimer !== null) return Math.min(duration, playbackIntervalMs() * 0.85);
+    if (bRandomInterval) return Math.min(duration, randomIntervalMs() * 0.85);
+    return duration;
+  }
+
+  function animateTurn(view, x, y, direction, duration) {
+    // 赤点・緑点とも、移動前後のピース中心を結ぶ線分の中点が回転中心。
+    const cx = (view.x + x) / 2;
+    const cy = (view.y + y) / 2;
+    const transform = (angle) =>
+      `translate(${cx}px, ${cy}px) rotate(${angle}deg) translate(${x - cx}px, ${y - cy}px)`;
+    const timing = { duration, easing: 'ease-in-out' };
+    const start = -180 * direction;
+    turnAnimations.push(view.group.animate({
+      transform: [transform(start), transform(0)],
+    }, timing));
+    if (view.label) {
+      // 番号はピース中心と一緒に移動させ、文字だけ逆回転して正立させる。
+      turnAnimations.push(view.label.animate({
+        transform: [`rotate(${-start}deg)`, 'rotate(0deg)'],
+      }, timing));
+    }
+  }
+
+  function updateBoard(direction = 0) {
+    // 位置と向きは常に手順どおりに確定し、連打やシークでは直前の演出だけを終える。
+    for (const animation of turnAnimations) animation.cancel();
+    turnAnimations.length = 0;
+    const duration = direction === 0 ? 0 : turnDuration();
+
     // 手順の再生中も定義と描画順を保ち、移動したピースだけを更新する。
     for (let i = 0; i < pieceNum; i++) {
       const view = pieceViews[i];
       const x = cxs[i];
       const y = cys[i];
-      if (view.x === x && view.y === y) continue;
+      if (view.x === x && view.y === y && view.turned === halfTurns[i]) continue;
+      if (duration) animateTurn(view, x, y, direction, duration);
+      if (bShapeImage && view.shape) {
+        const angle = rots[i] * 180 / num + (halfTurns[i] ? 180 : 0);
+        view.shape.setAttribute('transform', `rotate(${angle})`);
+      }
+      view.turned = halfTurns[i];
       view.group.setAttribute('transform', `translate(${x} ${y})`);
       view.group.classList.toggle('proper', options.coloredProperPieces && properFlags[i] !== -1);
       view.x = x;
@@ -1085,6 +1131,10 @@
     if (options.showLines) updateLines();
     if (options.target === 'topLeft') targetGroup.style.display = completedFlag ? 'none' : '';
     completion.style.display = completedFlag ? '' : 'none';
+    if (completedFlag && duration) {
+      // 最後のピースが着地してから完成マークを表示する。
+      turnAnimations.push(completion.animate({ opacity: [0, 0] }, duration));
+    }
   }
 
   function updateMoveCount(id, label, count) {
@@ -1344,6 +1394,7 @@
       }
     }
     const before = captureState(ids, [...vertexIds]);
+    for (const id of ids) halfTurns[id] = !halfTurns[id];
     clickCount.total++;
     const token = String(itoa(clickID));
     dataCurrent += token;
@@ -1458,7 +1509,7 @@
   // 各手で変わるピースと接続だけを記録する。盤面全体を手数分複製しない。
   function captureState(pieceIds, vertexIds) {
     return {
-      pieces: pieceIds.map((id) => [id, cxs[id], cys[id]]),
+      pieces: pieceIds.map((id) => [id, cxs[id], cys[id], halfTurns[id]]),
       vertices: vertexIds.map((id) => [id, pairVertex[id]]),
       count: { ...clickCount },
       completed: completedFlag,
@@ -1467,10 +1518,11 @@
   }
 
   function restoreState(state) {
-    for (const [id, x, y] of state.pieces) {
+    for (const [id, x, y, turned] of state.pieces) {
       if (properFlags[id] !== -1) properFlagsTarget[properFlags[id]] = -1;
       cxs[id] = x;
       cys[id] = y;
+      halfTurns[id] = turned;
     }
     for (const [id] of state.pieces) updateProperFlags(id);
     for (const [id, pair] of state.vertices) pairVertex[id] = pair;
@@ -1479,7 +1531,7 @@
     firstCompletion = state.firstCompletion;
   }
 
-  function refreshState(updateText = true) {
+  function refreshState({ updateText = true, direction = 0 } = {}) {
     if (updateText) elems.textareaSavedata.value = dataCurrent;
     elems.buttonUndo.disabled = historyIndex === 0;
     elems.buttonRedo.disabled = historyIndex === history.length;
@@ -1506,7 +1558,7 @@
     if (pieceViews.length === 0) {
       draw();
     } else {
-      updateBoard();
+      updateBoard(direction);
     }
     addTweetButton(false);
   }
@@ -1535,7 +1587,7 @@
       setHistoryPlaying(false);
       movePieces(clickID);
       calcClickPoints();
-      refreshState();
+      refreshState({ direction: 1 });
     }
   }
 
@@ -1545,14 +1597,16 @@
     const clickID = Math.floor(Math.random() * clickPoints.length);
     movePieces(clickID);
     calcClickPoints();
-    refreshState();
+    refreshState({ direction: 1 });
   }
 
   let timerRandom;
   let bRandomInterval = false;
+  function randomIntervalMs() {
+    return 550 - Number(elems.rangeRandom.value);
+  }
   function setTimerRandom() {
-    const randomSpeed = Number(550 - elems.rangeRandom.value);
-    timerRandom = setInterval(moveRandom, randomSpeed);
+    timerRandom = setInterval(moveRandom, randomIntervalMs());
   }
   function onButtonClickRandomInterval(event) {
     setHistoryPlaying(false);
@@ -1620,7 +1674,7 @@
       moves = parseSavedata(dataStr);
     } catch (error) {
       window.alert(error.message);
-      refreshState(false);
+      refreshState({ updateText: false });
       return false;
     }
     const previous = {
@@ -1647,7 +1701,7 @@
         history = previous.history;
         historyIndex = previous.index;
         calcClickPoints();
-        refreshState(false);
+        refreshState({ updateText: false });
         window.alert(
           `${move.position}文字目の操作は、この盤面では使えません。読み込む前の状態を保持しました。`
         );
@@ -1686,6 +1740,7 @@
 
   function seekHistory(index) {
     if (index === historyIndex) return;
+    const delta = index - historyIndex;
     while (historyIndex > index) {
       const entry = history[--historyIndex];
       restoreState(entry.before);
@@ -1697,16 +1752,19 @@
       dataCurrent += entry.token;
     }
     calcClickPoints();
-    refreshState();
+    refreshState({ direction: Math.abs(delta) === 1 ? delta : 0 });
+  }
+
+  function playbackIntervalMs() {
+    return 280 / Number(elems.historySpeed.value);
   }
 
   function startPlaybackTimer() {
     clearInterval(playbackTimer);
-    const stepIntervalMs = 280 / Number(elems.historySpeed.value);
     playbackTimer = setInterval(() => {
       seekHistory(historyIndex + 1);
       if (historyIndex === history.length) setHistoryPlaying(false);
-    }, stepIntervalMs);
+    }, playbackIntervalMs());
   }
 
   function setHistoryPlaying(playing) {
