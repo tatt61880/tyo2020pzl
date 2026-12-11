@@ -1,0 +1,34 @@
+.profile {
+  margin: 10px;
+  line-height: 1.5;
+}
+
+.profile-with-icon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.profile-with-icon > div {
+  flex: 1;
+}
+
+.profile dl {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 2px 8px;
+  margin: 2px 0 0;
+}
+
+.profile dt {
+  text-align: right;
+}
+
+.profile dd {
+  margin: 0;
+}
+
+.profile a {
+  white-space: nowrap;
+}
