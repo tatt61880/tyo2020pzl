@@ -427,14 +427,33 @@ button[aria-expanded="true"] > span::before {
   max-width: 100%;
 }
 
-.puzzle-canvas,
-.target-canvas {
+.puzzle-board,
+.target-board {
+  --index-color: var(--normal-index);
+
   display: block;
   width: 100%;
   height: auto;
+  color: var(--normal-color);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safariでの長押しによる文字選択を防ぐ */
+  -webkit-user-select: none;
+  user-select: none;
+  background-color: white;
 }
 
-.puzzle-canvas {
+.puzzle-board .proper,
+.target-board .proper {
+  --index-color: var(--proper-index);
+
+  color: var(--proper-color);
+}
+
+/* 操作点を描き直しても、押下からクリックまで盤面自身がイベントを受け取る。 */
+.puzzle-board > * {
+  pointer-events: none;
+}
+
+.puzzle-board {
   touch-action: manipulation;
 }
 

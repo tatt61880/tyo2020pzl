@@ -11,7 +11,6 @@
   const nextId = [];
   let pointSize;
 
-  const colorFillBackground = 'white';
   const colorFillUnusedPiece = '#ddd';
   const colorStrokeUnusedPiece = '#aaa';
   const colorFillProperPieceDefault = '#0080d0';
@@ -93,12 +92,10 @@
   let clickCount = { total: 0, red: 0, green: 0 };
   let completedFlag = false;
 
-  let canvas;
-  let canvasTarget;
+  let boardMain;
+  let boardTarget;
   let centerX;
   let centerY;
-  let ctx;
-  let ctxTarget;
 
   let scale;
   const r = [];
@@ -122,12 +119,6 @@
   const targetCxs = [];
   const targetCys = [];
   const targetUnusedFlags = [];
-
-  const completionImage = new Image();
-  completionImage.onload = () => {
-    if (completedFlag) draw();
-  };
-  completionImage.src = './images/completion.svg?2026.12.05';
 
   const myImg = new Image();
   let bShapeImage = false;
@@ -214,6 +205,7 @@
         case OptionType.radio:
           {
             const elems = document.getElementsByName(`options-${optionName}`);
+            options[optionName] = '';
             for (const elem of elems) {
               if (elem.checked) {
                 options[optionName] = elem.value;
@@ -297,9 +289,9 @@
       selectLevel.value = String(num);
     }
 
-    canvas = document.getElementById('canvasMain');
-    canvasTarget = document.getElementById('canvasTarget');
-    canvas.addEventListener('click', onClick);
+    boardMain = document.getElementById('boardMain');
+    boardTarget = document.getElementById('boardTarget');
+    boardMain.addEventListener('click', onClick);
 
     updateTargetLocation();
     updateShapeType();
@@ -324,16 +316,8 @@
   }
 
   function initScale() {
-    // 計算座標は固定し、画面サイズに応じた拡縮はCSSに任せる。
-    const canvasSize = 600;
-    canvas.setAttribute('width', canvasSize);
-    canvas.setAttribute('height', canvasSize);
-    canvasTarget.setAttribute('width', canvasSize);
-    canvasTarget.setAttribute('height', canvasSize);
-    centerX = canvas.width / 2;
-    centerY = canvas.height / 2;
-    ctx = canvas.getContext('2d');
-    ctxTarget = canvasTarget.getContext('2d');
+    centerX = boardMain.viewBox.baseVal.width / 2;
+    centerY = boardMain.viewBox.baseVal.height / 2;
     scale = (centerX * 3) / 2 / num;
     pointSize = (10 * scale) / 25;
     if (pointSize > 15) pointSize = 15;
@@ -347,7 +331,7 @@
         options.target = elem.value;
       }
     }
-    document.getElementById('divTargetCanvas').style.display =
+    document.getElementById('divTargetBoard').style.display =
       options.target === 'other' ? 'block' : 'none';
   }
 
@@ -790,481 +774,317 @@
     if (numUrl !== num) location.search = `?level=${num}`;
   }
 
-  function showIndex(idx, cx, cy, unusedFlag, bProperFlag) {
-    ctx.save();
-    if (unusedFlag) {
-      ctx.fillStyle = colorFillUnusedPieceIndex;
-    } else {
-      if (bProperFlag) {
-        ctx.fillStyle = colorFillProperPieceIndex;
-      } else {
-        ctx.fillStyle = colorFillNormalPieceIndex;
-      }
-    }
-    ctx.fillText(idx, cx - 4, cy + 4);
-    ctx.restore();
+  function svg(tag, attrs = {}) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
   }
 
-  function drawPiece(idx) {
-    const rectType = rectTypes[idx];
-    const cx = cxs[idx];
-    const cy = cys[idx];
-    const rot = rots[idx];
-    const unusedFlag = unusedFlags[idx];
-    const bProperFlag = options.coloredProperPieces && properFlags[idx] !== -1;
-
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.translate(cx, cy);
-    ctx.rotate((rot * Math.PI) / num);
-
-    if (unusedFlag) {
-      if (options.showUnusedPieces) {
-        ctx.fillStyle = colorFillUnusedPiece;
-        ctx.strokeStyle = colorStrokeUnusedPiece;
-        drawShape(ctx, rectType, true);
-      }
-    } else {
-      if (options.coloredProperPieces && bProperFlag) {
-        ctx.fillStyle = ctx.strokeStyle = colorFillProperPiece;
-      } else {
-        ctx.fillStyle = ctx.strokeStyle = colorFillNormalPiece;
-      }
-      drawShape(ctx, rectType, false);
+  // 菱形の頂点を (±1, 0), (0, ±1) として形を定義する。
+  // 直線の模様は座標だけを伸縮し、細長いピースでも輪郭の太さを一定に保つ。
+  function polygonPath(shape, w, h) {
+    function polygon(points) {
+      return 'M' + points.map(([x, y]) => `${x * w},${y * h}`).join(' ') + 'Z';
     }
-
-    if (options.showLozenges) {
-      ctx.strokeStyle = colorStrokeLozenge;
-      ctx.beginPath();
-      ctx.moveTo(0, rects[rectType].h);
-      ctx.lineTo(rects[rectType].w, 0);
-      ctx.lineTo(0, -rects[rectType].h);
-      ctx.lineTo(-rects[rectType].w, 0);
-      ctx.closePath();
-      ctx.stroke();
+    function diamond(x, y, radius) {
+      return polygon([[x, y + radius], [x + radius, y], [x, y - radius], [x - radius, y]]);
     }
-    ctx.restore();
-
-    if (options.showIndex) {
-      showIndex(idx, cx, cy, unusedFlag, bProperFlag);
+    switch (shape) {
+      case 'octagram':
+        return polygon([
+          [0, 1], [0.5, -0.5], [-1, 0], [0.5, 0.5],
+          [0, -1], [-0.5, 0.5], [1, 0], [-0.5, -0.5],
+        ]);
+      case 'octangle': {
+        const a = 1 / 3;
+        const b = 2 / 3;
+        return polygon([[a, b], [b, a], [b, -a], [a, -b], [-a, -b], [-b, -a], [-b, a], [-a, b]]);
+      }
+      case 'rectS':
+        return diamond(0, 0, 0.5);
+      case 'rect':
+        return diamond(0, 0, 0.8);
+      case 'rects':
+        return diamond(0, 0.5, 0.4) + diamond(0.5, 0, 0.4) +
+          diamond(0, -0.5, 0.4) + diamond(-0.5, 0, 0.4);
+      case 'plus1':
+        return polygon([
+          [0.35, 0.65], [0.65, 0.35], [0.3, 0], [0.65, -0.35],
+          [0.35, -0.65], [0, -0.3], [-0.35, -0.65], [-0.65, -0.35],
+          [-0.3, 0], [-0.65, 0.35], [-0.35, 0.65], [0, 0.3],
+        ]);
+      case 'plus2': {
+        const a = 0.3 / Math.SQRT2;
+        const b = 1 - a;
+        return polygon([
+          [-a, b], [a, b], [a, a], [b, a], [b, -a], [a, -a],
+          [a, -b], [-a, -b], [-a, -a], [-b, -a], [-b, a], [-a, a],
+        ]);
+      }
+      case 'div': {
+        const a = 1 / 3;
+        const b = 2 / 3;
+        const inset = 0.28;
+        return polygon([[a, b], [b, a], [-a, -b], [-b, -a]]) +
+          polygon([[b, -a], [a, -b], [a - inset, inset - b], [b - inset, inset - a]]) +
+          polygon([[-b, a], [-a, b], [inset - a, b - inset], [inset - b, a - inset]]);
+      }
+      case 'lines':
+        return polygon([[-0.75, -0.25], [-1, 0], [-0.75, 0.25]]) +
+          polygon([[-0.25, 0.75], [0, 1], [0.25, 0.75], [0.25, -0.75], [0, -1], [-0.25, -0.75]]) +
+          polygon([[0.75, -0.25], [1, 0], [0.75, 0.25]]);
+      case 'lines2':
+        return polygon([[-0.75, -0.25], [-0.75, 0.25], [-0.25, 0.75], [-0.25, -0.75]]) +
+          polygon([[0.75, -0.25], [0.75, 0.25], [0.25, 0.75], [0.25, -0.75]]);
+      default:
+        return '';
     }
   }
 
-  function drawShape(ctx, rectType, strokeOn) {
-    ctx.save();
-    ctx.beginPath();
-    let h = rects[rectType].h;
-    let w = rects[rectType].w;
+  // 円弧の模様は正方形で描いてから、輪郭も含めて縦に伸縮する。
+  function arcPath(shape) {
+    const a = (Math.sqrt(3) - 1) / 2;
+    function arcs(radius, points) {
+      const start = points[points.length - 1];
+      return `M${start} ` + points.map((point) => `A${radius} ${radius} 0 0 1 ${point}`).join(' ');
+    }
+    switch (shape) {
+      case 'espille1':
+      case 'flower1':
+        return arcs(shape === 'flower1' ? 0.5 : Math.SQRT1_2, [
+          [0.5, 0.5], [0.5, -0.5], [-0.5, -0.5], [-0.5, 0.5],
+        ]);
+      case 'espille2':
+      case 'flower2':
+        return arcs(shape === 'flower2' ? Math.SQRT1_2 : 1, [
+          [1, 0], [0, -1], [-1, 0], [0, 1],
+        ]);
+      case 'cross1':
+        return arcs(1, [
+          [-a, 0], [-0.5, -0.5], [0, -a], [0.5, -0.5],
+          [a, 0], [0.5, 0.5], [0, a], [-0.5, 0.5],
+        ]);
+      case 'cross2':
+        return arcs(Math.SQRT2, [
+          [-a, -a], [0, -1], [a, -a], [1, 0],
+          [a, a], [0, 1], [-a, a], [-1, 0],
+        ]);
+      default:
+        return '';
+    }
+  }
+
+  function diamondPoints(w, h) {
+    return `0,${h} ${w},0 0,${-h} ${-w},0`;
+  }
+
+  function defineShape(defs, type) {
+    const { w, h } = rects[type];
+    const id = `${defs.id}-${type}`;
+    const shape = options.shape;
     if (bShapeImage) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(-w, 0);
-      ctx.lineTo(0, h);
-      ctx.lineTo(w, 0);
-      ctx.lineTo(0, -h);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(
-        myImg,
-        0,
-        0,
-        myImg.width,
-        myImg.height,
-        -w,
-        -h,
-        w * 2,
-        h * 2
-      );
-      ctx.restore();
-    } else if (options.shape === 'ellipse') {
-      ctx.scale(1, h / w);
-      ctx.arc(0, 0, w / Math.sqrt(2.0), 0, 2 * Math.PI, false);
-    } else if (options.shape === 'octagram') {
-      const hDiv2 = h / 2;
-      const wDiv2 = w / 2;
-      ctx.moveTo(0, h);
-      ctx.lineTo(wDiv2, -hDiv2);
-      ctx.lineTo(-w, 0);
-      ctx.lineTo(wDiv2, hDiv2);
-      ctx.lineTo(0, -h);
-      ctx.lineTo(-wDiv2, hDiv2);
-      ctx.lineTo(w, 0);
-      ctx.lineTo(-wDiv2, -hDiv2);
-      ctx.closePath();
-    } else if (options.shape === 'octangle') {
-      ctx.moveTo(w / 3, (h * 2) / 3);
-      ctx.lineTo((w * 2) / 3, h / 3);
-      ctx.lineTo((w * 2) / 3, -h / 3);
-      ctx.lineTo(w / 3, (-h * 2) / 3);
-      ctx.lineTo(-w / 3, (-h * 2) / 3);
-      ctx.lineTo((-w * 2) / 3, -h / 3);
-      ctx.lineTo((-w * 2) / 3, h / 3);
-      ctx.lineTo(-w / 3, (h * 2) / 3);
-      ctx.closePath();
-    } else if (options.shape === 'espille1') {
-      // ※ellipseの逆スペル
-      ctx.scale(1, h / w);
-      const r = w / Math.sqrt(2.0);
-      const piDiv4 = Math.PI / 4;
-      ctx.arc(0, w, r, 5 * piDiv4, 7 * piDiv4, false);
-      ctx.arc(w, 0, r, 3 * piDiv4, 5 * piDiv4, false);
-      ctx.arc(0, -w, r, piDiv4, 3 * piDiv4, false);
-      ctx.arc(-w, 0, r, -1 * piDiv4, piDiv4, false);
-    } else if (options.shape === 'espille2') {
-      ctx.scale(1, h / w);
-      const r = w;
-      const piDiv2 = Math.PI / 2;
-      ctx.arc(w, w, r, 2 * piDiv2, 3 * piDiv2, false);
-      ctx.arc(w, -w, r, piDiv2, 2 * piDiv2, false);
-      ctx.arc(-w, -w, r, 0 * piDiv2, piDiv2, false);
-      ctx.arc(-w, w, r, -1 * piDiv2, 0 * piDiv2, false);
-    } else if (options.shape === 'cross1') {
-      const wDiv2 = w / 2;
-      const r = w;
-      ctx.scale(1, h / w);
-      const piDiv6 = Math.PI / 6;
-      ctx.arc(wDiv2, wDiv2, r, 6 * piDiv6, 7 * piDiv6, false);
-      ctx.arc(wDiv2, -wDiv2, r, 5 * piDiv6, 6 * piDiv6, false);
-      ctx.arc(-wDiv2, wDiv2, r, 9 * piDiv6, 10 * piDiv6, false);
-      ctx.arc(wDiv2, wDiv2, r, 8 * piDiv6, 9 * piDiv6, false);
-      ctx.arc(-wDiv2, -wDiv2, r, 0 * piDiv6, piDiv6, false);
-      ctx.arc(-wDiv2, wDiv2, r, 11 * piDiv6, 12 * piDiv6, false);
-      ctx.arc(wDiv2, -wDiv2, r, 3 * piDiv6, 4 * piDiv6, false);
-      ctx.arc(-wDiv2, -wDiv2, r, 2 * piDiv6, 3 * piDiv6, false);
-    } else if (options.shape === 'cross2') {
-      const r = w * Math.sqrt(2.0);
-      ctx.scale(1, h / w);
-      const piDiv12 = Math.PI / 12;
-      ctx.arc(0, w, r, 15 * piDiv12, 17 * piDiv12, false);
-      ctx.arc(w, 0, r, 13 * piDiv12, 15 * piDiv12, false);
-      ctx.arc(-w, 0, r, 21 * piDiv12, 23 * piDiv12, false);
-      ctx.arc(0, w, r, 19 * piDiv12, 21 * piDiv12, false);
-      ctx.arc(0, -w, r, 3 * piDiv12, 5 * piDiv12, false);
-      ctx.arc(-w, 0, r, 25 * piDiv12, 27 * piDiv12, false);
-      ctx.arc(w, 0, r, 9 * piDiv12, 11 * piDiv12, false);
-      ctx.arc(0, -w, r, 7 * piDiv12, 9 * piDiv12, false);
-    } else if (options.shape === 'flower1') {
-      const wDiv2 = w / 2;
-      const r = wDiv2;
-      ctx.scale(1, h / w);
-      const piDiv2 = Math.PI / 2;
-      ctx.arc(0, wDiv2, r, 2 * piDiv2, 4 * piDiv2, false);
-      ctx.arc(wDiv2, 0, r, piDiv2, 3 * piDiv2, false);
-      ctx.arc(0, -wDiv2, r, 0 * piDiv2, 2 * piDiv2, false);
-      ctx.arc(-wDiv2, 0, r, 3 * piDiv2, piDiv2, false);
-    } else if (options.shape === 'flower2') {
-      const wDiv2 = w / 2;
-      const r = wDiv2 * Math.sqrt(2.0);
-      ctx.scale(1, h / w);
-      const piDiv4 = Math.PI / 4;
-      ctx.arc(wDiv2, wDiv2, r, 3 * piDiv4, 7 * piDiv4, false);
-      ctx.arc(wDiv2, -wDiv2, r, piDiv4, 5 * piDiv4, false);
-      ctx.arc(-wDiv2, -wDiv2, r, 7 * piDiv4, 3 * piDiv4, false);
-      ctx.arc(-wDiv2, wDiv2, r, 5 * piDiv4, piDiv4, false);
-    } else if (options.shape === 'rectS') {
-      const rate = 0.5;
-      ctx.moveTo(0, h * rate);
-      ctx.lineTo(w * rate, 0);
-      ctx.lineTo(0, -h * rate);
-      ctx.lineTo(-w * rate, 0);
-      ctx.closePath();
-    } else if (options.shape === 'rect') {
-      const rate = 0.8;
-      ctx.moveTo(0, h * rate);
-      ctx.lineTo(w * rate, 0);
-      ctx.lineTo(0, -h * rate);
-      ctx.lineTo(-w * rate, 0);
-      ctx.closePath();
-    } else if (options.shape === 'rects') {
-      const paddingRate = 0.1;
-      const wDiv2 = w / 2;
-      const hDiv2 = h / 2;
-
-      {
-        ctx.beginPath();
-        ctx.moveTo(0, h * (1 - paddingRate));
-        ctx.lineTo(wDiv2 * (1 - paddingRate * 2), hDiv2);
-        ctx.lineTo(0, h * paddingRate);
-        ctx.lineTo(-wDiv2 * (1 - paddingRate * 2), hDiv2);
-        ctx.closePath();
+      const clip = svg('clipPath', { id: id + '-clip' });
+      clip.append(svg('polygon', { points: diamondPoints(w, h) }));
+      defs.append(clip, svg('image', {
+        id, href: imageUrl, x: -w, y: -h, width: 2 * w, height: 2 * h,
+        preserveAspectRatio: 'none', 'clip-path': `url(#${clip.id})`,
+      }));
+    } else if (shape === 'ellipse') {
+      defs.append(svg('circle', { id, r: w / Math.SQRT2, transform: `scale(1 ${h / w})` }));
+    } else if (shape.startsWith('circle')) {
+      const radii = {
+        circle1: h / 2,
+        circle2: (w * h) / Math.hypot(w, h),
+        circle3: rects[0].h / 2,
+        circle4: (rects[0].w * rects[0].h) / Math.hypot(rects[0].w, rects[0].h),
+        circle5: h,
+        circle6: w,
+      };
+      defs.append(svg('circle', { id, r: radii[shape] }));
+    } else if (shape === '') {
+      defs.append(svg('rect', { id, x: -w / 2, y: -h / 2, width: w, height: h }));
+    } else if (shape !== 'none') {
+      const arcs = arcPath(shape);
+      const path = svg('path', { id, d: arcs || polygonPath(shape, w, h) });
+      if (arcs) {
+        path.setAttribute('transform', `scale(${w} ${h})`);
+        path.setAttribute('stroke-width', 1 / w);
       }
-      ctx.fill();
-      {
-        ctx.beginPath();
-        ctx.moveTo(wDiv2, hDiv2 * (1 - paddingRate * 2));
-        ctx.lineTo(w * (1 - paddingRate), 0);
-        ctx.lineTo(wDiv2, -hDiv2 * (1 - paddingRate * 2));
-        ctx.lineTo(w * paddingRate, 0);
-        ctx.closePath();
-      }
-      ctx.fill();
-      {
-        ctx.beginPath();
-        ctx.moveTo(0, -h * (1 - paddingRate));
-        ctx.lineTo(wDiv2 * (1 - paddingRate * 2), -hDiv2);
-        ctx.lineTo(0, -h * paddingRate);
-        ctx.lineTo(-wDiv2 * (1 - paddingRate * 2), -hDiv2);
-        ctx.closePath();
-      }
-      ctx.fill();
-      {
-        ctx.beginPath();
-        ctx.moveTo(-wDiv2, hDiv2 * (1 - paddingRate * 2));
-        ctx.lineTo(-w * (1 - paddingRate), 0);
-        ctx.lineTo(-wDiv2, -hDiv2 * (1 - paddingRate * 2));
-        ctx.lineTo(-w * paddingRate, 0);
-        ctx.closePath();
-      }
-      ctx.fill();
-      if (strokeOn) {
-        // TODO 暫定的にコピペで実装しているのをまともなコードに修正する。
-        {
-          ctx.beginPath();
-          ctx.moveTo(0, h * (1 - paddingRate));
-          ctx.lineTo(wDiv2 * (1 - paddingRate * 2), hDiv2);
-          ctx.lineTo(0, h * paddingRate);
-          ctx.lineTo(-wDiv2 * (1 - paddingRate * 2), hDiv2);
-          ctx.closePath();
-        }
-        ctx.stroke();
-        {
-          ctx.beginPath();
-          ctx.moveTo(wDiv2, hDiv2 * (1 - paddingRate * 2));
-          ctx.lineTo(w * (1 - paddingRate), 0);
-          ctx.lineTo(wDiv2, -hDiv2 * (1 - paddingRate * 2));
-          ctx.lineTo(w * paddingRate, 0);
-          ctx.closePath();
-        }
-        ctx.stroke();
-        {
-          ctx.beginPath();
-          ctx.moveTo(0, -h * (1 - paddingRate));
-          ctx.lineTo(wDiv2 * (1 - paddingRate * 2), -hDiv2);
-          ctx.lineTo(0, -h * paddingRate);
-          ctx.lineTo(-wDiv2 * (1 - paddingRate * 2), -hDiv2);
-          ctx.closePath();
-        }
-        ctx.stroke();
-        {
-          ctx.beginPath();
-          ctx.moveTo(-wDiv2, hDiv2 * (1 - paddingRate * 2));
-          ctx.lineTo(-w * (1 - paddingRate), 0);
-          ctx.lineTo(-wDiv2, -hDiv2 * (1 - paddingRate * 2));
-          ctx.lineTo(-w * paddingRate, 0);
-          ctx.closePath();
-        }
-        ctx.stroke();
-      }
-    } else if (options.shape === 'plus1') {
-      const widthRate = 0.3;
-      const wDiv2 = w / 2;
-      const hDiv2 = h / 2;
-      ctx.moveTo(wDiv2 * (1 - widthRate), hDiv2 * (1 + widthRate));
-      ctx.lineTo(wDiv2 * (1 + widthRate), hDiv2 * (1 - widthRate));
-      ctx.lineTo(w * widthRate, 0);
-      ctx.lineTo(wDiv2 * (1 + widthRate), -hDiv2 * (1 - widthRate));
-      ctx.lineTo(wDiv2 * (1 - widthRate), -hDiv2 * (1 + widthRate));
-      ctx.lineTo(0, -h * widthRate);
-      ctx.lineTo(-wDiv2 * (1 - widthRate), -hDiv2 * (1 + widthRate));
-      ctx.lineTo(-wDiv2 * (1 + widthRate), -hDiv2 * (1 - widthRate));
-      ctx.lineTo(-w * widthRate, 0);
-      ctx.lineTo(-wDiv2 * (1 + widthRate), hDiv2 * (1 - widthRate));
-      ctx.lineTo(-wDiv2 * (1 - widthRate), hDiv2 * (1 + widthRate));
-      ctx.lineTo(0, h * widthRate);
-      ctx.closePath();
-    } else if (options.shape === 'plus2') {
-      const widthRate = 0.3 / Math.sqrt(2.0);
-      ctx.moveTo(-w * widthRate, h * (1 - widthRate));
-      ctx.lineTo(w * widthRate, h * (1 - widthRate));
-      ctx.lineTo(w * widthRate, h * widthRate);
-      ctx.lineTo(w * (1 - widthRate), h * widthRate);
-      ctx.lineTo(w * (1 - widthRate), -h * widthRate);
-      ctx.lineTo(w * widthRate, -h * widthRate);
-      ctx.lineTo(w * widthRate, -h * (1 - widthRate));
-      ctx.lineTo(-w * widthRate, -h * (1 - widthRate));
-      ctx.lineTo(-w * widthRate, -h * widthRate);
-      ctx.lineTo(-w * (1 - widthRate), -h * widthRate);
-      ctx.lineTo(-w * (1 - widthRate), h * widthRate);
-      ctx.lineTo(-w * widthRate, h * widthRate);
-      ctx.closePath();
-    } else if (options.shape === 'div') {
-      {
-        ctx.beginPath();
-        ctx.moveTo(w / 3, (h * 2) / 3);
-        ctx.lineTo((w * 2) / 3, h / 3);
-        ctx.lineTo(-w / 3, (-h * 2) / 3);
-        ctx.lineTo((-w * 2) / 3, -h / 3);
-        ctx.closePath();
-        ctx.fill();
-      }
-      {
-        ctx.beginPath();
-        ctx.moveTo((w * 2) / 3, -h / 3);
-        ctx.lineTo(w / 3, (-h * 2) / 3);
-        ctx.lineTo(
-          (w / 3) * 0.72 - ((w * 2) / 3) * 0.28,
-          ((-h * 2) / 3) * 0.72 + (h / 3) * 0.28
-        );
-        ctx.lineTo(
-          ((w * 2) / 3) * 0.72 - (w / 3) * 0.28,
-          (-h / 3) * 0.72 + ((h * 2) / 3) * 0.28
-        );
-        ctx.closePath();
-        ctx.fill();
-      }
-      {
-        ctx.beginPath();
-        ctx.moveTo((-w * 2) / 3, h / 3);
-        ctx.lineTo(-w / 3, (h * 2) / 3);
-        ctx.lineTo(
-          (-w / 3) * 0.72 + ((w * 2) / 3) * 0.28,
-          ((h * 2) / 3) * 0.72 - (h / 3) * 0.28
-        );
-        ctx.lineTo(
-          ((-w * 2) / 3) * 0.72 + (w / 3) * 0.28,
-          (h / 3) * 0.72 - ((h * 2) / 3) * 0.28
-        );
-        ctx.closePath();
-        ctx.fill();
-      }
-    } else if (options.shape === 'circle1') {
-      ctx.arc(0, 0, 0.5 * h, 0, 2 * Math.PI, false);
-    } else if (options.shape === 'circle2') {
-      ctx.arc(0, 0, (w * h) / Math.sqrt(w * w + h * h), 0, 2 * Math.PI, false);
-    } else if (options.shape === 'circle3') {
-      h = rects[0].h;
-      ctx.arc(0, 0, 0.5 * h, 0, 2 * Math.PI, false);
-    } else if (options.shape === 'circle4') {
-      h = rects[0].h;
-      w = rects[0].w;
-      ctx.arc(0, 0, (w * h) / Math.sqrt(w * w + h * h), 0, 2 * Math.PI, false);
-    } else if (options.shape === 'circle5') {
-      ctx.arc(0, 0, h, 0, 2 * Math.PI, false);
-    } else if (options.shape === 'circle6') {
-      ctx.arc(0, 0, w, 0, 2 * Math.PI, false);
-    } else if (options.shape === 'lines') {
-      const widthRate = 0.25;
-      const rate = 1 - widthRate;
-      ctx.beginPath();
-      ctx.moveTo(-w * rate, -h * widthRate);
-      ctx.lineTo(-w, 0);
-      ctx.lineTo(-w * rate, h * widthRate);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(-w * widthRate, h * rate);
-      ctx.lineTo(0, h);
-      ctx.lineTo(w * widthRate, h * rate);
-      ctx.lineTo(w * widthRate, -h * rate);
-      ctx.lineTo(0, -h);
-      ctx.lineTo(-w * widthRate, -h * rate);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(w * rate, -h * widthRate);
-      ctx.lineTo(w, 0);
-      ctx.lineTo(w * rate, h * widthRate);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-    } else if (options.shape === 'lines2') {
-      const widthRate = 0.25;
-      const rate = 1 - widthRate;
-      ctx.beginPath();
-      ctx.moveTo(-w * rate, -h * widthRate);
-      ctx.lineTo(-w * rate, h * widthRate);
-      ctx.lineTo(-w * widthRate, h * rate);
-      ctx.lineTo(-w * widthRate, -h * rate);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(w * rate, -h * widthRate);
-      ctx.lineTo(w * rate, h * widthRate);
-      ctx.lineTo(w * widthRate, h * rate);
-      ctx.lineTo(w * widthRate, -h * rate);
-      ctx.closePath();
-      ctx.fill();
-      ctx.beginPath();
-    } else if (options.shape === 'none') {
-      1;
-    } else {
-      ctx.rect(-w / 2, -h / 2, w, h);
+      defs.append(path);
     }
-
-    if (options.shape !== 'rects' && options.shape !== 'div' && !bShapeImage) {
-      if (options.shape === 'circle5' || options.shape === 'circle6') {
-        ctx.stroke();
-      } else {
-        ctx.fill();
-        if (strokeOn) ctx.stroke();
-      }
-    }
-    ctx.restore();
   }
 
-  function drawTarget(ctx, smallSize, normalColor) {
-    ctx.save();
-    if (!normalColor) {
-      ctx.strokeStyle = colorStrokeTargetPiece;
-      ctx.fillStyle = colorFillTargetPiece;
+  function createShape(board, type, unused, overlay) {
+    if (!bShapeImage && options.shape === 'none') return null;
+    let fill = 'currentColor';
+    let stroke = 'none';
+    if (unused) {
+      fill = colorFillUnusedPiece;
+      stroke = colorStrokeUnusedPiece;
+    } else if (overlay) {
+      fill = colorFillTargetPiece;
+      stroke = colorStrokeTargetPiece;
     }
-    for (let idx = 0; idx < pieceNum; idx++) {
-      if (targetUnusedFlags[idx]) continue;
-      const rectType = targetRectTypes[idx];
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      if (smallSize) ctx.scale(0.19, 0.19);
-      if (normalColor) {
-        if (options.coloredProperPieces && properFlagsTarget[idx] !== -1) {
-          ctx.fillStyle = ctx.strokeStyle = colorFillProperPiece;
-        } else {
-          ctx.fillStyle = ctx.strokeStyle = colorFillNormalPiece;
-        }
-      }
-      ctx.translate(targetCxs[idx], targetCys[idx]);
-      ctx.rotate((targetRots[idx] * Math.PI) / num);
-      drawShape(ctx, rectType, !normalColor);
+    if (options.shape === 'circle5' || options.shape === 'circle6') {
+      if (stroke === 'none') stroke = fill;
+      fill = 'none';
+    } else if (['div', 'lines', 'lines2'].includes(options.shape)) {
+      stroke = 'none';
     }
-    ctx.restore();
+    return svg('use', { href: `#${board.id}-shape-${type}`, fill, stroke });
   }
 
-  function drawPoints() {
-    ctx.save();
-    for (let i = 0; i < pointNum; i++) {
-      const px = clickPoints[i].px;
-      const py = clickPoints[i].py;
-      if (clickPoints[i].trio) {
-        ctx.fillStyle = colorFillPoint3;
-        ctx.strokeStyle = colorStrokePoint3;
-      } else {
-        ctx.fillStyle = colorFillPoint2;
-        ctx.strokeStyle = colorStrokePoint2;
+  function createPiece(id) {
+    const type = rectTypes[id];
+    const angle = rots[id] * 180 / num;
+    const group = svg('g');
+    if (!unusedFlags[id] || options.showUnusedPieces) {
+      const shape = createShape(boardMain, type, unusedFlags[id], false);
+      if (shape) {
+        shape.setAttribute('transform', `rotate(${angle})`);
+        group.append(shape);
       }
-      ctx.beginPath();
-      ctx.rect(px - pointSize / 2, py - pointSize / 2, pointSize, pointSize);
-      ctx.fill();
-      ctx.stroke();
     }
-    ctx.restore();
+    if (options.showLozenges) {
+      const { w, h } = rects[type];
+      group.append(svg('polygon', {
+        points: diamondPoints(w, h), transform: `rotate(${angle})`,
+        fill: 'none', stroke: 'var(--lozenge)',
+      }));
+    }
+    if (options.showIndex) {
+      const label = svg('text', {
+        x: -4, y: 4, 'font-size': 10, 'font-family': 'sans-serif',
+        fill: unusedFlags[id] ? colorFillUnusedPieceIndex : 'var(--index-color)',
+      });
+      label.textContent = id;
+      group.append(label);
+    }
+    return { group };
   }
 
-  function drawLines() {
-    ctx.save();
-    ctx.strokeStyle = 'magenta';
+  function createTarget(board) {
+    const overlay = options.target === 'front' || options.target === 'back';
+    const group = svg('g');
+    if (options.target === 'topLeft') group.setAttribute('transform', 'scale(0.19)');
+    for (let i = 0; i < pieceNum; i++) {
+      if (targetUnusedFlags[i]) continue;
+      const shape = createShape(board, targetRectTypes[i], false, overlay);
+      if (!shape) continue;
+      const angle = targetRots[i] * 180 / num;
+      shape.setAttribute('transform', `translate(${targetCxs[i]} ${targetCys[i]}) rotate(${angle})`);
+      group.append(shape);
+      if (!overlay) targetViews[i] = shape;
+    }
+    board.append(group);
+    return group;
+  }
+
+  function updatePoints() {
+    let red = '';
+    let green = '';
+    for (const { px, py, trio } of clickPoints) {
+      const x = px - pointSize / 2;
+      const y = py - pointSize / 2;
+      const square = `M${x} ${y}h${pointSize}v${pointSize}h${-pointSize}Z`;
+      if (trio) red += square;
+      else green += square;
+    }
+    redPoints.setAttribute('d', red);
+    greenPoints.setAttribute('d', green);
+  }
+
+  function updateLines() {
+    let d = '';
     for (let i = 0; i < pieceNum * 4; i++) {
       const j = pairVertex[i];
-      if (j === -1) continue;
-      const idxI = Math.floor(i / 4);
-      const idxJ = Math.floor(j / 4);
-      ctx.beginPath();
-      ctx.moveTo(cxs[idxI], cys[idxI]);
-      ctx.lineTo(cxs[idxJ], cys[idxJ]);
-      ctx.stroke();
+      if (j < i) continue;
+      const a = Math.floor(i / 4);
+      const b = Math.floor(j / 4);
+      d += `M${cxs[a]} ${cys[a]}L${cxs[b]} ${cys[b]}`;
     }
-    ctx.restore();
+    lines.setAttribute('d', d);
+  }
+
+  const pieceViews = [];
+  const targetViews = [];
+  let targetGroup;
+  let redPoints;
+  let greenPoints;
+  let lines;
+  let completion;
+
+  function resetBoard(board) {
+    const defs = svg('defs', { id: board.id + '-shape' });
+    for (const type of new Set(rectTypes)) defineShape(defs, type);
+    board.replaceChildren(defs);
+  }
+
+  function updateColors() {
+    for (const board of [boardMain, boardTarget]) {
+      board.style.setProperty('--normal-color', colorFillNormalPiece);
+      board.style.setProperty('--proper-color', colorFillProperPiece);
+      board.style.setProperty('--normal-index', colorFillNormalPieceIndex);
+      board.style.setProperty('--proper-index', colorFillProperPieceIndex);
+      board.style.setProperty('--lozenge', colorStrokeLozenge);
+    }
+  }
+
+  // 形や表示オプションを変更したときだけSVGの構成を作り直す。
+  function draw() {
+    resetBoard(boardMain);
+    boardTarget.replaceChildren();
+    targetViews.length = 0;
+    if (options.target === 'other') {
+      resetBoard(boardTarget);
+      targetGroup = createTarget(boardTarget);
+    } else if (options.target === 'topLeft' || options.target === 'back') {
+      targetGroup = createTarget(boardMain);
+    }
+    const pieces = svg('g');
+    for (let i = 0; i < pieceNum; i++) {
+      pieceViews[i] = createPiece(i);
+      pieces.append(pieceViews[i].group);
+    }
+    boardMain.append(pieces);
+    if (options.target === 'front') targetGroup = createTarget(boardMain);
+
+    if (options.showPoints) {
+      redPoints = svg('path', { fill: colorFillPoint3, stroke: colorStrokePoint3 });
+      greenPoints = svg('path', { fill: colorFillPoint2, stroke: colorStrokePoint2 });
+      boardMain.append(redPoints, greenPoints);
+    }
+    if (options.showLines) {
+      lines = svg('path', { fill: 'none', stroke: 'magenta' });
+      boardMain.append(lines);
+    }
+    completion = svg('image', {
+      href: './images/completion.svg?2026.12.05', width: 128, height: 86,
+    });
+    boardMain.append(completion);
+    updateColors();
+    updateBoard();
+  }
+
+  function updateBoard() {
+    // 手順の再生中も定義と描画順を保ち、移動したピースだけを更新する。
+    for (let i = 0; i < pieceNum; i++) {
+      const view = pieceViews[i];
+      const x = cxs[i];
+      const y = cys[i];
+      if (view.x === x && view.y === y) continue;
+      view.group.setAttribute('transform', `translate(${x} ${y})`);
+      view.group.classList.toggle('proper', options.coloredProperPieces && properFlags[i] !== -1);
+      view.x = x;
+      view.y = y;
+    }
+    for (let i = 0; i < targetViews.length; i++) {
+      targetViews[i]?.classList.toggle('proper', options.coloredProperPieces && properFlagsTarget[i] !== -1);
+    }
+    if (options.showPoints) updatePoints();
+    if (options.showLines) updateLines();
+    if (options.target === 'topLeft') targetGroup.style.display = completedFlag ? 'none' : '';
+    completion.style.display = completedFlag ? '' : 'none';
   }
 
   function updateMoveCount(id, label, count) {
@@ -1273,39 +1093,6 @@
     line.querySelector('.red-count').textContent = count.red;
     line.querySelector('.green-count').textContent = count.green;
     line.querySelector('.count-detail').hidden = false;
-  }
-
-  function draw() {
-    updateMoveCount('textClickCount', `現在${clickCount.total}手目です。`, clickCount);
-    ctx.fillStyle = colorFillBackground;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctxTarget.fillStyle = colorFillBackground;
-    ctxTarget.fillRect(0, 0, canvasTarget.width, canvasTarget.height);
-
-    if (options.target === 'topLeft' && !completedFlag) {
-      drawTarget(ctx, true, true);
-    } else if (options.target === 'other') {
-      drawTarget(ctxTarget, false, true);
-    } else if (options.target === 'back') {
-      drawTarget(ctx, false, false);
-    }
-    for (let i = 0; i < pieceNum; i++) {
-      drawPiece(i, false);
-    }
-    if (options.target === 'front') {
-      drawTarget(ctx, false, false);
-    }
-
-    if (options.showPoints) {
-      drawPoints();
-    }
-    if (options.showLines) {
-      drawLines();
-    }
-
-    if (completedFlag && completionImage.complete && completionImage.naturalWidth) {
-      ctx.drawImage(completionImage, 0, 0);
-    }
   }
 
   const eps = 0.001;
@@ -1715,16 +1502,21 @@
         finish.dataset.savedata = firstCompletion.data;
       }
     }
-    draw();
+    updateMoveCount('textClickCount', `現在${clickCount.total}手目です。`, clickCount);
+    if (pieceViews.length === 0) {
+      draw();
+    } else {
+      updateBoard();
+    }
     addTweetButton(false);
   }
 
   function onClick(e) {
     if (e.button !== 0) return;
-    const bounds = canvas.getBoundingClientRect();
-    const ratio = canvas.width / bounds.width;
+    const bounds = boardMain.getBoundingClientRect();
+    const ratio = boardMain.viewBox.baseVal.width / bounds.width;
     const x = (e.clientX - bounds.left) * ratio;
-    const y = ((e.clientY - bounds.top) * canvas.height) / bounds.height;
+    const y = (e.clientY - bounds.top) * ratio;
     // 小さい画面でも操作点の判定範囲を確保する。
     const hitSize = Math.max(3 * pointSize, 12 * ratio);
     let minDistance = Infinity;
@@ -2140,7 +1932,7 @@
         elems.canvasForColor.height
       );
       drawHSV();
-      draw();
+      updateColors();
     }
   }
 
@@ -2274,7 +2066,7 @@
     satValue = satDefault;
     valValue = valDefault;
     drawColorSelector();
-    draw();
+    updateColors();
   }
 
   function onClickOpenClose(clickId) {
