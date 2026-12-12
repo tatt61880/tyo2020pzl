@@ -46,17 +46,17 @@
     showLozenges: {
       id: 'options-show-lozenges',
       type: OptionType.checkbox,
-      onchange: update,
+      onchange: draw,
     },
     typeColoring: {
       id: 'options-type-coloring',
       type: OptionType.checkbox,
-      onchange: update,
+      onchange: draw,
     },
     showAllBlock: {
       id: 'options-show-all-block',
       type: OptionType.checkbox,
-      onchange: update,
+      onchange: draw,
     },
   };
 
@@ -224,7 +224,7 @@
         rotateFlags[idx] = rotateFlag;
       }
     }
-    draw();
+    drawFrame();
   }
 
   function drawRect(idx) {
@@ -308,33 +308,29 @@
     ctx.clearRect(-centerX, -centerY, elemCanvas.width, elemCanvas.height);
     const isSlow = options.drawStyle === 'slow';
 
-    let bStep1Finished = false;
     for (let j = 0; j < num / 2 - 1; j++) {
       for (let i = 0; i < num; i++) {
         if (isSlow && j * num + i >= countStep1) {
-          continue;
+          return false;
         }
         drawRect(i * num + j);
-        if (j === num / 2 - 2 && i === num - 1) {
-          bStep1Finished = true;
-        }
       }
     }
+    return true;
+  }
 
-    if (isSlow) {
-      if (bStep1Finished) {
-        if (countStep2 <= countStep2Total) {
-          countStep2++;
-        }
+  // 表示設定の変更時は draw() だけを呼び、描画の進行はタイマーに任せる。
+  function drawFrame() {
+    const step1Finished = draw();
+    if (options.drawStyle !== 'slow' || countStep2 >= countStep2Total) return;
+
+    timerId = setTimeout(() => {
+      if (step1Finished) {
+        countStep2++;
       }
       countStep1 += Math.floor((num * num) / 169) + 1;
-    }
-
-    if (isSlow) {
-      if (countStep2 <= countStep2Total) {
-        timerId = setTimeout(draw, 40);
-      }
-    }
+      drawFrame();
+    }, 40);
   }
 
   function incNum() {
