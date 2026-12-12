@@ -54,11 +54,6 @@
     showUnusedPieces: { type: OptionType.checkbox, onchange: draw },
     showIndex: { type: OptionType.checkbox, onchange: draw },
     showLines: { type: OptionType.checkbox, onchange: draw },
-
-    showTweetButton: {
-      type: OptionType.checkbox,
-      onchange: updateProgressPost,
-    },
   };
 
   const elems = {
@@ -1374,12 +1369,6 @@
     return true;
   }
 
-  function updateProgressPost() {
-    const button = elems.buttonTweet;
-    button.hidden = !options.showTweetButton;
-    if (!button.hidden && !elems.currentStatus.hidden) button.search = getPostParams();
-  }
-
   function getPostParams(completion = null) {
     let title;
 
@@ -1595,7 +1584,6 @@
     // 再生やシークで操作ボタンが上下しないよう、履歴の末尾で必要な高さを確保する。
     const finishStep = history.at(-1)?.after.firstCompletion?.count.total;
     const twoRows = finishStep !== undefined && finishStep < history.length;
-    elems.currentStatus.classList.toggle('reserve-share', finishStep === history.length);
     elems.currentStatus.classList.toggle('reserve-row', twoRows && elems.currentStatus.hidden);
     finish.classList.toggle('reserve-row', twoRows && finish.hidden);
     if (firstCompletion !== null) {
@@ -1612,7 +1600,7 @@
     } else {
       updateBoard(direction);
     }
-    updateProgressPost();
+    if (!elems.currentStatus.hidden) elems.buttonTweet.search = getPostParams();
   }
 
   function onClick(e) {
