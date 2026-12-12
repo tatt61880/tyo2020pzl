@@ -253,9 +253,11 @@
     {
       const params = new URLSearchParams(location.search);
       level = params.has('level') ? Number(params.get('level')) : 12;
+      // 31〜50はURLからのみ開ける隠しレベル。
+      const MAX_SELECTABLE_LEVEL = 30;
       const MAX_LEVEL = 50;
       if (!Number.isInteger(level) || level < 4 || level > MAX_LEVEL) {
-        window.alert(`レベルは4〜${MAX_LEVEL}の整数を指定してください。レベル12を読み込みます。`);
+        window.alert('指定されたレベルは無効です。レベル12を読み込みます。');
         // 移動前のレベルのセーブデータを別の盤面で再生しない。
         location.search = '?level=12';
         return;
@@ -266,10 +268,10 @@
 
       document.getElementById('current-level').value = String(level);
       const selectLevel = document.getElementById('select-level');
-      for (let i = 4; i <= MAX_LEVEL; i++) {
+      for (let i = 4; i <= MAX_SELECTABLE_LEVEL; i++) {
         selectLevel.add(new Option(`レベル${i}`, String(i)));
       }
-      selectLevel.value = String(level);
+      selectLevel.value = String(Math.min(level, MAX_SELECTABLE_LEVEL));
     }
 
     boardMain = document.getElementById('board-main');
