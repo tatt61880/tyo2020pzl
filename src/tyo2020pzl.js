@@ -90,6 +90,7 @@
     rangeRandom: { change: onRandomSpeedChanged, input: onRandomSpeedChanged },
 
     canvasForColor: {},
+    currentColor: {},
   };
 
   let clickCount = { total: 0, red: 0, green: 0 };
@@ -1103,6 +1104,7 @@
   }
 
   function updateColors() {
+    elems.currentColor.style.backgroundColor = colorFillNormalPiece;
     for (const board of [boardMain, boardTarget]) {
       board.style.setProperty('--normal-color', colorFillNormalPiece);
       board.style.setProperty('--proper-color', colorFillProperPiece);

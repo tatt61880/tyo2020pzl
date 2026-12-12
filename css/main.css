@@ -691,6 +691,14 @@ button.round[aria-expanded='true']::after {
   resize: vertical;
 }
 
+.current-color {
+  width: 44px;
+  height: 21px;
+  forced-color-adjust: none;
+  border: 1px solid rgb(22 59 96 / 35%);
+  border-radius: 12px;
+}
+
 .current-shape {
   display: flex;
   gap: 5px;
