@@ -575,12 +575,125 @@ button[aria-expanded="true"] > span::before {
   resize: vertical;
 }
 
-.shape-file {
-  max-width: calc(100% - 30px);
+button.pattern-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.shape-preview img {
-  max-width: 100%;
+.current-shape {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 21px;
+  padding: 1px 9px;
+  font-size: 13px;
+  color: #163b60;
+  background-color: white;
+  border-radius: 12px;
+}
+
+.current-shape .shape-sample,
+.current-shape img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.shape-picker,
+.shape-actions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 9px;
+}
+
+.shape-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.shape-picker label,
+.shape-file {
+  position: relative;
+  justify-content: center;
+  max-width: none;
+  margin: 0;
+  font-weight: bold;
+  color: #004080;
+  touch-action: manipulation;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safariでの長押しによる文字選択を防ぐ */
+  -webkit-user-select: none;
+  user-select: none;
+  background-color: white;
+  border: 1px solid #b7cee4;
+  border-radius: 9px;
+}
+
+.shape-picker label {
+  min-height: 50px;
+}
+
+.shape-picker .shape-sample {
+  width: 40px;
+  height: 40px;
+}
+
+.shape-file,
+.shape-actions input[type="button"] {
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #245a8d;
+  border: 2px solid #245a8d;
+  border-radius: 10px;
+}
+
+.shape-picker input,
+.shape-file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.shape-picker label:has(:focus-visible),
+.shape-file:has(:focus-visible) {
+  outline: 3px solid #176bb1;
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .shape-picker label:hover,
+  .shape-file:hover {
+    border-color: #245a8d;
+  }
+}
+
+.shape-picker label:active,
+.shape-file:active {
+  filter: brightness(0.9) url("#button-press-offset");
+}
+
+.shape-picker label:has(:checked),
+.shape-picker:not(:has(:checked)) + .shape-actions .shape-file {
+  color: white;
+  background-color: #004080;
+  border-color: #004080;
+}
+
+@media (forced-colors: active) {
+  .shape-picker label:has(:checked),
+  .shape-picker:not(:has(:checked)) + .shape-actions .shape-file {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background-color: Highlight;
+    border-color: Highlight;
+  }
 }
 
 input[type="button"]:disabled {

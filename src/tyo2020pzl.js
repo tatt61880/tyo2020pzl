@@ -80,7 +80,7 @@
     textareaSavedata: { focus: () => setHistoryPlaying(false) },
 
     buttonDefaultColor: { click: onButtonClickDefaultColor },
-    buttonResetShape: { click: onButtonClickResetShape },
+    buttonResetShape: { click: () => document.getElementById('options-shape-default').click() },
     buttonRandom: {},
     buttonRandomInterval: { click: onButtonClickRandomInterval },
     buttonRandomIntervalStop: { click: onButtonClickRandomIntervalStop },
@@ -159,21 +159,21 @@
         const file = myFile.files[0];
         if (!file) return;
         removeShapeImage();
+        const selected = document.querySelector('input[name="options-shape"]:checked');
+        if (selected) selected.checked = false;
         const blobUrl = window.URL.createObjectURL(file);
         imageUrl = blobUrl;
         myImg.onload = function () {
           if (imageUrl !== blobUrl) return;
           bShapeImage = true;
-          const preview = document.createElement('img');
-          preview.src = blobUrl;
-          preview.alt = '選択した模様';
-          document.getElementById('myFileImg').replaceChildren(preview);
+          myImg.alt = '';
+          myImg.title = file.name;
+          document.getElementById('currentShape').replaceChildren(myImg, '画像');
           draw();
         };
         myImg.onerror = function () {
           if (imageUrl !== blobUrl) return;
-          removeShapeImage();
-          draw();
+          onOptionShapeChanged();
           window.alert(
             'この画像を読み込めませんでした。別の画像を選択してください。'
           );
@@ -297,7 +297,7 @@
     boardMain.addEventListener('click', onClick);
 
     updateTargetLocation();
-    updateShapeType();
+    initShapePicker();
     updateShowTweetButton();
 
     init();
@@ -338,13 +338,23 @@
       options.target === 'other' ? 'block' : 'none';
   }
 
-  function updateShapeType() {
-    const elems = document.getElementsByName('options-shape');
-    for (const elem of elems) {
-      if (elem.checked) {
-        options.shape = elem.value;
-      }
+  function initShapePicker() {
+    for (const radio of document.getElementsByName('options-shape')) {
+      const label = radio.labels[0];
+      label.title = radio.getAttribute('aria-label');
+      label.append(radio.value === 'none' ? label.title : createShapeSample(radio.value));
     }
+    showCurrentShape();
+  }
+
+  function showCurrentShape() {
+    const radio = document.querySelector(`input[name="options-shape"][value="${options.shape}"]`);
+    radio.checked = true;
+    const label = radio.labels[0];
+    const icon = label.querySelector('svg');
+    const current = document.getElementById('currentShape');
+    current.replaceChildren(label.title);
+    if (icon) current.prepend(icon.cloneNode(true));
   }
 
   function updateShowTweetButton() {
@@ -885,7 +895,6 @@
   function defineShape(defs, type) {
     const { w, h } = rects[type];
     const id = `${defs.id}-${type}`;
-    const shape = options.shape;
     if (bShapeImage) {
       const clip = svg('clipPath', { id: id + '-clip' });
       clip.append(svg('polygon', { points: diamondPoints(w, h) }));
@@ -893,29 +902,60 @@
         id, href: imageUrl, x: -w, y: -h, width: 2 * w, height: 2 * h,
         preserveAspectRatio: 'none', 'clip-path': `url(#${clip.id})`,
       }));
-    } else if (shape === 'ellipse') {
-      defs.append(svg('circle', { id, r: w / Math.SQRT2, transform: `scale(1 ${h / w})` }));
-    } else if (shape.startsWith('circle')) {
+    } else if (options.shape !== 'none') {
+      const element = createShapeElement(options.shape, w, h, rects[0]);
+      element.id = id;
+      defs.append(element);
+    }
+  }
+
+  function createShapeElement(shape, w, h, first) {
+    if (shape === '') return svg('rect', { x: -w / 2, y: -h / 2, width: w, height: h });
+    if (shape === 'ellipse') {
+      return svg('circle', { r: w / Math.SQRT2, transform: `scale(1 ${h / w})` });
+    }
+    if (shape.startsWith('circle')) {
       const radii = {
         circle1: h / 2,
         circle2: (w * h) / Math.hypot(w, h),
-        circle3: rects[0].h / 2,
-        circle4: (rects[0].w * rects[0].h) / Math.hypot(rects[0].w, rects[0].h),
+        circle3: first.h / 2,
+        circle4: (first.w * first.h) / Math.hypot(first.w, first.h),
         circle5: h,
         circle6: w,
       };
-      defs.append(svg('circle', { id, r: radii[shape] }));
-    } else if (shape === '') {
-      defs.append(svg('rect', { id, x: -w / 2, y: -h / 2, width: w, height: h }));
-    } else if (shape !== 'none') {
-      const arcs = arcPath(shape);
-      const path = svg('path', { id, d: arcs || polygonPath(shape, w, h) });
-      if (arcs) {
-        path.setAttribute('transform', `scale(${w} ${h})`);
-        path.setAttribute('stroke-width', 1 / w);
-      }
-      defs.append(path);
+      return svg('circle', { r: radii[shape] });
     }
+    const arcs = arcPath(shape);
+    const path = svg('path', { d: arcs || polygonPath(shape, w, h) });
+    if (arcs) {
+      path.setAttribute('transform', `scale(${w} ${h})`);
+      path.setAttribute('stroke-width', 1 / w);
+    }
+    return path;
+  }
+
+  function createShapeSample(shape) {
+    const sample = svg('svg', {
+      class: 'shape-sample', viewBox: '-24 -24 48 48', 'aria-hidden': true, fill: 'currentColor',
+    });
+    if (shape.startsWith('circle')) {
+      // 大きさの異なる菱形を想定し、基準のピースに合わせる円と区別する。
+      const circle = createShapeElement(shape, 21, 15, { w: 24, h: 10 });
+      if (shape === 'circle5' || shape === 'circle6') {
+        circle.setAttribute('fill', 'none');
+        circle.setAttribute('stroke', 'currentColor');
+        circle.setAttribute('stroke-width', 2.5);
+      }
+      sample.append(circle);
+    } else if (shape === '' || shape === 'ellipse') {
+      sample.append(createShapeElement(shape, 26, 17));
+    } else {
+      // 「十」「×」「田」などの向きを名前に合わせる。
+      const group = svg('g', { transform: shape === 'div' ? 'rotate(-45)' : 'rotate(45)' });
+      group.append(createShapeElement(shape, 23, 23));
+      sample.append(group);
+    }
+    return sample;
   }
 
   function createShape(board, type, unused, overlay) {
@@ -1820,25 +1860,15 @@
     myImg.onerror = null;
     if (imageUrl !== null) window.URL.revokeObjectURL(imageUrl);
     imageUrl = null;
-    document.getElementById('myFileImg').innerText = '';
   }
   function onOptionShapeChanged() {
-    updateShapeType();
     removeShapeImage();
+    document.getElementById('myFile').value = '';
+    showCurrentShape();
     draw();
   }
   function onOptionShowTweetButtonChanged() {
     updateShowTweetButton();
-  }
-
-  function onButtonClickResetShape(event) {
-    event.preventDefault();
-    options.shape = '';
-    const elems = document.getElementsByName('options-shape');
-    for (const elem of elems) {
-      elem.checked = false;
-    }
-    onOptionShapeChanged();
   }
 
   // ======================================================================

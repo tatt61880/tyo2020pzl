@@ -177,88 +177,52 @@
             </div>
 
             <div class="round option-sub">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('pattern')" class="round option-category"
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('pattern')" class="round option-category pattern-toggle"
                 aria-controls="pattern" aria-expanded="false">
                 <span id="patternTitle">模様</span>
+                <small id="currentShape" class="current-shape"></small>
               </button>
               <div id="pattern" style="display: none; clear: both;">
-                <input type="file" accept="image/*" id="myFile" class="shape-file" aria-label="模様に使う画像">
-                <div style="text-align: center;">
+                <div class="shape-picker" role="radiogroup" aria-labelledby="patternTitle">
+                  <label><input type="radio" name="options-shape" value="" id="options-shape-default" checked aria-label="標準"></label>
+                  <label><input type="radio" name="options-shape" value="ellipse" id="options-shape-ellipse" aria-label="楕円"></label>
+                  <label><input type="radio" name="options-shape" value="octangle" id="options-shape-octangle" aria-label="八角形"></label>
+                  <label><input type="radio" name="options-shape" value="espille1" id="options-shape-espille1" aria-label="キラキラ1"></label>
+                  <label><input type="radio" name="options-shape" value="espille2" id="options-shape-espille2" aria-label="キラキラ2"></label>
+                  <label><input type="radio" name="options-shape" value="octagram" id="options-shape-octagram" aria-label="八芒星"></label>
+                  <label><input type="radio" name="options-shape" value="cross1" id="options-shape-cross1" aria-label="手裏剣1"></label>
+                  <label><input type="radio" name="options-shape" value="cross2" id="options-shape-cross2" aria-label="手裏剣2"></label>
+                  <label><input type="radio" name="options-shape" value="flower1" id="options-shape-flower1" aria-label="花1"></label>
+                  <label><input type="radio" name="options-shape" value="flower2" id="options-shape-flower2" aria-label="花2"></label>
+                  <label><input type="radio" name="options-shape" value="rectS" id="options-shape-rectS" aria-label="□"></label>
+                  <label><input type="radio" name="options-shape" value="rect" id="options-shape-rect" aria-label="口"></label>
+                  <label><input type="radio" name="options-shape" value="rects" id="options-shape-rects" aria-label="田"></label>
+                  <label><input type="radio" name="options-shape" value="plus1" id="options-shape-plus1" aria-label="十"></label>
+                  <label><input type="radio" name="options-shape" value="plus2" id="options-shape-plus2" aria-label="×"></label>
+                  <label><input type="radio" name="options-shape" value="div" id="options-shape-div" aria-label="÷"></label>
+                  <label><input type="radio" name="options-shape" value="circle1" id="options-shape-circle1" aria-label="○1"></label>
+                  <label><input type="radio" name="options-shape" value="circle2" id="options-shape-circle2" aria-label="○2"></label>
+                  <label><input type="radio" name="options-shape" value="circle3" id="options-shape-circle3" aria-label="○3"></label>
+                  <label><input type="radio" name="options-shape" value="circle4" id="options-shape-circle4" aria-label="○4"></label>
+                  <label><input type="radio" name="options-shape" value="circle5" id="options-shape-circle5" aria-label="○5"></label>
+                  <label><input type="radio" name="options-shape" value="circle6" id="options-shape-circle6" aria-label="○6"></label>
+                  <label><input type="radio" name="options-shape" value="lines" id="options-shape-lines" aria-label="線"></label>
+                  <label><input type="radio" name="options-shape" value="lines2" id="options-shape-lines2" aria-label="線2"></label>
+                  <label><input type="radio" name="options-shape" value="none" id="options-shape-none" aria-label="なし"></label>
+                </div>
+                <div class="shape-actions">
+                  <label class="shape-file" for="myFile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="3"/>
+                      <circle cx="9" cy="9" r="2"/>
+                      <path d="m3 18 5-5 3 3 5-6 5 6"/>
+                    </svg>
+                    画像を選ぶ
+                    <input type="file" accept="image/*" id="myFile">
+                  </label>
                   <input type="button" class="option" value="模様を元に戻す" id="buttonResetShape">
                 </div>
-                <div id="myFileImg" class="shape-preview"></div>
-                <label for="options-shape-ellipse">
-                  <input type="radio" name="options-shape" value="ellipse" id="options-shape-ellipse">楕円
-                </label>
-                <label for="options-shape-octagram">
-                  <input type="radio" name="options-shape" value="octagram" id="options-shape-octagram">八芒星
-                </label>
-                <label for="options-shape-octangle">
-                  <input type="radio" name="options-shape" value="octangle" id="options-shape-octangle">八角形
-                </label>
-                <label for="options-shape-espille1">
-                  <input type="radio" name="options-shape" value="espille1" id="options-shape-espille1">キラキラ1
-                </label>
-                <label for="options-shape-espille2">
-                  <input type="radio" name="options-shape" value="espille2" id="options-shape-espille2">キラキラ2
-                </label>
-                <label for="options-shape-cross1">
-                  <input type="radio" name="options-shape" value="cross1" id="options-shape-cross1">手裏剣1
-                </label>
-                <label for="options-shape-cross2">
-                  <input type="radio" name="options-shape" value="cross2" id="options-shape-cross2">手裏剣2
-                </label>
-                <label for="options-shape-flower1">
-                  <input type="radio" name="options-shape" value="flower1" id="options-shape-flower1">花1
-                </label>
-                <label for="options-shape-flower2">
-                  <input type="radio" name="options-shape" value="flower2" id="options-shape-flower2">花2
-                </label>
-                <label for="options-shape-rectS">
-                  <input type="radio" name="options-shape" value="rectS" id="options-shape-rectS">□
-                </label>
-                <label for="options-shape-rect">
-                  <input type="radio" name="options-shape" value="rect" id="options-shape-rect">口
-                </label>
-                <label for="options-shape-rects">
-                  <input type="radio" name="options-shape" value="rects" id="options-shape-rects">田
-                </label>
-                <label for="options-shape-plus1">
-                  <input type="radio" name="options-shape" value="plus1" id="options-shape-plus1">十
-                </label>
-                <label for="options-shape-plus2">
-                  <input type="radio" name="options-shape" value="plus2" id="options-shape-plus2">×
-                </label>
-                <label for="options-shape-div">
-                  <input type="radio" name="options-shape" value="div" id="options-shape-div">÷
-                </label>
-                <label for="options-shape-circle1">
-                  <input type="radio" name="options-shape" value="circle1" id="options-shape-circle1">○1
-                </label>
-                <label for="options-shape-circle2">
-                  <input type="radio" name="options-shape" value="circle2" id="options-shape-circle2">○2
-                </label>
-                <label for="options-shape-circle3">
-                  <input type="radio" name="options-shape" value="circle3" id="options-shape-circle3">○3
-                </label>
-                <label for="options-shape-circle4">
-                  <input type="radio" name="options-shape" value="circle4" id="options-shape-circle4">○4
-                </label>
-                <label for="options-shape-circle5">
-                  <input type="radio" name="options-shape" value="circle5" id="options-shape-circle5">○5
-                </label>
-                <label for="options-shape-circle6">
-                  <input type="radio" name="options-shape" value="circle6" id="options-shape-circle6">○6
-                </label>
-                <label for="options-shape-lines">
-                  <input type="radio" name="options-shape" value="lines" id="options-shape-lines">線
-                </label>
-                <label for="options-shape-lines2">
-                  <input type="radio" name="options-shape" value="lines2" id="options-shape-lines2">線2
-                </label>
-                <label for="options-shape-none">
-                  <input type="radio" name="options-shape" value="none" id="options-shape-none">なし
-                </label>
               </div>
             </div>
 
