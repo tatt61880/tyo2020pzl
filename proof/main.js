@@ -12,7 +12,7 @@
     const wires = board.querySelectorAll('.wires use');
     const labels = board.querySelectorAll('.active-labels use');
     wires.forEach((wire, i) => {
-      const name = directions[Math.floor(i / 2)] + (i % 2);
+      const name = directions[Math.floor(i / 2)].toLowerCase() + (i % 2);
       wire.setAttribute('href', `#${board.dataset.board}-${name}`);
       labels[i].setAttribute('href', `#label-${name}`);
     });
@@ -64,7 +64,7 @@
     rows[0].cells[2].textContent = z + '1';
     for (let i = 0; i < 2; i++) {
       const wire = x + i;
-      const path = document.getElementById(`goal-${wire}-path`);
+      const path = document.getElementById(`goal-${wire.toLowerCase()}-path`);
       const order = path.dataset.order.split(' ');
       rows[i + 1].cells[0].textContent = wire;
       orders[i].querySelector('b').textContent = wire;
