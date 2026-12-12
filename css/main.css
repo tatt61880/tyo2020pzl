@@ -373,10 +373,6 @@ li > .move-point:first-child {
   margin-inline-start: 0;
 }
 
-img.vertical-middle {
-  vertical-align: middle;
-}
-
 button,
 input,
 select,
@@ -439,8 +435,15 @@ textarea {
   border-radius: 10px;
 }
 
+li > .level-preview {
+  max-width: 256px;
+  margin: 5px auto;
+  text-align: center;
+}
+
 .level-preview th {
   padding: 3px 0;
+  color: #245a8d;
   background-color: #e0edfa;
 }
 
