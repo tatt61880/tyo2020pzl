@@ -20,16 +20,12 @@
 
   function showDirection(direction) {
     for (const button of buttons) {
-      button.setAttribute(
-        'aria-pressed',
-        String(button.dataset.dir === direction)
-      );
+      button.setAttribute('aria-pressed', String(button.dataset.dir === direction));
     }
     for (const board of bands.querySelectorAll('.board')) {
       showBands(board, direction);
       const caption = board.parentElement.querySelector('[data-white]');
-      const second =
-        board.dataset.board === 'goal' && whiteBands.has(direction + '1');
+      const second = board.dataset.board === 'goal' && whiteBands.has(direction + '1');
       caption.textContent = direction + (second ? '1' : '0');
       caption.className = second ? 'y' : 'x';
     }
@@ -41,11 +37,7 @@
     if (!whiteBands.has(wire)) return relevant.join(' ');
 
     const white = relevant.filter((name) => whiteBands.has(name));
-    relevant.splice(
-      relevant.indexOf(white[0]),
-      2,
-      `◇{${white.sort().join('・')}}`
-    );
+    relevant.splice(relevant.indexOf(white[0]), 2, `◇{${white.sort().join('・')}}`);
     return relevant.join(' ');
   }
 
@@ -68,19 +60,12 @@
       const order = path.dataset.order.split(' ');
       rows[i + 1].cells[0].textContent = wire;
       orders[i].querySelector('b').textContent = wire;
-      orders[i].querySelector('span').textContent = formatOrder(
-        wire,
-        order,
-        y,
-        z
-      );
+      orders[i].querySelector('span').textContent = formatOrder(wire, order, y, z);
       for (let j = 0; j < 2; j++) {
         const column = z + j;
         const index = order.indexOf(column);
         const white = whiteBands.has(wire) && whiteBands.has(column);
-        const count = order
-          .slice(0, index)
-          .filter((name) => name[0] === y).length;
+        const count = order.slice(0, index).filter((name) => name[0] === y).length;
         rows[i + 1].cells[j + 1].textContent = white ? '＊' : count;
 
         // 折れ線の頂点は、辺の中点と菱形の中心（交点）が交互に並ぶ。

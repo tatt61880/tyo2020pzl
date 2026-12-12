@@ -89,7 +89,7 @@
                 options[optionName] = elem.checked;
                 optionOnchange();
               },
-              false
+              false,
             );
           }
           break;
@@ -108,7 +108,7 @@
                   }
                   optionOnchange();
                 },
-                false
+                false,
               );
             }
           }
@@ -165,10 +165,8 @@
     for (let i = 1; i < num / 2 - 1; i++) {
       radius[i] =
         Math.pow(
-          Math.pow(radius[i - 1] + rects[i - 1].w / 2.0, 2.0) +
-            Math.pow(rects[i - 1].h / 2.0, 2.0) -
-            Math.pow(rects[i].h / 2.0, 2.0),
-          0.5
+          Math.pow(radius[i - 1] + rects[i - 1].w / 2.0, 2.0) + Math.pow(rects[i - 1].h / 2.0, 2.0) - Math.pow(rects[i].h / 2.0, 2.0),
+          0.5,
         ) +
         rects[i].w / 2.0;
     }
@@ -176,27 +174,15 @@
     const radius2 = [lengths[num / 2 - 1] / 2.0];
     for (let i = 1; i < num / 2; i++) {
       radius2[i] = Math.pow(
-        Math.pow(
-          Math.pow(
-            Math.pow(radius2[i - 1], 2.0) - Math.pow(rects[i - 1].h / 2.0, 2.0),
-            0.5
-          ) + rects[i - 1].w,
-          2.0
-        ) + Math.pow(rects[i - 1].h / 2.0, 2.0),
-        0.5
+        Math.pow(Math.pow(Math.pow(radius2[i - 1], 2.0) - Math.pow(rects[i - 1].h / 2.0, 2.0), 0.5) + rects[i - 1].w, 2.0) +
+          Math.pow(rects[i - 1].h / 2.0, 2.0),
+        0.5,
       );
     }
 
     {
       rotX = centerX;
-      rotY =
-        (Math.pow(
-          Math.pow(radius2[num / 2 - 1], 2.0) - Math.pow(radius[0] / 2.0, 2.0),
-          0.5
-        ) +
-          rects[0].h / 2.0) /
-          2.0 +
-        centerY;
+      rotY = (Math.pow(Math.pow(radius2[num / 2 - 1], 2.0) - Math.pow(radius[0] / 2.0, 2.0), 0.5) + rects[0].h / 2.0) / 2.0 + centerY;
     }
 
     for (let j = 0; j < num / 2 - 1; j++) {
@@ -265,14 +251,8 @@
         }
         const cxOld = cx;
         const cyOld = cy;
-        cx =
-          (cxOld - rotX) * Math.cos(rotAdd) +
-          (cyOld - rotY) * Math.sin(-rotAdd) +
-          rotX;
-        cy =
-          (cxOld - rotX) * Math.sin(rotAdd) +
-          (cyOld - rotY) * Math.cos(rotAdd) +
-          rotY;
+        cx = (cxOld - rotX) * Math.cos(rotAdd) + (cyOld - rotY) * Math.sin(-rotAdd) + rotX;
+        cy = (cxOld - rotX) * Math.sin(rotAdd) + (cyOld - rotY) * Math.cos(rotAdd) + rotY;
         rot += rotAdd;
       }
     } else {
@@ -284,12 +264,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.translate(cx, cy);
     ctx.rotate(rot);
-    ctx.fillRect(
-      -rects[rectType].w / 2,
-      -rects[rectType].h / 2,
-      rects[rectType].w,
-      rects[rectType].h
-    );
+    ctx.fillRect(-rects[rectType].w / 2, -rects[rectType].h / 2, rects[rectType].w, rects[rectType].h);
 
     if (options.showLozenges) {
       ctx.strokeStyle = colorLozenge;

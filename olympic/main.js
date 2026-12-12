@@ -93,7 +93,7 @@
                 options[optionName] = elem.checked;
                 optionOnchange();
               },
-              false
+              false,
             );
           }
           break;
@@ -113,7 +113,7 @@
                   }
                   optionOnchange();
                 },
-                false
+                false,
               );
             }
           }
@@ -172,10 +172,8 @@
     for (let i = 1; i < num / 2 - 1; i++) {
       radius[i] =
         Math.pow(
-          Math.pow(radius[i - 1] + rects[i - 1].w / 2.0, 2.0) +
-            Math.pow(rects[i - 1].h / 2.0, 2.0) -
-            Math.pow(rects[i].h / 2.0, 2.0),
-          0.5
+          Math.pow(radius[i - 1] + rects[i - 1].w / 2.0, 2.0) + Math.pow(rects[i - 1].h / 2.0, 2.0) - Math.pow(rects[i].h / 2.0, 2.0),
+          0.5,
         ) +
         rects[i].w / 2.0;
     }
@@ -183,26 +181,15 @@
     const radius2 = [lengths[num / 2 - 1] / 2.0];
     for (let i = 1; i < num / 2; i++) {
       radius2[i] = Math.pow(
-        Math.pow(
-          Math.pow(
-            Math.pow(radius2[i - 1], 2.0) - Math.pow(rects[i - 1].h / 2.0, 2.0),
-            0.5
-          ) + rects[i - 1].w,
-          2.0
-        ) + Math.pow(rects[i - 1].h / 2.0, 2.0),
-        0.5
+        Math.pow(Math.pow(Math.pow(radius2[i - 1], 2.0) - Math.pow(rects[i - 1].h / 2.0, 2.0), 0.5) + rects[i - 1].w, 2.0) +
+          Math.pow(rects[i - 1].h / 2.0, 2.0),
+        0.5,
       );
     }
 
     {
       const rx1 = 0.0;
-      const ry1 =
-        (Math.pow(
-          Math.pow(radius2[num / 2 - 1], 2.0) - Math.pow(radius[0] / 2.0, 2.0),
-          0.5
-        ) +
-          rects[0].h / 2.0) /
-        2.0;
+      const ry1 = (Math.pow(Math.pow(radius2[num / 2 - 1], 2.0) - Math.pow(radius[0] / 2.0, 2.0), 0.5) + rects[0].h / 2.0) / 2.0;
       for (let i = 0; i < 3; i++) {
         const theta = (i * 2.0 * Math.PI) / 3.0;
         rotX1[i] = centerX + rx1 * Math.cos(theta) + ry1 * Math.sin(-theta);
@@ -212,10 +199,7 @@
 
     {
       const rx2A = lengths[num / 6] / 2.0;
-      const ry2A = -Math.pow(
-        Math.pow(radius2[num / 6], 2.0) - Math.pow(rx2A, 2.0),
-        0.5
-      );
+      const ry2A = -Math.pow(Math.pow(radius2[num / 6], 2.0) - Math.pow(rx2A, 2.0), 0.5);
       const rx2Ba = -rx2A;
       const ry2Ba = ry2A;
       let theta;
@@ -225,12 +209,8 @@
       theta = Math.PI / 3;
       const cxB = rotX1[2] - centerX;
       const cyB = rotY1[2] - centerY;
-      const rx2B =
-        (rx2Bb - cxB) * Math.cos(theta) +
-        (ry2Bb - cyB) * Math.sin(-theta) +
-        cxB;
-      const ry2B =
-        (rx2Bb - cxB) * Math.sin(theta) + (ry2Bb - cyB) * Math.cos(theta) + cyB;
+      const rx2B = (rx2Bb - cxB) * Math.cos(theta) + (ry2Bb - cyB) * Math.sin(-theta) + cxB;
+      const ry2B = (rx2Bb - cxB) * Math.sin(theta) + (ry2Bb - cyB) * Math.cos(theta) + cyB;
       const rx2 = (rx2A + rx2B) / 2;
       const ry2 = (ry2A + ry2B) / 2;
       for (let i = 0; i < 3; i++) {
@@ -247,46 +227,26 @@
         let typeNum = 0;
         if (j + 1 < index && index < j + 1 + (num / 6) * 2 && index < num - j) {
           typeNum = 1;
-        } else if (
-          j + 1 < index - (num * 2) / 3 &&
-          index - (num * 2) / 3 < j + 1 + (num / 6) * 2 &&
-          index - (num * 2) / 3 < num - j
-        ) {
+        } else if (j + 1 < index - (num * 2) / 3 && index - (num * 2) / 3 < j + 1 + (num / 6) * 2 && index - (num * 2) / 3 < num - j) {
           typeNum = 2;
-        } else if (
-          j + 1 < index - (num * 4) / 3 &&
-          index - (num * 4) / 3 < j + 1 + (num / 6) * 2 &&
-          index - (num * 4) / 3 < num - j
-        ) {
+        } else if (j + 1 < index - (num * 4) / 3 && index - (num * 4) / 3 < j + 1 + (num / 6) * 2 && index - (num * 4) / 3 < num - j) {
           typeNum = 3;
         } else if (j + 1 < index && index < num - j) {
           removeFlag = true;
           typeNum = 1;
-        } else if (
-          j + 1 < index - (num * 2) / 3 &&
-          index - (num * 2) / 3 < num - j
-        ) {
+        } else if (j + 1 < index - (num * 2) / 3 && index - (num * 2) / 3 < num - j) {
           removeFlag = true;
           typeNum = 2;
-        } else if (
-          j + 1 < index - (num * 4) / 3 &&
-          index - (num * 4) / 3 < num - j
-        ) {
+        } else if (j + 1 < index - (num * 4) / 3 && index - (num * 4) / 3 < num - j) {
           removeFlag = true;
           typeNum = 3;
-        } else if (
-          j + 1 < index + (num * 2) / 3 &&
-          index + (num * 2) / 3 < num - j
-        ) {
+        } else if (j + 1 < index + (num * 2) / 3 && index + (num * 2) / 3 < num - j) {
           removeFlag = true;
           typeNum = 3;
         }
 
         for (let n = 0; n < 3; n++) {
-          if (
-            j + 1 < index - (num * 2 * n) / 3 &&
-            index - (num * 2 * n) / 3 < num / 3 + 1 - j
-          ) {
+          if (j + 1 < index - (num * 2 * n) / 3 && index - (num * 2 * n) / 3 < num / 3 + 1 - j) {
             removeFlag = false;
             typeNum += 3;
           }
@@ -356,14 +316,8 @@
         }
         const cxOld = cx;
         const cyOld = cy;
-        cx =
-          (cxOld - rotX1[posIdx]) * Math.cos(rotAdd) +
-          (cyOld - rotY1[posIdx]) * Math.sin(-rotAdd) +
-          rotX1[posIdx];
-        cy =
-          (cxOld - rotX1[posIdx]) * Math.sin(rotAdd) +
-          (cyOld - rotY1[posIdx]) * Math.cos(rotAdd) +
-          rotY1[posIdx];
+        cx = (cxOld - rotX1[posIdx]) * Math.cos(rotAdd) + (cyOld - rotY1[posIdx]) * Math.sin(-rotAdd) + rotX1[posIdx];
+        cy = (cxOld - rotX1[posIdx]) * Math.sin(rotAdd) + (cyOld - rotY1[posIdx]) * Math.cos(rotAdd) + rotY1[posIdx];
         rot += rotAdd;
       }
       if (countStep3 > 0 && typeNum > 3) {
@@ -376,14 +330,8 @@
         }
         const cxOld = cx;
         const cyOld = cy;
-        cx =
-          (cxOld - rotX2[posIdx]) * Math.cos(rotAdd) +
-          (cyOld - rotY2[posIdx]) * Math.sin(-rotAdd) +
-          rotX2[posIdx];
-        cy =
-          (cxOld - rotX2[posIdx]) * Math.sin(rotAdd) +
-          (cyOld - rotY2[posIdx]) * Math.cos(rotAdd) +
-          rotY2[posIdx];
+        cx = (cxOld - rotX2[posIdx]) * Math.cos(rotAdd) + (cyOld - rotY2[posIdx]) * Math.sin(-rotAdd) + rotX2[posIdx];
+        cy = (cxOld - rotX2[posIdx]) * Math.sin(rotAdd) + (cyOld - rotY2[posIdx]) * Math.cos(rotAdd) + rotY2[posIdx];
         rot += rotAdd;
       }
     }
@@ -391,12 +339,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.translate(cx, cy);
     ctx.rotate(rot);
-    ctx.fillRect(
-      -rects[rectType].w / 2,
-      -rects[rectType].h / 2,
-      rects[rectType].w,
-      rects[rectType].h
-    );
+    ctx.fillRect(-rects[rectType].w / 2, -rects[rectType].h / 2, rects[rectType].w, rects[rectType].h);
 
     if (options.showLozenges) {
       ctx.strokeStyle = colorLozenge;
