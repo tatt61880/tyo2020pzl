@@ -136,22 +136,26 @@
     button?.classList.toggle('is-held', event.type === 'pointerdown' && event.button === 0);
   }
 
+  function toKebabCase(name) {
+    return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+  }
+
   function initEventListener() {
     for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'lostpointercapture']) {
       document.addEventListener(type, updateButtonPressed);
     }
-    for (const elemId in elems) {
-      const elem = document.getElementById(elemId);
-      const elemInfo = elems[elemId];
+    for (const elemName in elems) {
+      const elem = document.getElementById(toKebabCase(elemName));
+      const elemInfo = elems[elemName];
       for (const key in elemInfo) {
         elem.addEventListener(key, elemInfo[key], false);
       }
 
-      elems[elemId] = elem;
+      elems[elemName] = elem;
     }
     initRepeatControls();
 
-    const myFile = document.getElementById('myFile');
+    const myFile = document.getElementById('my-file');
     // 画像ファイル選択時の処理です。
     myFile.addEventListener(
       'change',
@@ -168,7 +172,7 @@
           bShapeImage = true;
           myImg.alt = '';
           myImg.title = file.name;
-          document.getElementById('currentShape').replaceChildren(myImg, '画像');
+          document.getElementById('current-shape').replaceChildren(myImg, '画像');
           draw();
         };
         myImg.onerror = function () {
@@ -185,12 +189,13 @@
   // オプションの初期化
   function initOptions() {
     for (const optionName in options) {
+      const controlName = `options-${toKebabCase(optionName)}`;
       const optionType = options[optionName].type;
       const optionOnchange = options[optionName].onchange;
       switch (optionType) {
         case OptionType.checkbox:
           {
-            const elem = document.getElementById(`options-${optionName}`);
+            const elem = document.getElementById(controlName);
             options[optionName] = elem.checked;
             elem.addEventListener(
               'change',
@@ -204,7 +209,7 @@
           break;
         case OptionType.radio:
           {
-            const elems = document.getElementsByName(`options-${optionName}`);
+            const elems = document.getElementsByName(controlName);
             options[optionName] = '';
             for (const elem of elems) {
               if (elem.checked) {
@@ -227,7 +232,7 @@
     }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const animateTurns = document.getElementById('options-animateTurns');
+    const animateTurns = document.getElementById('options-animate-turns');
     function syncTurnPreference() {
       // 手動で切り替えた後は、端末の設定よりチェック状態を優先する。
       animateTurns.defaultChecked = !reducedMotion.matches;
@@ -266,27 +271,27 @@
       }
 
       if (num === 6 || num === 12) {
-        document.getElementById('upperTitle').style.display = 'block';
-        document.getElementById('lowerTitle').style.display = 'none';
+        document.getElementById('upper-title').style.display = 'block';
+        document.getElementById('lower-title').style.display = 'none';
       } else {
-        document.getElementById('upperTitle').style.display = 'none';
-        document.getElementById('lowerTitle').style.display = 'block';
+        document.getElementById('upper-title').style.display = 'none';
+        document.getElementById('lower-title').style.display = 'block';
         options.target = '';
         for (const elem of document.getElementsByName('options-target')) {
           elem.checked = false;
         }
-        document.getElementById('targetLocation').style.display = 'none';
-        document.getElementById('coloredProperPieces').style.display = 'none';
-        document.getElementById('options-coloredProperPieces').checked = false;
+        document.getElementById('target-location').style.display = 'none';
+        document.getElementById('colored-proper-pieces').style.display = 'none';
+        document.getElementById('options-colored-proper-pieces').checked = false;
         options.coloredProperPieces = false;
       }
       // console.log("level = " + num);
       numPrev = num;
       numChanged();
 
-      document.getElementById('currentLevel').value = String(num);
+      document.getElementById('current-level').value = String(num);
 
-      const selectLevel = document.getElementById('selectLevel');
+      const selectLevel = document.getElementById('select-level');
       if (![...selectLevel.options].some((option) => Number(option.value) === num)) {
         const option = document.createElement('option');
         option.value = String(num);
@@ -296,8 +301,8 @@
       selectLevel.value = String(num);
     }
 
-    boardMain = document.getElementById('boardMain');
-    boardTarget = document.getElementById('boardTarget');
+    boardMain = document.getElementById('board-main');
+    boardTarget = document.getElementById('board-target');
     boardMain.addEventListener('click', onClick);
 
     updateTargetLocation();
@@ -309,7 +314,7 @@
     if (length === 0) {
       refreshState();
     } else if (length < maxLength) {
-      document.getElementById('textareaSavedata').value = dataLoad;
+      elems.textareaSavedata.value = dataLoad;
       loadData(dataLoad);
     } else {
       window.alert(`読み込もうとしたデータは${length}文字のデータです。
@@ -317,7 +322,7 @@
   （処理に時間がかかる可能性があるためです。）
   読み込みたい場合は、セーブデータからロードしてください。`);
       refreshState();
-      document.getElementById('textareaSavedata').value = dataLoad;
+      elems.textareaSavedata.value = dataLoad;
     }
   }
 
@@ -337,7 +342,7 @@
         options.target = elem.value;
       }
     }
-    document.getElementById('divTargetBoard').style.display = options.target === 'other' ? 'block' : 'none';
+    document.getElementById('div-target-board').style.display = options.target === 'other' ? 'block' : 'none';
   }
 
   function initShapePicker() {
@@ -354,7 +359,7 @@
     radio.checked = true;
     const label = radio.labels[0];
     const icon = label.querySelector('svg');
-    const current = document.getElementById('currentShape');
+    const current = document.getElementById('current-shape');
     current.replaceChildren(label.title);
     if (icon) current.prepend(icon.cloneNode(true));
   }
@@ -1606,13 +1611,13 @@
     finish.classList.toggle('reserve-row', twoRows && finish.hidden);
     if (firstCompletion !== null) {
       const count = firstCompletion.count;
-      updateMoveCount('textFinishCount', `${count.total}手目に完成！！`, count);
+      updateMoveCount('text-finish-count', `${count.total}手目に完成！！`, count);
       if (finish.dataset.savedata !== firstCompletion.data) {
         elems.buttonTweet2.search = getPostParams(firstCompletion);
         finish.dataset.savedata = firstCompletion.data;
       }
     }
-    updateMoveCount('textClickCount', `現在${clickCount.total}手目です。`, clickCount);
+    updateMoveCount('text-click-count', `現在${clickCount.total}手目です。`, clickCount);
     if (pieceViews.length === 0) {
       draw();
     } else {
@@ -1863,7 +1868,7 @@
   }
   function onOptionShapeChanged() {
     removeShapeImage();
-    document.getElementById('myFile').value = '';
+    document.getElementById('my-file').value = '';
     showCurrentShape();
     draw();
   }
@@ -2141,7 +2146,7 @@
       else stopRandom();
     }
     document.getElementById(id).style.display = expanded ? 'block' : 'none';
-    const title = document.getElementById(`${id}Title`);
+    const title = document.getElementById(`${id}-title`);
     title.parentElement.setAttribute('aria-expanded', String(expanded));
   }
 

@@ -30,20 +30,20 @@
   <div id="contents">
     <div class="puzzle-layout">
       <div id="left">
-        <h1 id="upperTitle">東京2020オリンピック・エンブレム・パズル</h1>
-        <div id="divTargetBoard" style="display: none;">
-          <svg id="boardTarget" class="target-board" viewBox="0 0 600 600" aria-label="完成見本"></svg>
+        <h1 id="upper-title">東京2020オリンピック・エンブレム・パズル</h1>
+        <div id="div-target-board" style="display: none;">
+          <svg id="board-target" class="target-board" viewBox="0 0 600 600" aria-label="完成見本"></svg>
         </div>
         <div style="display: block;">
-          <svg id="boardMain" class="puzzle-board" viewBox="0 0 600 600" aria-label="パズル盤面"></svg>
+          <svg id="board-main" class="puzzle-board" viewBox="0 0 600 600" aria-label="パズル盤面"></svg>
         </div>
-        <h1 id="lowerTitle" style="display: none;">東京2020オリンピック・エンブレム・パズル</h1>
-        <div id="currentStatus" class="move-status">
-          <span id="textClickCount" class="move-count"><span class="count-label">初期化中…</span><span class="count-detail"
+        <h1 id="lower-title" style="display: none;">東京2020オリンピック・エンブレム・パズル</h1>
+        <div id="current-status" class="move-status">
+          <span id="text-click-count" class="move-count"><span class="count-label">初期化中…</span><span class="count-detail"
               hidden>（<img class="move-point" src="./images/red-move-point.svg?2026.12.05" alt="赤い点"><span
                 class="red-count">0</span>, <img class="move-point" src="./images/green-move-point.svg?2026.12.05"
                 alt="緑の点"><span class="green-count">0</span>）</span></span>
-          <a id="buttonTweet" class="share-button" href="https://twitter.com/intent/tweet" target="_blank"
+          <a id="button-tweet" class="share-button" href="https://twitter.com/intent/tweet" target="_blank"
             rel="noopener noreferrer" aria-label="現在の盤面をXに投稿">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
               <path id="x-mark" fill="currentColor" fill-rule="evenodd"
@@ -52,12 +52,12 @@
           </a>
         </div>
         <div id="finish" class="move-status" hidden>
-          <span id="textFinishCount" class="move-count" style="color: #f00"><span class="count-label"></span><span
+          <span id="text-finish-count" class="move-count" style="color: #f00"><span class="count-label"></span><span
               class="count-detail" hidden>（<img class="move-point" src="./images/red-move-point.svg?2026.12.05"
                 alt="赤い点"><span class="red-count">0</span>, <img class="move-point"
                 src="./images/green-move-point.svg?2026.12.05" alt="緑の点"><span
                 class="green-count">0</span>）</span></span>
-          <a id="buttonTweet2" class="share-button" href="https://twitter.com/intent/tweet" target="_blank"
+          <a id="button-tweet2" class="share-button" href="https://twitter.com/intent/tweet" target="_blank"
             rel="noopener noreferrer" aria-label="最初に完成した手順をXに投稿">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
               <use href="#x-mark" />
@@ -75,22 +75,22 @@
               <path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
               <path d="M7 3v6h9V3M7 21v-7h10v7" />
             </svg>
-            <span id="savedataTitle">セーブデータ</span>
+            <span id="savedata-title">セーブデータ</span>
           </button>
           <div id="savedata" style="display: none; clear: both;">
             <div class="sub-panel">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr')" class="round"
-                aria-controls="savedataStr" aria-expanded="false">
-                <span id="savedataStrTitle">テキストエリア</span>
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedata-str')" class="round"
+                aria-controls="savedata-str" aria-expanded="false">
+                <span id="savedata-str-title">テキストエリア</span>
               </button>
-              <div id="savedataStr" style="display: none; clear: both;">
-                <textarea id="textareaSavedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
+              <div id="savedata-str" style="display: none; clear: both;">
+                <textarea id="textarea-savedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
                   style="width: 98%; margin: 5px 1%; border: 1px solid #b0d4e5"></textarea>
-                <input type="button" class="savedata" value="読み込む" id="buttonLoad">
+                <input type="button" class="savedata" value="読み込む" id="button-load">
               </div>
             </div>
             <div class="savedata-controls">
-              <button type="button" class="history-button" id="buttonUndo" aria-keyshortcuts="Z ArrowLeft" disabled>
+              <button type="button" class="history-button" id="button-undo" aria-keyshortcuts="Z ArrowLeft" disabled>
                 1手戻す
                 <svg width="48" height="48" viewBox="-31 -31 62 62" aria-hidden="true">
                   <g id="history-arrow">
@@ -101,15 +101,15 @@
                   <text class="history-key" y="3" dominant-baseline="middle" text-anchor="middle">Z</text>
                 </svg>
               </button>
-              <button type="button" class="history-button" id="buttonRedo" aria-keyshortcuts="Y ArrowRight" disabled>
+              <button type="button" class="history-button" id="button-redo" aria-keyshortcuts="Y ArrowRight" disabled>
                 1手進める
                 <svg width="48" height="48" viewBox="-31 -31 62 62" aria-hidden="true">
                   <use href="#history-arrow" transform="scale(-1 1)" />
                   <text class="history-key" y="3" dominant-baseline="middle" text-anchor="middle">Y</text>
                 </svg>
               </button>
-              <label class="history-speed" for="historySpeed">再生速度
-                <select id="historySpeed">
+              <label class="history-speed" for="history-speed">再生速度
+                <select id="history-speed">
                   <option value="0.25">x0.25</option>
                   <option value="0.5">x0.50</option>
                   <option value="0.75">x0.75</option>
@@ -123,7 +123,7 @@
               </label>
             </div>
             <div class="history-playback" role="group" aria-label="手順の再生">
-              <button type="button" class="playback-button" id="buttonHistoryStart" aria-label="先頭に戻す" title="先頭に戻す"
+              <button type="button" class="playback-button" id="button-history-start" aria-label="先頭に戻す" title="先頭に戻す"
                 disabled>
                 <svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true">
                   <circle id="playback-face" r="28" fill="lightgreen" stroke="green" stroke-width="4" />
@@ -133,7 +133,7 @@
                   </g>
                 </svg>
               </button>
-              <button type="button" class="playback-button" id="buttonHistoryPlay" aria-label="再生" title="再生" disabled>
+              <button type="button" class="playback-button" id="button-history-play" aria-label="再生" title="再生" disabled>
                 <svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true" fill="green">
                   <use href="#playback-face" />
                   <path class="playback-play-icon" d="M -8,-13 l 21,13 -21,13 z" />
@@ -143,9 +143,9 @@
                   </g>
                 </svg>
               </button>
-              <input type="range" class="range-slider" id="historySeek" min="0" max="0" value="0" aria-label="再生位置"
+              <input type="range" class="range-slider" id="history-seek" min="0" max="0" value="0" aria-label="再生位置"
                 title="再生位置" disabled>
-              <button type="button" class="playback-button" id="buttonHistoryEnd" aria-label="最後に進める" title="最後に進める"
+              <button type="button" class="playback-button" id="button-history-end" aria-label="最後に進める" title="最後に進める"
                 disabled>
                 <svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true">
                   <use href="#playback-face" />
@@ -154,11 +154,11 @@
               </button>
             </div>
             <div class="sub-panel">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata')"
-                class="round" aria-controls="usageForSavedata" aria-expanded="false">
-                <span id="usageForSavedataTitle">セーブデータの使い方</span>
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('usage-for-savedata')"
+                class="round" aria-controls="usage-for-savedata" aria-expanded="false">
+                <span id="usage-for-savedata-title">セーブデータの使い方</span>
               </button>
-              <div id="usageForSavedata" style="display: none; clear: both;">
+              <div id="usage-for-savedata" style="display: none; clear: both;">
                 <ul>
                   <li>テキストエリア内の文字列がセーブデータです。適宜更新されます。通常は1文字が1手に相当します。括弧で囲まれた数字も1手です。</li>
                   <li>テキストエリアにセーブデータを貼り付けて「読み込む」を押すと、盤面と手順を再現できます。</li>
@@ -180,21 +180,21 @@
               <circle cx="16" cy="12" r="2" />
               <circle cx="10" cy="19" r="2" />
             </svg>
-            <span id="optionTitle">オプション</span>
+            <span id="option-title">オプション</span>
           </button>
           <div id="option" style="display: none; clear: both;">
             <div class="sub-panel">
-              <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('HueCircle')"
-                class="round" aria-controls="HueCircle" aria-expanded="false">
-                <span id="HueCircleTitle">色</span>
-                <small id="currentColor" class="current-color" aria-hidden="true"></small>
+              <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('hue-circle')"
+                class="round" aria-controls="hue-circle" aria-expanded="false">
+                <span id="hue-circle-title">色</span>
+                <small id="current-color" class="current-color" aria-hidden="true"></small>
               </button>
-              <div id="HueCircle" style="display: none; clear: both;">
+              <div id="hue-circle" style="display: none; clear: both;">
                 <div style="display: block; text-align: center;">
-                  <canvas id="canvasForColor" class="color-canvas" height="240" width="240"></canvas>
+                  <canvas id="canvas-for-color" class="color-canvas" height="240" width="240"></canvas>
                 </div>
                 <div class="option-actions">
-                  <input type="button" class="option" value="リセット" aria-label="色をリセット" id="buttonDefaultColor">
+                  <input type="button" class="option" value="リセット" aria-label="色をリセット" id="button-default-color">
                 </div>
               </div>
             </div>
@@ -202,11 +202,11 @@
             <div class="sub-panel">
               <button type="button" onclick="tyo2020pzl.onClickOpenClose('pattern')" class="round"
                 aria-controls="pattern" aria-expanded="false">
-                <span id="patternTitle">模様</span>
-                <small id="currentShape" class="current-shape"></small>
+                <span id="pattern-title">模様</span>
+                <small id="current-shape" class="current-shape"></small>
               </button>
               <div id="pattern" style="display: none; clear: both;">
-                <div class="shape-picker" role="radiogroup" aria-labelledby="patternTitle">
+                <div class="shape-picker" role="radiogroup" aria-labelledby="pattern-title">
                   <label><input type="radio" name="options-shape" value="" id="options-shape-default" checked aria-label="標準"></label>
                   <label><input type="radio" name="options-shape" value="ellipse" id="options-shape-ellipse" aria-label="楕円"></label>
                   <label><input type="radio" name="options-shape" value="octangle" id="options-shape-octangle" aria-label="八角形"></label>
@@ -217,7 +217,7 @@
                   <label><input type="radio" name="options-shape" value="cross2" id="options-shape-cross2" aria-label="大手裏剣"></label>
                   <label><input type="radio" name="options-shape" value="flower1" id="options-shape-flower1" aria-label="小花"></label>
                   <label><input type="radio" name="options-shape" value="flower2" id="options-shape-flower2" aria-label="大花"></label>
-                  <label><input type="radio" name="options-shape" value="rectS" id="options-shape-rectS" aria-label="小菱"></label>
+                  <label><input type="radio" name="options-shape" value="rectS" id="options-shape-rect-s" aria-label="小菱"></label>
                   <label><input type="radio" name="options-shape" value="rect" id="options-shape-rect" aria-label="大菱"></label>
                   <label><input type="radio" name="options-shape" value="rects" id="options-shape-rects" aria-label="四つ菱"></label>
                   <label><input type="radio" name="options-shape" value="plus1" id="options-shape-plus1" aria-label="たす"></label>
@@ -234,7 +234,7 @@
                   <label><input type="radio" name="options-shape" value="none" id="options-shape-none" aria-label="なし"></label>
                 </div>
                 <div class="option-actions">
-                  <label class="shape-file" for="myFile">
+                  <label class="shape-file" for="my-file">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="2" stroke-linejoin="round" aria-hidden="true">
                       <rect x="3" y="3" width="18" height="18" rx="3"/>
@@ -242,25 +242,25 @@
                       <path d="m3 18 5-5 3 3 5-6 5 6"/>
                     </svg>
                     画像を選ぶ
-                    <input type="file" accept="image/*" id="myFile">
+                    <input type="file" accept="image/*" id="my-file">
                   </label>
-                  <input type="button" class="option" value="リセット" aria-label="模様をリセット" id="buttonResetShape">
+                  <input type="button" class="option" value="リセット" aria-label="模様をリセット" id="button-reset-shape">
                 </div>
               </div>
             </div>
 
             <div class="sub-panel">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('otherOptions')" class="round"
-                aria-controls="otherOptions" aria-expanded="false">
-                <span id="otherOptionsTitle">その他</span>
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('other-options')" class="round"
+                aria-controls="other-options" aria-expanded="false">
+                <span id="other-options-title">その他</span>
               </button>
-              <div id="otherOptions" style="display: none; clear: both;">
-                <div id="targetLocation">
+              <div id="other-options" style="display: none; clear: both;">
+                <div id="target-location">
                   <div style="margin: 1px 10px">
                     完成状態の表示位置
                   </div>
-                  <label for="options-target-topLeft">
-                    <input type="radio" name="options-target" value="topLeft" id="options-target-topLeft" checked>左上
+                  <label for="options-target-top-left">
+                    <input type="radio" name="options-target" value="topLeft" id="options-target-top-left" checked>左上
                   </label>
                   <label for="options-target-front">
                     <input type="radio" name="options-target" value="front" id="options-target-front">前面
@@ -273,31 +273,31 @@
                   </label>
                   <hr class="option">
                 </div>
-                <div id="coloredProperPieces">
-                  <label for="options-coloredProperPieces">
-                    <input type="checkbox" id="options-coloredProperPieces" checked>正しい位置のピースを薄い色で表示
+                <div id="colored-proper-pieces">
+                  <label for="options-colored-proper-pieces">
+                    <input type="checkbox" id="options-colored-proper-pieces" checked>正しい位置のピースを薄い色で表示
                   </label>
                   <br>
                 </div>
-                <label for="options-showPoints">
-                  <input type="checkbox" id="options-showPoints" checked>点
+                <label for="options-show-points">
+                  <input type="checkbox" id="options-show-points" checked>点
                 </label>
-                <label for="options-showLozenges">
-                  <input type="checkbox" id="options-showLozenges" checked>境界線
+                <label for="options-show-lozenges">
+                  <input type="checkbox" id="options-show-lozenges" checked>境界線
                 </label>
-                <label for="options-showUnusedPieces">
-                  <input type="checkbox" id="options-showUnusedPieces">すべてのピースに模様を表示
+                <label for="options-show-unused-pieces">
+                  <input type="checkbox" id="options-show-unused-pieces">すべてのピースに模様を表示
                 </label>
                 <br>
-                <label for="options-showIndex">
-                  <input type="checkbox" id="options-showIndex">番号
+                <label for="options-show-index">
+                  <input type="checkbox" id="options-show-index">番号
                 </label>
-                <label for="options-showLines">
-                  <input type="checkbox" id="options-showLines">隣接ピースの中央を結ぶ線
+                <label for="options-show-lines">
+                  <input type="checkbox" id="options-show-lines">隣接ピースの中央を結ぶ線
                 </label>
                 <hr class="option">
-                <label for="options-animateTurns">
-                  <input type="checkbox" id="options-animateTurns" checked>ピースの回転アニメーション
+                <label for="options-animate-turns">
+                  <input type="checkbox" id="options-animate-turns" checked>ピースの回転アニメーション
                 </label>
               </div>
             </div>
@@ -312,14 +312,14 @@
               <path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3" />
               <path d="M3 18h2c2 0 3.5-1.5 5-3.5m4-5C15.5 7.5 17 6 19 6h2m-3-3 3 3-3 3" />
             </svg>
-            <span id="randomTitle">ランダム動作</span>
+            <span id="random-title">ランダム動作</span>
           </button>
           <div id="random" style="display: none; clear: both; text-align: center;">
-            <input type="button" class="option" value="1手動かす" id="buttonRandom">
-            <input type="button" class="option" value="動かし続ける" id="buttonRandomInterval">
+            <input type="button" class="option" value="1手動かす" id="button-random">
+            <input type="button" class="option" value="動かし続ける" id="button-random-interval">
             <div class="random-speed">
               低速
-              <input type="range" class="range-slider" id="rangeRandom" min="50" max="500" aria-label="ランダム動作の速度">
+              <input type="range" class="range-slider" id="range-random" min="50" max="500" aria-label="ランダム動作の速度">
               高速
             </div>
           </div>
@@ -327,8 +327,8 @@
 
         <!-- レベル -->
         <div class="panel level">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('levelSelect')" class="round"
-            aria-controls="levelSelect" aria-expanded="false">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('level-select')" class="round"
+            aria-controls="level-select" aria-expanded="false">
             <svg class="panel-icon" viewBox="0 0 24 24" aria-hidden="true">
               <g id="level-layers" fill="currentColor" stroke="none">
                 <path d="M12 1 23 7 12 13 1 7Z" />
@@ -336,10 +336,10 @@
                 <path d="m1 17 2.5-1.4 8.5 4.6 8.5-4.6L23 17l-11 6Z" opacity=".5" />
               </g>
             </svg>
-            <span id="levelSelectTitle">レベル</span>
+            <span id="level-select-title">レベル</span>
           </button>
-          <div id="levelSelect" style="display: none; clear: both; padding-bottom: 5px">
-            <p>現在はレベル<output id="currentLevel">12</output>です。</p>
+          <div id="level-select" style="display: none; clear: both; padding-bottom: 5px">
+            <p>現在はレベル<output id="current-level">12</output>です。</p>
             <form class="level-row" action="./index.html" method="get" target="_blank" rel="noopener">
               <div class="level-label">レベル6（イージーモード）</div>
               <table class="level-preview">
@@ -380,13 +380,13 @@
               </button>
             </form>
             <form class="level-row level-picker" action="./index.html" method="get" target="_blank" rel="noopener">
-              <label class="level-label" for="selectLevel">レベルを選択</label>
+              <label class="level-label" for="select-level">レベルを選択</label>
               <div class="level-choice">
                 <svg class="level-symbol" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"
                   aria-hidden="true">
                   <use href="#level-layers" />
                 </svg>
-                <select id="selectLevel" name="level">
+                <select id="select-level" name="level">
                   <option value="6">レベル6</option>
                   <option value="8">レベル8</option>
                   <option value="10">レベル10</option>

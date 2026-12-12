@@ -269,8 +269,7 @@ input[type='button'].savedata {
   margin: 0 auto 9px;
 }
 
-/* stylelint-disable-next-line selector-id-pattern -- 既存の「1手動かす」ボタンの ID */
-#buttonRandom {
+#button-random {
   touch-action: none;
 }
 
