@@ -3,8 +3,9 @@
 
   window.tyo2020pzl = window.tyo2020pzl ? window.tyo2020pzl : {};
 
-  let num = -1; // ベースとなる多角形の頂点数
-  let numPrev; // コンソールからnumの値を変更してinitした時にも再読み込みされるように。
+  let level;
+  let previousLevel;
+  let num; // 盤面の辺の数。奇数レベルではレベルの2倍。
   let pieceNum;
   const sin = [];
   const cos = [];
@@ -251,36 +252,24 @@
     // analyzing url
     {
       const params = new URLSearchParams(location.search);
-      num = params.has('level') ? Number(params.get('level')) : 12;
+      level = params.has('level') ? Number(params.get('level')) : 12;
+      const MAX_LEVEL = 50;
+      if (!Number.isInteger(level) || level < 4 || level > MAX_LEVEL) {
+        window.alert(`レベルは4〜${MAX_LEVEL}の整数を指定してください。レベル12を読み込みます。`);
+        // 移動前のレベルのセーブデータを別の盤面で再生しない。
+        location.search = '?level=12';
+        return;
+      }
+      previousLevel = level;
       dataLoad = params.get('s') || '';
       if (params.has('s')) setSectionExpanded('savedata', true);
-      const MAX_LEVEL = 50;
-      if (!Number.isInteger(num) || num < 4 || num > MAX_LEVEL) {
-        window.alert(`レベルは4〜${MAX_LEVEL}の偶数を指定してください。レベル12を読み込みます。`);
-        num = 12;
-      } else if (num % 2 === 1) {
-        if (
-          window.confirm(`奇数レベルには未対応です。申し訳ありません。
-  1つ下のレベル（レベル${num - 1}）を読み込みます。良いですか？
-  （キャンセルした場合、レベル12を読み込みます。）`)
-        ) {
-          num--;
-        } else {
-          num = 12;
-        }
-      }
 
-      numPrev = num;
-      // 移動前のレベルのセーブデータを別の盤面で再生しない。
-      if (redirectIfLevelChanged()) return;
-
-      document.getElementById('current-level').value = String(num);
-
+      document.getElementById('current-level').value = String(level);
       const selectLevel = document.getElementById('select-level');
-      for (let level = 4; level <= MAX_LEVEL; level += 2) {
-        selectLevel.add(new Option(`レベル${level}`, String(level)));
+      for (let i = 4; i <= MAX_LEVEL; i++) {
+        selectLevel.add(new Option(`レベル${i}`, String(i)));
       }
-      selectLevel.value = String(num);
+      selectLevel.value = String(level);
     }
 
     boardMain = document.getElementById('board-main');
@@ -312,7 +301,7 @@
     centerX = boardMain.viewBox.baseVal.width / 2;
     centerY = boardMain.viewBox.baseVal.height / 2;
     // レベル4の正方形は上下左右の頂点が切れないように縮小する。
-    scale = num === 4 ? centerX / 3 : (centerX * 3) / 2 / num;
+    scale = level === 4 ? centerX / 3 : (centerX * 3) / 2 / level;
     pointSize = (10 * scale) / 25;
     if (pointSize > 15) pointSize = 15;
     if (pointSize < 4) pointSize = 4;
@@ -390,7 +379,68 @@
     }
   }
 
-  function initializeState() {
+  function initializeOddState(points) {
+    // 正2N角形のN方向から2方向を選ぶごとに菱形が1枚できる。
+    // 上辺の左端から扇状に並べ、完成時に内側の層を作る菱形を白くする。
+    const whiteLayers = Math.max(1, Math.floor(level / 6));
+    const left = centerX - scale;
+    const top = centerY - (scale * cos[1]) / sin[1];
+    let idx = 0;
+    for (let i = 0; i < level - 1; i++) {
+      let x = left + points[i].x;
+      let y = top + points[i].y;
+      for (let j = i + 1; j < level; j++) {
+        const gap = j - i;
+        // 第k層の2方向の差は、向きにより2kまたはN−2k。
+        const layer = gap % 2 === 0 ? gap / 2 : (level - gap) / 2;
+        rectTypes[idx] = Math.min(gap, level - gap) - 1;
+        rots[idx] = i + j + (2 * gap > level ? level : 0);
+        cxs[idx] = x + points[j].x;
+        cys[idx] = y + points[j].y;
+        halfTurns[idx] = false;
+        unusedFlags[idx] = layer <= whiteLayers;
+        idx++;
+        x += 2 * points[j].x;
+        y += 2 * points[j].y;
+      }
+    }
+
+    // 完成見本は中心から各層にN枚ずつ。層ごとに半区画ずらして輪を作る。
+    idx = 0;
+    for (let layer = 1; layer <= (level - 1) / 2; layer++) {
+      const gap = 2 * layer;
+      const radius = (2 * scale * sin[gap] * cos[2]) / sin[2];
+      for (let i = 0; i < level; i++) {
+        const theta = (num + gap + 4 * i) % (2 * num);
+        targetRectTypes[idx] = Math.min(gap, level - gap) - 1;
+        targetRots[idx] = (theta + (2 * gap > level ? level : 0)) % (2 * num);
+        targetCxs[idx] = centerX + radius * cos[theta];
+        targetCys[idx] = centerY + radius * sin[theta];
+        targetUnusedFlags[idx] = layer <= whiteLayers;
+        idx++;
+      }
+    }
+  }
+
+  function initializeEvenState() {
+    r[0] = L[num / 2 - 2];
+    for (let i = 1; i < num / 2 - 1; i++) {
+      r[i] =
+        Math.pow(
+          Math.pow(r[i - 1] + rects[i - 1].w / 2.0, 2.0) + Math.pow(rects[i - 1].h / 2.0, 2.0) - Math.pow(rects[i].h / 2.0, 2.0),
+          0.5,
+        ) +
+        rects[i].w / 2.0;
+    }
+    rr[0] = L[num / 2 - 1] / 2.0;
+    for (let i = 1; i < num / 2; i++) {
+      rr[i] = Math.pow(
+        Math.pow(Math.pow(Math.pow(rr[i - 1], 2.0) - Math.pow(rects[i - 1].h / 2.0, 2.0), 0.5) + rects[i - 1].w, 2.0) +
+          Math.pow(rects[i - 1].h / 2.0, 2.0),
+        0.5,
+      );
+    }
+
     const rotX = centerX;
     const rotY = (Math.pow(Math.pow(rr[num / 2 - 1], 2.0) - Math.pow(r[0] / 2.0, 2.0), 0.5) + rects[0].h / 2.0) / 2.0;
     const rotY1 = centerY + rotY;
@@ -422,8 +472,6 @@
         }
       }
     }
-    initializePairVartex();
-    calcClickPoints();
   }
 
   // 方向ごとに平行な辺をつないだ帯が2本ある。片方を内側、もう片方を外側とする。
@@ -701,10 +749,12 @@
   }
 
   function init() {
-    if (numPrev !== num) {
-      numPrev = num;
-      if (redirectIfLevelChanged()) return;
+    // コンソールからレベルを変更して初期化した場合もURLを合わせる。
+    if (level !== previousLevel) {
+      location.search = `?level=${level}`;
+      return;
     }
+    num = level % 2 === 0 ? level : 2 * level;
     initScale();
 
     {
@@ -715,7 +765,7 @@
       historyIndex = 0;
     }
 
-    pieceNum = (num * num) / 2 - num;
+    pieceNum = level % 2 === 0 ? (num * num) / 2 - num : (level * (level - 1)) / 2;
     for (let i = 0; i < pieceNum * 4; i++) {
       nextId[i] = (i & 3) === 3 ? i - 3 : i + 1;
     }
@@ -738,36 +788,17 @@
     for (let i = 0; i < num / 2 - 1; i++) {
       rects[i] = { w: L[num / 2 - 2 - i], h: L[i] };
     }
-    r[0] = L[num / 2 - 2];
-    for (let i = 1; i < num / 2 - 1; i++) {
-      r[i] =
-        Math.pow(
-          Math.pow(r[i - 1] + rects[i - 1].w / 2.0, 2.0) + Math.pow(rects[i - 1].h / 2.0, 2.0) - Math.pow(rects[i].h / 2.0, 2.0),
-          0.5,
-        ) +
-        rects[i].w / 2.0;
-    }
-    rr[0] = L[num / 2 - 1] / 2.0;
-    for (let i = 1; i < num / 2; i++) {
-      rr[i] = Math.pow(
-        Math.pow(Math.pow(Math.pow(rr[i - 1], 2.0) - Math.pow(rects[i - 1].h / 2.0, 2.0), 0.5) + rects[i - 1].w, 2.0) +
-          Math.pow(rects[i - 1].h / 2.0, 2.0),
-        0.5,
-      );
-    }
 
-    initializeState();
-    if (num % 6 === 0) setOlympicTargetState();
-    else setRingTargetState();
+    if (level % 2 === 1) {
+      initializeOddState(points);
+    } else {
+      initializeEvenState();
+      if (num % 6 === 0) setOlympicTargetState();
+      else setRingTargetState();
+    }
+    initializePairVartex();
+    calcClickPoints();
     initProperFlags();
-  }
-
-  function redirectIfLevelChanged() {
-    const params = new URLSearchParams(location.search);
-    const numUrl = params.has('level') ? Number(params.get('level')) : 12;
-    if (numUrl === num) return false;
-    location.search = `?level=${num}`;
-    return true;
   }
 
   function svg(tag, attrs = {}) {
@@ -1105,7 +1136,7 @@
       label = svg('text', {
         y: '0.35em',
         'text-anchor': 'middle',
-        'font-size': (14 * 12) / num,
+        'font-size': (14 * 12) / level,
         'font-weight': 'bold',
         'font-family': 'sans-serif',
         fill: unusedFlags[id] ? colorFillUnusedPieceIndex : 'var(--index-color)',
@@ -1309,7 +1340,7 @@
     line.querySelector('.count-label').textContent = label;
     line.querySelector('.red-count').textContent = count.red;
     line.querySelector('.green-count').textContent = count.green;
-    line.querySelector('.count-detail').hidden = false;
+    line.querySelector('.count-detail').hidden = level % 2 === 1;
   }
 
   // 高レベルでは異なる配置の座標差が0.001未満になることがある。
@@ -1454,28 +1485,31 @@
   function getPostParams(completion = null) {
     let title;
 
-    if (num === 12) {
+    if (level === 12) {
       title = '「東京2020オリンピック・エンブレム・パズル」';
-    } else if (num === 6) {
+    } else if (level === 6) {
       title = '「東京2020オリンピック・エンブレム・パズル（イージーモード）」';
+    } else if (level % 2 === 1) {
+      title = `「東京2020オリンピック・エンブレム・パズル（レベル${level}・正${num}角形）」`;
     } else {
       title = `「東京2020オリンピック・エンブレム・パズル（${num}角形ベース）」`;
     }
 
     const count = completion?.count ?? clickCount;
+    const detail = level % 2 === 1 ? '' : `（赤${count.red}, 緑${count.green}）`;
     let text;
     if (completion) {
-      text = `${title}を${count.total}手（赤${count.red}, 緑${count.green}）で解きました！`;
+      text = `${title}を${count.total}手${detail}で解きました！`;
     } else if (count.total === 0) {
       text = `今から、${title}に挑戦します！`;
     } else {
-      text = `${title}に挑戦中！ 現在${count.total}手目（赤${count.red}, 緑${count.green}）`;
+      text = `${title}に挑戦中！ 現在${count.total}手目${detail}`;
     }
 
     const url = new URL(location.href);
     url.search = '';
     url.hash = '';
-    url.searchParams.set('level', num);
+    url.searchParams.set('level', level);
     const savedata = completion?.data ?? dataCurrent;
     if (savedata !== '') url.searchParams.set('s', savedata);
     return new URLSearchParams({ text, url: url.href, via: 'tatt61880', hashtags: 'tyo2020pzl' }).toString();
