@@ -383,20 +383,19 @@
 
   function initializeOddState(points) {
     // 正2N角形のN方向から2方向を選ぶごとに菱形が1枚できる。
-    // 上辺の左端から扇状に並べ、完成時に内側の層を作る菱形を白くする。
+    // 真上の頂点から扇状に並べ、完成時に内側の層を作る菱形を白くする。
     const whiteLayers = Math.max(1, Math.floor(level / 6));
-    const left = centerX - scale;
-    const top = centerY - (scale * cos[1]) / sin[1];
+    const top = centerY - scale / sin[1];
     let idx = 0;
     for (let i = 0; i < level - 1; i++) {
-      let x = left + points[i].x;
+      let x = centerX + points[i].x;
       let y = top + points[i].y;
       for (let j = i + 1; j < level; j++) {
         const gap = j - i;
         // 第k層の2方向の差は、向きにより2kまたはN−2k。
         const layer = gap % 2 === 0 ? gap / 2 : (level - gap) / 2;
         rectTypes[idx] = Math.min(gap, level - gap) - 1;
-        rots[idx] = i + j + (2 * gap > level ? level : 0);
+        rots[idx] = i + j + 1 + (2 * gap > level ? level : 0);
         cxs[idx] = x + points[j].x;
         cys[idx] = y + points[j].y;
         halfTurns[idx] = false;
@@ -413,7 +412,7 @@
       const gap = 2 * layer;
       const radius = (2 * scale * sin[gap] * cos[2]) / sin[2];
       for (let i = 0; i < level; i++) {
-        const theta = (num + gap + 4 * i) % (2 * num);
+        const theta = (num + gap + 4 * i + 1) % (2 * num);
         targetRectTypes[idx] = Math.min(gap, level - gap) - 1;
         targetRots[idx] = (theta + (2 * gap > level ? level : 0)) % (2 * num);
         targetCxs[idx] = centerX + radius * cos[theta];
@@ -780,7 +779,9 @@
 
     const points = [];
     for (let i = 0; i < num; i++) {
-      points[i] = { x: scale * cos[2 * i], y: scale * sin[2 * i] };
+      // 奇数レベルでは初期配置と完成見本をともに時計回りに90°/N回し、左右対称にする。
+      const angle = 2 * i + (level % 2);
+      points[i] = { x: scale * cos[angle], y: scale * sin[angle] };
     }
     for (let i = 0; i < num / 2; i++) {
       const dx = points[0].x - points[i + 1].x;
