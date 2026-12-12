@@ -585,10 +585,11 @@
       true,
     );
     for (const button of [buttonUndo, buttonRedo, buttonRandom]) {
+      button.addEventListener('blur', stopRepeat);
       button.addEventListener('pointerdown', (event) => {
         if (!event.isPrimary || event.button !== 0) return;
         event.preventDefault();
-        if (button === buttonRandom) button.focus({ preventScroll: true });
+        button.focus({ preventScroll: true });
         button.setPointerCapture(event.pointerId);
         startRepeat(button, event);
       });
@@ -639,7 +640,6 @@
       if (key === held?.key) stopRepeat();
     });
     document.addEventListener('focusin', stopRepeat);
-    buttonRandom.addEventListener('blur', stopRepeat);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         stopRepeat();
