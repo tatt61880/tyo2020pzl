@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>なぜ83手が最短なのか｜東京2020オリンピック・エンブレム・パズル</title>
+    <meta name="description" content="ノーマルモードで赤が63手以上、緑が20手以上必要な理由を、操作できる図と表で説明します。">
+    <meta property="og:title" content="なぜ83手が最短なのか｜東京2020オリンピック・エンブレム・パズル">
+    <meta property="og:description" content="ノーマルモードの最短手数を、盤面に引いた12本の線から証明します。">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="../images/olym6.png?2026.12.05">
+    <link rel="stylesheet" href="./main.css">
+    <script defer src="./main.js"></script>
+  </head>
+
+  <body>
+    <main>
+      <article>
+
+        <header id="top">
+          <div class="eyebrow"><a href="../index.html">東京2020オリンピック・エンブレム・パズル</a><span>ノーマルモード（レベル12）</span>
+          </div>
+          <h1>なぜ<span>83手</span>が最短なのか</h1>
+          <p><strong><img class="move-point" src="../images/red-move-point.svg?2026.12.05" alt="">赤は最低63手</strong>、<strong><img class="move-point" src="../images/green-move-point.svg?2026.12.05" alt="">緑は最低20手</strong>が必要です。同時に達成できるので、最短は<strong>83手</strong>です。</p>
+          <p><a class="replay" href="../index.html?level=12&amp;s=EHGDBFC60H37C79C420165666F6C6F0F801GD80BEAA77CFC9C9EFEDGFFFCECD891J1H1H191AFHIAFB01" target="_blank" rel="noopener noreferrer">83手の解をパズルで開く</a></p>
+          <p>83手で解けることは、手順を再生すれば分かります。では、82手以下では解けないことを、どうすれば示せるでしょうか。</p>
+          <p>盤面に12本の線を引くと、緑の操作は「白いピースがどの線に乗るか」を変え、赤の操作は「線が交わる順序」を変えることが分かります。この二つの変化を別々に数えます。鍵は、<strong>同じ緑の1手を複数の表で同時に見る</strong>ことです。</p>
+          <nav aria-label="目次">
+            <a href="#s1">1　帯の引き方</a>
+            <a href="#s2">2　緑の下限</a>
+            <a href="#s3">3　赤の数え方</a>
+            <a href="#s4">4　残る12組</a>
+            <a href="#s5">5　AB を含む4組</a>
+            <a href="#s6">6　EF を含む4組</a>
+            <a href="#s7">7　結論</a>
+            <a href="#s8">補足　85手解との比較</a>
+            <a href="#s9">付録　検算と資料</a>
+          </nav>
+        </header>
+
+        <!-- 図1と図3で使うピース、盤面、帯。完成図の data-order は交差する帯を出発点から順に並べたもの。 -->
+        <svg width="0" height="0" aria-hidden="true" class="definitions">
+          <defs>
+            <path id="tile-0" d="M72.444 0 0 19.411 -72.444 0 0 -19.411Z" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+            <g id="blue-0">
+              <use href="#tile-0" fill="#d3e4f5"/>
+              <rect x="-36.222" y="-9.706" width="72.444" height="19.411" fill="currentColor"/>
+            </g>
+            <path id="tile-1" d="M64.952 0 0 37.500 -64.952 0 0 -37.500Z" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+            <g id="blue-1">
+              <use href="#tile-1" fill="#d3e4f5"/>
+              <rect x="-32.476" y="-18.750" width="64.952" height="37.500" fill="currentColor"/>
+            </g>
+            <path id="tile-2" d="M53.033 0 0 53.033 -53.033 0 0 -53.033Z" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+            <g id="blue-2">
+              <use href="#tile-2" fill="#d3e4f5"/>
+              <rect x="-26.517" y="-26.517" width="53.033" height="53.033" fill="currentColor"/>
+            </g>
+            <g id="start-tiles" fill="white">
+              <use href="#blue-0" transform="translate(372.44,300.00) rotate(0)"/>
+              <use href="#blue-0" transform="translate(237.26,553.56) rotate(30)"/>
+              <use href="#blue-0" transform="translate(263.78,527.04) rotate(60)"/>
+              <use href="#blue-0" transform="translate(300.00,517.33) rotate(90)"/>
+              <use href="#blue-0" transform="translate(336.22,527.04) rotate(120)"/>
+              <use href="#blue-0" transform="translate(362.74,553.56) rotate(150)"/>
+              <use href="#blue-0" transform="translate(227.56,300.00) rotate(180)"/>
+              <use href="#tile-0" transform="translate(362.74,46.44) rotate(210)"/>
+              <use href="#tile-0" transform="translate(336.22,72.96) rotate(240)"/>
+              <use href="#tile-0" transform="translate(300.00,82.67) rotate(270)"/>
+              <use href="#tile-0" transform="translate(263.78,72.96) rotate(300)"/>
+              <use href="#tile-0" transform="translate(237.26,46.44) rotate(330)"/>
+              <use href="#blue-1" transform="translate(435.18,336.22) rotate(15)"/>
+              <use href="#blue-1" transform="translate(201.04,490.82) rotate(45)"/>
+              <use href="#blue-1" transform="translate(263.78,454.59) rotate(75)"/>
+              <use href="#blue-1" transform="translate(336.22,454.59) rotate(105)"/>
+              <use href="#blue-1" transform="translate(398.96,490.82) rotate(135)"/>
+              <use href="#blue-1" transform="translate(164.82,336.22) rotate(165)"/>
+              <use href="#blue-1" transform="translate(164.82,263.78) rotate(195)"/>
+              <use href="#tile-1" transform="translate(398.96,109.18) rotate(225)"/>
+              <use href="#tile-1" transform="translate(336.22,145.41) rotate(255)"/>
+              <use href="#tile-1" transform="translate(263.78,145.41) rotate(285)"/>
+              <use href="#tile-1" transform="translate(201.04,109.18) rotate(315)"/>
+              <use href="#blue-1" transform="translate(435.18,263.78) rotate(345)"/>
+              <use href="#blue-2" transform="translate(497.92,300.00) rotate(0)"/>
+              <use href="#blue-2" transform="translate(471.41,398.96) rotate(30)"/>
+              <use href="#blue-2" transform="translate(201.04,418.37) rotate(60)"/>
+              <use href="#blue-2" transform="translate(300.00,391.86) rotate(90)"/>
+              <use href="#blue-2" transform="translate(398.96,418.37) rotate(120)"/>
+              <use href="#blue-2" transform="translate(128.59,398.96) rotate(150)"/>
+              <use href="#blue-2" transform="translate(102.08,300.00) rotate(180)"/>
+              <use href="#blue-2" transform="translate(128.59,201.04) rotate(210)"/>
+              <use href="#tile-2" transform="translate(398.96,181.63) rotate(240)"/>
+              <use href="#tile-2" transform="translate(300.00,208.14) rotate(270)"/>
+              <use href="#tile-2" transform="translate(201.04,181.63) rotate(300)"/>
+              <use href="#blue-2" transform="translate(471.41,201.04) rotate(330)"/>
+              <use href="#blue-1" transform="translate(534.14,362.74) rotate(105)"/>
+              <use href="#blue-1" transform="translate(471.41,471.41) rotate(135)"/>
+              <use href="#blue-1" transform="translate(237.26,355.63) rotate(165)"/>
+              <use href="#blue-1" transform="translate(362.74,355.63) rotate(195)"/>
+              <use href="#blue-1" transform="translate(128.59,471.41) rotate(225)"/>
+              <use href="#blue-1" transform="translate(65.86,362.74) rotate(255)"/>
+              <use href="#blue-1" transform="translate(65.86,237.26) rotate(285)"/>
+              <use href="#blue-1" transform="translate(128.59,128.59) rotate(315)"/>
+              <use href="#tile-1" transform="translate(362.74,244.37) rotate(345)"/>
+              <use href="#tile-1" transform="translate(237.26,244.37) rotate(15)"/>
+              <use href="#blue-1" transform="translate(471.41,128.59) rotate(45)"/>
+              <use href="#blue-1" transform="translate(534.14,237.26) rotate(75)"/>
+              <use href="#blue-0" transform="translate(570.37,300.00) rotate(90)"/>
+              <use href="#blue-0" transform="translate(534.14,435.18) rotate(120)"/>
+              <use href="#blue-0" transform="translate(435.18,534.14) rotate(150)"/>
+              <use href="#blue-0" transform="translate(300.00,319.41) rotate(180)"/>
+              <use href="#blue-0" transform="translate(164.82,534.14) rotate(210)"/>
+              <use href="#blue-0" transform="translate(65.86,435.18) rotate(240)"/>
+              <use href="#blue-0" transform="translate(29.63,300.00) rotate(270)"/>
+              <use href="#blue-0" transform="translate(65.86,164.82) rotate(300)"/>
+              <use href="#blue-0" transform="translate(164.82,65.86) rotate(330)"/>
+              <use href="#tile-0" transform="translate(300.00,280.59) rotate(0)"/>
+              <use href="#blue-0" transform="translate(435.18,65.86) rotate(30)"/>
+              <use href="#blue-0" transform="translate(534.14,164.82) rotate(60)"/>
+            </g>
+            <g id="start-A0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-A0-path" points="263.78,19.93 237.26,46.44 210.74,72.96 201.04,109.18 191.33,145.41 201.04,181.63 210.74,217.85 237.26,244.37 263.78,270.88 300.00,280.59 336.22,290.29 372.44,300.00 408.67,309.71 435.18,336.22 461.70,362.74 471.41,398.96 481.11,435.18 471.41,471.41 461.70,507.63 435.18,534.14 408.67,560.66" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-A0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="263.78" cy="19.93" r="8"/>
+              <circle cx="408.67" cy="560.66" r="6"/>
+            </g>
+            <g id="start-A1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-A1-path" points="191.33,39.34 164.82,65.86 138.30,92.37 128.59,128.59 118.89,164.82 128.59,201.04 138.30,237.26 164.82,263.78 191.33,290.29 227.56,300.00 263.78,309.71 300.00,319.41 336.22,329.12 362.74,355.63 389.26,382.15 398.96,418.37 408.67,454.59 398.96,490.82 389.26,527.04 362.74,553.56 336.22,580.07" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-A1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="191.33" cy="39.34" r="8"/>
+              <circle cx="336.22" cy="580.07" r="6"/>
+            </g>
+            <g id="start-B0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-B0-path" points="128.59,75.56 164.82,65.86 201.04,56.15 237.26,46.44 273.48,36.74 263.78,72.96 254.07,109.18 263.78,145.41 273.48,181.63 300.00,208.14 326.52,234.66 362.74,244.37 398.96,254.07 435.18,263.78 471.41,273.48 497.92,300.00 524.44,326.52 534.14,362.74 543.85,398.96 534.14,435.18 524.44,471.41" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-B0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="128.59" cy="75.56" r="8"/>
+              <circle cx="524.44" cy="471.41" r="6"/>
+            </g>
+            <g id="start-B1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-B1-path" points="75.56,128.59 65.86,164.82 56.15,201.04 65.86,237.26 75.56,273.48 102.08,300.00 128.59,326.52 164.82,336.22 201.04,345.93 237.26,355.63 273.48,365.34 300.00,391.86 326.52,418.37 336.22,454.59 345.93,490.82 336.22,527.04 326.52,563.26 362.74,553.56 398.96,543.85 435.18,534.14 471.41,524.44" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-B1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="75.56" cy="128.59" r="8"/>
+              <circle cx="471.41" cy="524.44" r="6"/>
+            </g>
+            <g id="start-C0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-C0-path" points="39.34,191.33 65.86,164.82 92.37,138.30 128.59,128.59 164.82,118.89 201.04,109.18 237.26,99.48 263.78,72.96 290.29,46.44 300.00,82.67 309.71,118.89 336.22,145.41 362.74,171.92 398.96,181.63 435.18,191.33 471.41,201.04 507.63,210.74 534.14,237.26 560.66,263.78 570.37,300.00 580.07,336.22" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-C0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="39.34" cy="191.33" r="8"/>
+              <circle cx="580.07" cy="336.22" r="6"/>
+            </g>
+            <g id="start-C1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-C1-path" points="19.93,263.78 29.63,300.00 39.34,336.22 65.86,362.74 92.37,389.26 128.59,398.96 164.82,408.67 201.04,418.37 237.26,428.08 263.78,454.59 290.29,481.11 300.00,517.33 309.71,553.56 336.22,527.04 362.74,500.52 398.96,490.82 435.18,481.11 471.41,471.41 507.63,461.70 534.14,435.18 560.66,408.67" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-C1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="19.93" cy="263.78" r="8"/>
+              <circle cx="560.66" cy="408.67" r="6"/>
+            </g>
+            <g id="start-D0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-D0-path" points="19.93,336.22 29.63,300.00 39.34,263.78 65.86,237.26 92.37,210.74 128.59,201.04 164.82,191.33 201.04,181.63 237.26,171.92 263.78,145.41 290.29,118.89 300.00,82.67 309.71,46.44 336.22,72.96 362.74,99.48 398.96,109.18 435.18,118.89 471.41,128.59 507.63,138.30 534.14,164.82 560.66,191.33" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-D0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="19.93" cy="336.22" r="8"/>
+              <circle cx="560.66" cy="191.33" r="6"/>
+            </g>
+            <g id="start-D1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-D1-path" points="39.34,408.67 65.86,435.18 92.37,461.70 128.59,471.41 164.82,481.11 201.04,490.82 237.26,500.52 263.78,527.04 290.29,553.56 300.00,517.33 309.71,481.11 336.22,454.59 362.74,428.08 398.96,418.37 435.18,408.67 471.41,398.96 507.63,389.26 534.14,362.74 560.66,336.22 570.37,300.00 580.07,263.78" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-D1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="39.34" cy="408.67" r="8"/>
+              <circle cx="580.07" cy="263.78" r="6"/>
+            </g>
+            <g id="start-E0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-E0-path" points="75.56,471.41 65.86,435.18 56.15,398.96 65.86,362.74 75.56,326.52 102.08,300.00 128.59,273.48 164.82,263.78 201.04,254.07 237.26,244.37 273.48,234.66 300.00,208.14 326.52,181.63 336.22,145.41 345.93,109.18 336.22,72.96 326.52,36.74 362.74,46.44 398.96,56.15 435.18,65.86 471.41,75.56" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-E0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="75.56" cy="471.41" r="8"/>
+              <circle cx="471.41" cy="75.56" r="6"/>
+            </g>
+            <g id="start-E1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-E1-path" points="128.59,524.44 164.82,534.14 201.04,543.85 237.26,553.56 273.48,563.26 263.78,527.04 254.07,490.82 263.78,454.59 273.48,418.37 300.00,391.86 326.52,365.34 362.74,355.63 398.96,345.93 435.18,336.22 471.41,326.52 497.92,300.00 524.44,273.48 534.14,237.26 543.85,201.04 534.14,164.82 524.44,128.59" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-E1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="128.59" cy="524.44" r="8"/>
+              <circle cx="524.44" cy="128.59" r="6"/>
+            </g>
+            <g id="start-F0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-F0-path" points="191.33,560.66 164.82,534.14 138.30,507.63 128.59,471.41 118.89,435.18 128.59,398.96 138.30,362.74 164.82,336.22 191.33,309.71 227.56,300.00 263.78,290.29 300.00,280.59 336.22,270.88 362.74,244.37 389.26,217.85 398.96,181.63 408.67,145.41 398.96,109.18 389.26,72.96 362.74,46.44 336.22,19.93" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-F0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="191.33" cy="560.66" r="8"/>
+              <circle cx="336.22" cy="19.93" r="6"/>
+            </g>
+            <g id="start-F1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="start-F1-path" points="263.78,580.07 237.26,553.56 210.74,527.04 201.04,490.82 191.33,454.59 201.04,418.37 210.74,382.15 237.26,355.63 263.78,329.12 300.00,319.41 336.22,309.71 372.44,300.00 408.67,290.29 435.18,263.78 461.70,237.26 471.41,201.04 481.11,164.82 471.41,128.59 461.70,92.37 435.18,65.86 408.67,39.34" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#start-F1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="263.78" cy="580.07" r="8"/>
+              <circle cx="408.67" cy="39.34" r="6"/>
+            </g>
+            <g id="goal-tiles" fill="white">
+              <use href="#blue-0" transform="translate(300.00,29.63) rotate(0)"/>
+              <use href="#blue-0" transform="translate(435.18,65.86) rotate(30)"/>
+              <use href="#blue-0" transform="translate(191.33,507.63) rotate(60)"/>
+              <use href="#blue-0" transform="translate(372.44,497.92) rotate(90)"/>
+              <use href="#blue-0" transform="translate(408.67,507.63) rotate(120)"/>
+              <use href="#blue-0" transform="translate(164.82,65.86) rotate(150)"/>
+              <use href="#blue-0" transform="translate(174.52,102.08) rotate(180)"/>
+              <use href="#tile-0" transform="translate(362.74,191.33) rotate(210)"/>
+              <use href="#tile-0" transform="translate(336.22,217.85) rotate(240)"/>
+              <use href="#tile-0" transform="translate(300.00,227.56) rotate(270)"/>
+              <use href="#tile-0" transform="translate(263.78,217.85) rotate(300)"/>
+              <use href="#tile-0" transform="translate(237.26,191.33) rotate(330)"/>
+              <use href="#blue-1" transform="translate(435.18,191.33) rotate(15)"/>
+              <use href="#blue-1" transform="translate(254.07,543.85) rotate(45)"/>
+              <use href="#blue-1" transform="translate(191.33,435.18) rotate(75)"/>
+              <use href="#blue-1" transform="translate(408.67,435.18) rotate(105)"/>
+              <use href="#blue-1" transform="translate(326.52,471.41) rotate(135)"/>
+              <use href="#blue-1" transform="translate(111.78,138.30) rotate(165)"/>
+              <use href="#blue-1" transform="translate(362.74,65.86) rotate(195)"/>
+              <use href="#tile-1" transform="translate(398.96,254.07) rotate(225)"/>
+              <use href="#tile-1" transform="translate(336.22,290.29) rotate(255)"/>
+              <use href="#tile-1" transform="translate(263.78,290.29) rotate(285)"/>
+              <use href="#tile-1" transform="translate(201.04,254.07) rotate(315)"/>
+              <use href="#blue-1" transform="translate(237.26,65.86) rotate(345)"/>
+              <use href="#blue-2" transform="translate(497.92,155.11) rotate(0)"/>
+              <use href="#blue-2" transform="translate(471.41,398.96) rotate(30)"/>
+              <use href="#blue-2" transform="translate(254.07,471.41) rotate(60)"/>
+              <use href="#blue-2" transform="translate(174.52,174.52) rotate(90)"/>
+              <use href="#blue-2" transform="translate(326.52,543.85) rotate(120)"/>
+              <use href="#blue-2" transform="translate(128.59,398.96) rotate(150)"/>
+              <use href="#blue-2" transform="translate(300.00,102.08) rotate(180)"/>
+              <use href="#blue-2" transform="translate(471.41,254.07) rotate(210)"/>
+              <use href="#tile-2" transform="translate(398.96,326.52) rotate(240)"/>
+              <use href="#tile-2" transform="translate(300.00,353.03) rotate(270)"/>
+              <use href="#tile-2" transform="translate(201.04,326.52) rotate(300)"/>
+              <use href="#blue-2" transform="translate(75.56,201.04) rotate(330)"/>
+              <use href="#blue-1" transform="translate(534.14,362.74) rotate(105)"/>
+              <use href="#blue-1" transform="translate(471.41,471.41) rotate(135)"/>
+              <use href="#blue-1" transform="translate(362.74,138.30) rotate(165)"/>
+              <use href="#blue-1" transform="translate(237.26,138.30) rotate(195)"/>
+              <use href="#blue-1" transform="translate(128.59,471.41) rotate(225)"/>
+              <use href="#blue-1" transform="translate(65.86,362.74) rotate(255)"/>
+              <use href="#blue-1" transform="translate(534.14,217.85) rotate(285)"/>
+              <use href="#blue-1" transform="translate(471.41,326.52) rotate(315)"/>
+              <use href="#tile-1" transform="translate(362.74,389.26) rotate(345)"/>
+              <use href="#tile-1" transform="translate(237.26,389.26) rotate(15)"/>
+              <use href="#blue-1" transform="translate(128.59,326.52) rotate(45)"/>
+              <use href="#blue-1" transform="translate(138.30,237.26) rotate(75)"/>
+              <use href="#blue-0" transform="translate(570.37,300.00) rotate(90)"/>
+              <use href="#blue-0" transform="translate(534.14,435.18) rotate(120)"/>
+              <use href="#blue-0" transform="translate(435.18,534.14) rotate(150)"/>
+              <use href="#blue-0" transform="translate(425.48,102.08) rotate(180)"/>
+              <use href="#blue-0" transform="translate(164.82,534.14) rotate(210)"/>
+              <use href="#blue-0" transform="translate(65.86,435.18) rotate(240)"/>
+              <use href="#blue-0" transform="translate(29.63,300.00) rotate(270)"/>
+              <use href="#blue-0" transform="translate(534.14,290.29) rotate(300)"/>
+              <use href="#blue-0" transform="translate(435.18,138.30) rotate(330)"/>
+              <use href="#tile-0" transform="translate(300.00,425.48) rotate(0)"/>
+              <use href="#blue-0" transform="translate(92.37,263.78) rotate(30)"/>
+              <use href="#blue-0" transform="translate(65.86,290.29) rotate(60)"/>
+            </g>
+            <g id="goal-A0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-A0-path" data-order="F0 E0 F1 B0 E1 D0 C0 D1 C1 B1" points="263.78,19.93 300.00,29.63 336.22,39.34 362.74,65.86 389.26,92.37 425.48,102.08 461.70,111.78 435.18,138.30 408.67,164.82 435.18,191.33 461.70,217.85 471.41,254.07 481.11,290.29 471.41,326.52 461.70,362.74 471.41,398.96 481.11,435.18 471.41,471.41 461.70,507.63 435.18,534.14 408.67,560.66" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-A0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="263.78" cy="19.93" r="8"/>
+              <circle cx="408.67" cy="560.66" r="6"/>
+            </g>
+            <g id="goal-A1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-A1-path" data-order="B0 F0 E0 B1 C0 D0 E1 F1 C1 D1" points="191.33,39.34 164.82,65.86 138.30,92.37 174.52,102.08 210.74,111.78 237.26,138.30 263.78,164.82 237.26,191.33 210.74,217.85 201.04,254.07 191.33,290.29 201.04,326.52 210.74,362.74 237.26,389.26 263.78,415.77 300.00,425.48 336.22,435.18 326.52,471.41 316.81,507.63 326.52,543.85 336.22,580.07" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-A1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="191.33" cy="39.34" r="8"/>
+              <circle cx="336.22" cy="580.07" r="6"/>
+            </g>
+            <g id="goal-B0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-B0-path" data-order="A1 F0 E0 F1 A0 E1 D0 C0 D1 C1" points="128.59,75.56 164.82,65.86 201.04,56.15 237.26,65.86 273.48,75.56 300.00,102.08 326.52,128.59 362.74,138.30 398.96,148.01 435.18,138.30 471.41,128.59 497.92,155.11 524.44,181.63 534.14,217.85 543.85,254.07 534.14,290.29 524.44,326.52 534.14,362.74 543.85,398.96 534.14,435.18 524.44,471.41" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-B0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="128.59" cy="75.56" r="8"/>
+              <circle cx="524.44" cy="471.41" r="6"/>
+            </g>
+            <g id="goal-B1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-B1-path" data-order="F0 E0 A1 C0 D0 E1 F1 D1 C1 A0" points="75.56,128.59 111.78,138.30 148.01,148.01 174.52,174.52 201.04,201.04 237.26,191.33 273.48,181.63 263.78,217.85 254.07,254.07 263.78,290.29 273.48,326.52 300.00,353.03 326.52,379.55 362.74,389.26 398.96,398.96 408.67,435.18 418.37,471.41 408.67,507.63 398.96,543.85 435.18,534.14 471.41,524.44" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-B1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="75.56" cy="128.59" r="8"/>
+              <circle cx="471.41" cy="524.44" r="6"/>
+            </g>
+            <g id="goal-C0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-C0-path" data-order="F0 E0 A1 B1 D0 E1 F1 A0 B0 D1" points="39.34,191.33 75.56,201.04 111.78,210.74 138.30,237.26 164.82,263.78 201.04,254.07 237.26,244.37 263.78,217.85 290.29,191.33 300.00,227.56 309.71,263.78 336.22,290.29 362.74,316.81 398.96,326.52 435.18,336.22 471.41,326.52 507.63,316.81 534.14,290.29 560.66,263.78 570.37,300.00 580.07,336.22" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-C0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="39.34" cy="191.33" r="8"/>
+              <circle cx="580.07" cy="336.22" r="6"/>
+            </g>
+            <g id="goal-C1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-C1-path" data-order="D0 E0 F0 E1 F1 A1 D1 B1 A0 B0" points="19.93,263.78 29.63,300.00 39.34,336.22 65.86,362.74 92.37,389.26 128.59,398.96 164.82,408.67 191.33,435.18 217.85,461.70 254.07,471.41 290.29,481.11 326.52,471.41 362.74,461.70 372.44,497.92 382.15,534.14 408.67,507.63 435.18,481.11 471.41,471.41 507.63,461.70 534.14,435.18 560.66,408.67" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-C1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="19.93" cy="263.78" r="8"/>
+              <circle cx="560.66" cy="408.67" r="6"/>
+            </g>
+            <g id="goal-D0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-D0-path" data-order="C1 E0 F0 A1 B1 C0 E1 F1 A0 B0" points="19.93,336.22 29.63,300.00 39.34,263.78 65.86,290.29 92.37,316.81 128.59,326.52 164.82,336.22 201.04,326.52 237.26,316.81 263.78,290.29 290.29,263.78 300.00,227.56 309.71,191.33 336.22,217.85 362.74,244.37 398.96,254.07 435.18,263.78 471.41,254.07 507.63,244.37 534.14,217.85 560.66,191.33" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-D0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="19.93" cy="336.22" r="8"/>
+              <circle cx="560.66" cy="191.33" r="6"/>
+            </g>
+            <g id="goal-D1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-D1-path" data-order="E0 F0 E1 F1 A1 C1 B1 A0 B0 C0" points="39.34,408.67 65.86,435.18 92.37,461.70 128.59,471.41 164.82,481.11 191.33,507.63 217.85,534.14 254.07,543.85 290.29,553.56 326.52,543.85 362.74,534.14 372.44,497.92 382.15,461.70 408.67,435.18 435.18,408.67 471.41,398.96 507.63,389.26 534.14,362.74 560.66,336.22 570.37,300.00 580.07,263.78" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-D1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="39.34" cy="408.67" r="8"/>
+              <circle cx="580.07" cy="263.78" r="6"/>
+            </g>
+            <g id="goal-E0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-E0-path" data-order="D1 C1 D0 F0 C0 B1 A1 B0 A0 F1" points="75.56,471.41 65.86,435.18 56.15,398.96 65.86,362.74 75.56,326.52 65.86,290.29 56.15,254.07 92.37,263.78 128.59,273.48 138.30,237.26 148.01,201.04 174.52,174.52 201.04,148.01 237.26,138.30 273.48,128.59 300.00,102.08 326.52,75.56 362.74,65.86 398.96,56.15 435.18,65.86 471.41,75.56" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-E0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="75.56" cy="471.41" r="8"/>
+              <circle cx="471.41" cy="75.56" r="6"/>
+            </g>
+            <g id="goal-E1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-E1-path" data-order="F0 D1 C1 A1 B1 C0 D0 F1 A0 B0" points="128.59,524.44 164.82,534.14 201.04,543.85 191.33,507.63 181.63,471.41 191.33,435.18 201.04,398.96 237.26,389.26 273.48,379.55 300.00,353.03 326.52,326.52 336.22,290.29 345.93,254.07 336.22,217.85 326.52,181.63 362.74,191.33 398.96,201.04 435.18,191.33 471.41,181.63 497.92,155.11 524.44,128.59" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-E1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="128.59" cy="524.44" r="8"/>
+              <circle cx="524.44" cy="128.59" r="6"/>
+            </g>
+            <g id="goal-F0" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-F0-path" data-order="E1 D1 C1 D0 E0 C0 B1 A1 B0 A0" points="191.33,560.66 164.82,534.14 138.30,507.63 128.59,471.41 118.89,435.18 128.59,398.96 138.30,362.74 128.59,326.52 118.89,290.29 92.37,263.78 65.86,237.26 75.56,201.04 85.27,164.82 111.78,138.30 138.30,111.78 174.52,102.08 210.74,92.37 237.26,65.86 263.78,39.34 300.00,29.63 336.22,19.93" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-F0-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="191.33" cy="560.66" r="8"/>
+              <circle cx="336.22" cy="19.93" r="6"/>
+            </g>
+            <g id="goal-F1" fill="currentColor" stroke="white" stroke-width="2">
+              <g stroke-width="10">
+                <polyline id="goal-F1-path" data-order="D1 C1 A1 B1 C0 D0 E1 B0 A0 E0" points="263.78,580.07 254.07,543.85 244.37,507.63 254.07,471.41 263.78,435.18 300.00,425.48 336.22,415.77 362.74,389.26 389.26,362.74 398.96,326.52 408.67,290.29 398.96,254.07 389.26,217.85 362.74,191.33 336.22,164.82 362.74,138.30 389.26,111.78 425.48,102.08 461.70,92.37 435.18,65.86 408.67,39.34" fill="none" stroke-linejoin="round"/>
+              </g>
+              <use href="#goal-F1-path" stroke="currentColor" stroke-width="5.6"/>
+              <circle cx="263.78" cy="580.07" r="8"/>
+              <circle cx="408.67" cy="39.34" r="6"/>
+            </g>
+            <g id="labels">
+              <text id="label-A0" x="259.68" y="-3.42">A0</text>
+              <text id="label-A1" x="179.05" y="18.18">A1</text>
+              <text id="label-B0" x="109.23" y="58.50">B0</text>
+              <text id="label-B1" x="50.20" y="117.53">B1</text>
+              <text id="label-C0" x="9.88" y="187.35">C0</text>
+              <text id="label-C1" x="-11.72" y="267.98">C1</text>
+              <text id="label-D0" x="-11.72" y="348.62">D0</text>
+              <text id="label-D1" x="9.88" y="429.25">D1</text>
+              <text id="label-E0" x="50.20" y="499.07">E0</text>
+              <text id="label-E1" x="109.23" y="558.10">E1</text>
+              <text id="label-F0" x="179.05" y="598.42">F0</text>
+              <text id="label-F1" x="259.68" y="620.02">F1</text>
+            </g>
+          </defs>
+        </svg>
+
+        <section id="s1">
+          <h2><span>1</span>盤面に12本の線を引く</h2>
+          <p>パズルの「オプション」→「その他」で「境界線」を表示すると、盤面は60枚の菱形に分かれます。藍色の長方形が描かれた45枚を「青」、残りの15枚を「白」と呼びます。</p>
+          <p>外周の辺の中点から入り、菱形の向かい側の辺の中点へ抜けます。隣の菱形でもこれを繰り返し、反対側の外周まで進みます。この折れ線を<strong>帯</strong>と呼びます。各菱形の中心で、2本の帯が交わります。</p>
+          <p>盤面のいちばん上の頂点から、<strong>左側を通っていちばん下の頂点へ</strong>向かいます。外周の各辺を菱形の辺2本分に分け、出発点に出会う順に A0、A1、B0、B1、…、F0、F1 と名付けます。A0 と A1 を合わせて「方向 A」と呼び、ほかも同様です。</p>
+
+          <figure id="bands">
+            <div class="controls" role="group" aria-label="表示する帯の方向" hidden><span>方向</span>
+              <button type="button" aria-pressed="true" data-dir="A">A</button>
+              <button type="button" aria-pressed="false" data-dir="B">B</button>
+              <button type="button" aria-pressed="false" data-dir="C">C</button>
+              <button type="button" aria-pressed="false" data-dir="D">D</button>
+              <button type="button" aria-pressed="false" data-dir="E">E</button>
+              <button type="button" aria-pressed="false" data-dir="F">F</button>
+            </div>
+            <div class="pair">
+              <div>
+                <svg data-board="start" viewBox="-52 -49 676 698" class="board" role="img" aria-label="初期の盤面と帯の通り道">
+                  <use href="#start-tiles" class="tiles"/>
+                  <g class="wires">
+                    <use class="x" href="#start-A0"/>
+                    <use class="y" href="#start-A1"/>
+                  </g>
+                  <use href="#labels" class="labels"/>
+                  <g class="active-labels">
+                    <use class="x" href="#label-A0"/>
+                    <use class="y" href="#label-A1"/>
+                  </g>
+                </svg>
+                <div class="caption" aria-live="polite">初期　<span data-white="0">A0</span> が白を通る</div>
+              </div>
+              <div>
+                <svg data-board="goal" viewBox="-52 -49 676 698" class="board" role="img" aria-label="完成例の盤面と帯の通り道">
+                  <use href="#goal-tiles" class="tiles"/>
+                  <g class="wires">
+                    <use class="x" href="#goal-A0"/>
+                    <use class="y" href="#goal-A1"/>
+                  </g>
+                  <use href="#labels" class="labels"/>
+                  <g class="active-labels">
+                    <use class="x" href="#label-A0"/>
+                    <use class="y" href="#label-A1"/>
+                  </g>
+                </svg>
+                <div class="caption" aria-live="polite">完成例　<span data-white="1">A1</span> が白を通る</div>
+              </div>
+            </div>
+            <figcaption>図1　外周から帯をたどる。<b class="x">青線は番号 0</b>、<b class="y">橙線は番号 1</b>。白い領域は上から中央へ移る。</figcaption>
+          </figure>
+          <p>初期盤面で帯をたどると、同じ方向の2本は交わらず、異なる方向の2本はちょうど1回交わります。方向の選び方は15組。各組に交点が4個ずつあり、合わせて60個です。</p>
+          <p>たとえば A と B の四つの交点のうち、最初に白いのは A0 と B0 の交点だけです。これを <strong>AB の白は 00</strong> と書きます。ほかの14組も、最初はすべて 00 です。</p>
+
+          <h3>赤と緑は、それぞれ何を変えるか</h3>
+          <ul>
+            <li><strong>赤の1手</strong>では、3枚の菱形が作る六角形の中で、3本の帯が互いに交わる順序が入れ替わります。3枚が六角形の中心を軸に180度回転しても、各菱形を通る帯の組は同じです。したがって、どの組でも白の番号は変わりません。</li>
+            <li><strong>緑の1手</strong>では、1本の帯に沿って隣り合う、同じ形・同じ向きの白と青が入れ替わります。たとえば A0 上で B0 との交点から B1 との交点へ白が動くと、AB の白は 00 から 01 になります。帯の通り道は変わりません。</li>
+          </ul>
+
+          <figure class="movepair">
+            <div class="pair">
+              <div><b>赤　交差の順序が変わる</b>
+                <div class="example">
+                  <svg viewBox="97.08 150.11 154.89 154.89" role="img" aria-label="操作前">
+                    <polygon points="121.49,280.59 174.52,227.56 246.97,246.97 193.93,300.00" fill="#d3e4f5" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <rect x="-32.48" y="-18.75" width="64.95" height="37.50" transform="translate(184.23,263.78) rotate(165)" fill="#326493"/>
+                    <polygon points="246.97,246.97 174.52,227.56 155.11,155.11 227.56,174.52" fill="#d3e4f5" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <rect x="-32.48" y="-18.75" width="64.95" height="37.50" transform="translate(201.04,201.04) rotate(45)" fill="#326493"/>
+                    <polygon points="155.11,155.11 174.52,227.56 121.49,280.59 102.08,208.14" fill="#ffffff" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <polyline points="128.59,181.63 138.30,217.85 148.01,254.07 184.23,263.78 220.45,273.48" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="128.59,181.63 138.30,217.85 148.01,254.07 184.23,263.78 220.45,273.48" fill="none" stroke="#0057aa" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="111.78,244.37 138.30,217.85 164.82,191.33 201.04,201.04 237.26,210.74" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="111.78,244.37 138.30,217.85 164.82,191.33 201.04,201.04 237.26,210.74" fill="none" stroke="#b94312" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="157.71,290.29 184.23,263.78 210.74,237.26 201.04,201.04 191.33,164.82" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="157.71,290.29 184.23,263.78 210.74,237.26 201.04,201.04 191.33,164.82" fill="none" stroke="#007966" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <circle cx="184.23" cy="263.78" r="6.1" fill="#132c49" stroke="white" stroke-width="1.7"/>
+                    <circle cx="201.04" cy="201.04" r="6.1" fill="#132c49" stroke="white" stroke-width="1.7"/>
+                    <circle cx="138.30" cy="217.85" r="6.1" fill="white" stroke="#152f49" stroke-width="1.7"/>
+                  </svg><span>→</span>
+                  <svg viewBox="97.08 150.11 154.89 154.89" role="img" aria-label="操作後">
+                    <polygon points="102.08,208.14 155.11,155.11 227.56,174.52 174.52,227.56" fill="#d3e4f5" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <rect x="-32.48" y="-18.75" width="64.95" height="37.50" transform="translate(164.82,191.33) rotate(165)" fill="#326493"/>
+                    <polygon points="193.93,300.00 121.49,280.59 102.08,208.14 174.52,227.56" fill="#d3e4f5" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <rect x="-32.48" y="-18.75" width="64.95" height="37.50" transform="translate(148.01,254.07) rotate(45)" fill="#326493"/>
+                    <polygon points="227.56,174.52 246.97,246.97 193.93,300.00 174.52,227.56" fill="#ffffff" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <polyline points="128.59,181.63 164.82,191.33 201.04,201.04 210.74,237.26 220.45,273.48" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="128.59,181.63 164.82,191.33 201.04,201.04 210.74,237.26 220.45,273.48" fill="none" stroke="#0057aa" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="111.78,244.37 148.01,254.07 184.23,263.78 210.74,237.26 237.26,210.74" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="111.78,244.37 148.01,254.07 184.23,263.78 210.74,237.26 237.26,210.74" fill="none" stroke="#b94312" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="157.71,290.29 148.01,254.07 138.30,217.85 164.82,191.33 191.33,164.82" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="157.71,290.29 148.01,254.07 138.30,217.85 164.82,191.33 191.33,164.82" fill="none" stroke="#007966" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <circle cx="164.82" cy="191.33" r="6.1" fill="#132c49" stroke="white" stroke-width="1.7"/>
+                    <circle cx="148.01" cy="254.07" r="6.1" fill="#132c49" stroke="white" stroke-width="1.7"/>
+                    <circle cx="210.74" cy="237.26" r="6.1" fill="white" stroke="#152f49" stroke-width="1.7"/>
+                  </svg>
+                </div>
+              </div>
+              <div><b>緑　白の位置が変わる</b>
+                <div class="example">
+                  <svg viewBox="348.03 130.7 174.3 121.27" role="img" aria-label="操作前">
+                    <polygon points="372.44,135.70 444.89,155.11 425.48,227.56 353.03,208.14" fill="#ffffff" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <polygon points="517.33,174.52 497.92,246.97 425.48,227.56 444.89,155.11" fill="#d3e4f5" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <rect x="-26.52" y="-26.52" width="53.03" height="53.03" transform="translate(471.41,201.04) rotate(330)" fill="#326493"/>
+                    <polyline points="362.74,171.92 398.96,181.63 435.18,191.33 471.41,201.04 507.63,210.74" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="362.74,171.92 398.96,181.63 435.18,191.33 471.41,201.04 507.63,210.74" fill="none" stroke="#0057aa" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="389.26,217.85 398.96,181.63 408.67,145.41" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="389.26,217.85 398.96,181.63 408.67,145.41" fill="none" stroke="#b94312" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="461.70,237.26 471.41,201.04 481.11,164.82" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="461.70,237.26 471.41,201.04 481.11,164.82" fill="none" stroke="#007966" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <circle cx="398.96" cy="181.63" r="6.1" fill="white" stroke="#152f49" stroke-width="1.7"/>
+                    <circle cx="471.41" cy="201.04" r="6.1" fill="#132c49" stroke="white" stroke-width="1.7"/>
+                  </svg><span>→</span>
+                  <svg viewBox="348.03 130.7 174.3 121.27" role="img" aria-label="操作後">
+                    <polygon points="444.89,155.11 517.33,174.52 497.92,246.97 425.48,227.56" fill="#ffffff" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <polygon points="444.89,155.11 425.48,227.56 353.03,208.14 372.44,135.70" fill="#d3e4f5" stroke="#819cba" stroke-width="1.6" stroke-linejoin="round"/>
+                    <rect x="-26.52" y="-26.52" width="53.03" height="53.03" transform="translate(398.96,181.63) rotate(330)" fill="#326493"/>
+                    <polyline points="362.74,171.92 398.96,181.63 435.18,191.33 471.41,201.04 507.63,210.74" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="362.74,171.92 398.96,181.63 435.18,191.33 471.41,201.04 507.63,210.74" fill="none" stroke="#0057aa" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="389.26,217.85 398.96,181.63 408.67,145.41" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="389.26,217.85 398.96,181.63 408.67,145.41" fill="none" stroke="#b94312" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="461.70,237.26 471.41,201.04 481.11,164.82" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+                    <polyline points="461.70,237.26 471.41,201.04 481.11,164.82" fill="none" stroke="#007966" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                    <circle cx="471.41" cy="201.04" r="6.1" fill="white" stroke="#152f49" stroke-width="1.7"/>
+                    <circle cx="398.96" cy="181.63" r="6.1" fill="#132c49" stroke="white" stroke-width="1.7"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <figcaption>図2　実際の手順から取り出した局所図。線の色で帯を区別し、白い交点を白丸で示した。</figcaption>
+          </figure>
+          <p>どちらの操作でも、帯の両端と、どの2本が何回交わるかは保たれます。途中で白が盤面のあちこちに散らばっても、各方向の組には必ず白が1個ずつあります。</p>
+          <p>もう一つ、帯は途中で自分自身と交わりません。帯が抜けていく辺はすべて平行です。その辺に垂直な方向にどれだけ進んだかを見れば、菱形を一つ通るたびに必ず前へ進むからです。</p>
+        </section>
+
+        <section id="s2">
+          <h2><span>2</span>緑は少なくとも20手</h2>
+          <p>完成条件は青45枚の位置と向きで決まります。中央の白15枚の敷き方には自由があるので、ここを特定の1通りに固定してはいけません。</p>
+          <p>そこで、完成図の外周から青の菱形だけをたどり、中央の白い領域に入る帯を調べます。白い領域は各方向の辺を向かい合う位置に1本ずつ持つ十二角形です。帯は平行な辺を順に通り抜けるので、入った辺と平行な反対の辺から出ます。白い領域を通る帯は各方向に1本ずつで、その番号は外側だけで決まります。</p>
+          <table>
+            <thead>
+              <tr><th scope="col">方向</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>初期に白い領域を通る帯</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td>完成時に白い領域を通る帯</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <p>白い菱形15枚には、それぞれこの6本のうち2本が交わる点があります。6本から2本を選ぶ方法は15通りで、同じ2本は1回しか交わりません。したがって、どの組も白い領域で交わります。</p>
+          <p>たとえば AB の白は 00 から 11 へ、AC の白は 00 から 10 へ、CD の白は 00 のままです。白の番号が変わる方向は A、B、E、F の4方向。それぞれに相手が5方向あるので、変えるべき数字は <strong>4 × 5 ＝ 20個</strong> です。</p>
+          <p>緑の1手で変えられる数字は1個。赤では変えられません。よって <strong>緑は20手以上</strong>です。</p>
+        </section>
+
+        <section id="s3">
+          <h2><span>3</span>赤の1手を、表の1マスに記録する</h2>
+          <p>赤の1手に関わる帯は、必ず異なる3方向に属します。6方向から3方向を選ぶ方法は20通りです。たとえば A・B・C の帯が動いた赤の1手を「ABC の1手」と呼びます。<strong>赤の各手の所属先はちょうど1組</strong>です。</p>
+          <p>3方向をアルファベット順に X、Y、Z と呼びましょう。ABC なら X は A、Y は B、Z は C です。</p>
+          <p>X0 を外周の出発点からたどり、Z0 と交わるまでに Y の帯を何本通過したかを数えます。答えは 0、1、2 のどれかです。同様に X0、X1 と Z0、Z1 の四つの組み合わせを調べて、次のように並べます。</p>
+          <table>
+            <thead>
+              <tr><th scope="col">初期の表</th><th scope="col">Z0</th><th scope="col">Z1</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>X0</td><td>1</td><td>1</td></tr>
+              <tr><td>X1</td><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <p>どの3方向を選んでも、初期には X0、X1 のどちらでも <strong>Y0 → Z0 → Z1 → Y1</strong> の順で交わります。これが四つとも 1 になる理由です。付録で、盤面からこの順序を読み取る方法を説明します。</p>
+          <p>完成図でも数えてみます。たとえば ABC では、A1 が C1 と交わるまでに B0 と B1 の両方を通るので、右下は 2 です。一方、A1 と C0 の交点は白い領域の中です。白の敷き方で変わりうる左下の値は、＊ としておきます。</p>
+
+          <figure id="counter">
+            <div class="controls" hidden><label for="triple">完成図で調べる3方向</label>
+              <select id="triple">
+                <option>ABC</option>
+                <option>ABD</option>
+                <option>ABE</option>
+                <option>ABF</option>
+                <option>ACD</option>
+                <option>ACE</option>
+                <option>ACF</option>
+                <option>ADE</option>
+                <option>ADF</option>
+                <option>AEF</option>
+                <option>BCD</option>
+                <option>BCE</option>
+                <option>BCF</option>
+                <option>BDE</option>
+                <option>BDF</option>
+                <option>BEF</option>
+                <option>CDE</option>
+                <option>CDF</option>
+                <option>CEF</option>
+                <option>DEF</option>
+              </select>
+            </div>
+            <div class="pair">
+              <svg data-board="goal" viewBox="-52 -49 676 698" class="board" role="img" aria-label="完成盤面の3方向の帯と X・Z の四つの交点">
+                <use href="#goal-tiles" class="tiles"/>
+                <g class="wires">
+                  <use class="x" href="#goal-A0"/>
+                  <use class="x" href="#goal-A1"/>
+                  <use class="y" href="#goal-B0"/>
+                  <use class="y" href="#goal-B1"/>
+                  <use class="z" href="#goal-C0"/>
+                  <use class="z" href="#goal-C1"/>
+                </g>
+                <use href="#labels" class="labels"/>
+                <g class="active-labels">
+                  <use class="x" href="#label-A0"/>
+                  <use class="x" href="#label-A1"/>
+                  <use class="y" href="#label-B0"/>
+                  <use class="y" href="#label-B1"/>
+                  <use class="z" href="#label-C0"/>
+                  <use class="z" href="#label-C1"/>
+                </g>
+                <g class="marker" transform="translate(471.41,326.52)">
+                  <circle r="17.5" fill="#122e50" stroke="white" stroke-width="3"/>
+                  <text y="8.6" fill="white">1</text>
+                </g>
+                <g class="marker" transform="translate(471.41,471.41)">
+                  <circle r="17.5" fill="#122e50" stroke="white" stroke-width="3"/>
+                  <text y="8.6" fill="white">1</text>
+                </g>
+                <g class="marker" transform="translate(201.04,254.07)">
+                  <circle r="17.5" fill="#122e50" stroke="white" stroke-width="3"/>
+                  <text y="8.6" fill="white">∗</text>
+                </g>
+                <g class="marker" transform="translate(326.52,471.41)">
+                  <circle r="17.5" fill="#122e50" stroke="white" stroke-width="3"/>
+                  <text y="8.6" fill="white">2</text>
+                </g>
+              </svg>
+              <div class="readout" aria-live="polite">
+                <div class="key"><b class="x">X ＝ A</b>　<b class="y">Y ＝ B</b>　<b class="z">Z ＝ C</b>
+                </div>
+                <table class="matrix" aria-label="交点までに通る Y の本数">
+                  <thead>
+                    <tr><th></th><th scope="col">C0</th><th scope="col">C1</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">A0</th><td>1</td><td>1</td></tr>
+                    <tr><th scope="row">A1</th><td>＊</td><td>2</td></tr>
+                  </tbody>
+                </table>
+                <div class="note">X 上で Y と Z に出会う順序</div>
+                <div class="orders">
+                  <div><b>A0</b><span>B0 C0 C1 B1</span>
+                  </div>
+                  <div><b>A1</b><span>B0 ◇{B1・C0} C1</span>
+                  </div>
+                </div>
+                <div class="note">◇ の後の括弧は白い領域で出会う帯を表し、順序は問いません。白い交点の値は ＊ とします。</div>
+              </div>
+            </div>
+            <figcaption>図3　完成例に表の数字を重ねた。X を出発点からたどり、各 Z に着くまでに通った Y の本数を読む。</figcaption>
+          </figure>
+
+          <h3>この表が赤の手数を数えられる理由</h3>
+          <p>たとえば X0、Y1、Z0 の赤を押すと、X0 上で Y1 と Z0 を通る順序が入れ替わります。左上の数字だけが 1 増えるか、1 減ります。</p>
+          <p>ほかの方向を含む赤では、この表の数字は変わりません。途中で別の帯が割り込んでも、X と Z の交点を Y が追い越さない限り、数は同じだからです。緑でも表は変わりません。</p>
+          <p>したがって、<strong>この表の4マスに起きた変化の回数を足すと、ちょうど XYZ の赤の手数</strong>になります。</p>
+
+          <h3>緑を押すには、赤で準備が要る</h3>
+          <p>ここからが証明の要点です。XY の白が 00 から 01 へ動いたとします。X0 上で、Y0 との交点と Y1 との交点が隣り合っていなければ、この緑は押せません。</p>
+          <p>ところが、表の上の行に 1 があれば、その列の Z が Y0 と Y1 の間に挟まっています。したがって、この緑を押す瞬間には、<strong>上の行の両マスが 1 以外</strong>になっています。0 と 2 が一つずつでも構いません。</p>
+
+          <figure class="narrow">
+            <svg viewBox="-2 -1 348 72" role="img" aria-label="X0 上の交点の並び">
+              <g>
+                <polyline points="25.00,47.00 333.00,47.00" fill="none" stroke="#0057aa" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" />
+                <path d="M325 40 L335 47 L325 54" fill="none" stroke="#0057aa" stroke-width="3"/>
+                <text x="11.00" y="51.83" text-anchor="middle" fill="#0057aa" font-size="14" font-weight="700" >X0</text>
+                <polyline points="61.00,28.00 79.00,66.00" fill="none" stroke="#b94312" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="70.00" cy="47.00" r="5.5" fill="#b94312" stroke="white" stroke-width="1.4"/>
+                <text x="70.00" y="18.18" text-anchor="middle" fill="#b94312" font-size="15" font-weight="700" >Y0</text>
+                <polyline points="171.00,28.00 189.00,66.00" fill="none" stroke="#007966" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="180.00" cy="47.00" r="5.5" fill="#007966" stroke="white" stroke-width="1.4"/>
+                <text x="180.00" y="18.18" text-anchor="middle" fill="#007966" font-size="15" font-weight="700" >Z0</text>
+                <polyline points="281.00,28.00 299.00,66.00" fill="none" stroke="#b94312" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="290.00" cy="47.00" r="5.5" fill="#b94312" stroke="white" stroke-width="1.4"/>
+                <text x="290.00" y="18.18" text-anchor="middle" fill="#b94312" font-size="15" font-weight="700" >Y1</text>
+              </g>
+            </svg>
+            <figcaption>図4　X0 上で Z0 が間にある。表の左上は 1 で、Y0 と Y1 は隣り合えない。</figcaption>
+          </figure>
+          <p>行と列についてまとめると、次の二つの必要条件が得られます。1 が消えても、ほかの方向の帯が間にあれば、その緑は押せません。</p>
+          <ul>
+            <li><strong>行の条件</strong>　XY の白で Y の番号を変えるとき、X の番号に対応する行から 1 が消えている。</li>
+            <li><strong>列の条件</strong>　YZ の白で Y の番号を変えるとき、Z の番号に対応する列から 1 が消えている。</li>
+          </ul>
+          <p>列の条件は、Z の帯をたどれば分かります。帯は外周の2点を結ぶ、自己交差のない線で、盤面を二つに分けます。Y0 に注目すると、外周の並び順から X と Z の出発点は Y0 を挟んで反対側にあります。X と Z が互いの交点に着くまでに、Y0 を横切るのはちょうど一方です。どちらも Y0 と2回は交わらないからです。Y1 についても同じです。</p>
+          <p>したがって、X と Z の交点までに両方から数えた Y の本数の和は 2 です。一方が 1 なら他方も 1 なので、Z から見ても、X が Y0 と Y1 の間に挟まることになります。</p>
+          <p>なお、どの X も Y0、Y1 の順で通ります。初期の順序がこの順で、Y0 と Y1 は互いに交わらないため、途中で逆転しません。</p>
+        </section>
+
+        <section id="s4">
+          <h2><span>4</span>まず12組で、赤29手</h2>
+          <p>表の上の行と下の行を斜線で区切り、初期の表を <strong>11 / 11</strong> と書きます。完成時に X と Z の交点そのものが白なら、そこを <strong>＊</strong> とし、値を一切指定しません。青の交点については、白い領域の内部をどのように敷き詰めても、そこに着くまでに通る Y の本数は決まります。X が白い領域を抜けてからその交点に着く場合も、領域の中で Y をちょうど1本通過しているからです。</p>
+          <p>まず、A と B を同時に含む4組と、E と F を同時に含む4組を除いた12組を考えます。完成時に 0 または 2 になるマスは、初期の 1 から少なくとも1回変わります。これだけを数えます。</p>
+          <table class="slim">
+            <thead>
+              <tr><th scope="col">方向の組</th><th scope="col">完成時の表</th><th scope="col">1組あたり</th><th scope="col">小計</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ACD</td><td>01 / ＊2</td><td>2</td><td>2</td></tr>
+              <tr><td>BCD</td><td>01 / ＊1</td><td>1</td><td>1</td></tr>
+              <tr><td>CDE、CDF</td><td>0＊ / 11</td><td>1</td><td>2</td></tr>
+              <tr><td>ACE、ACF、ADE、ADF、BCE、BCF、BDE、BDF</td><td>00 / 0＊</td><td>3</td><td>24</td></tr>
+              <tr class="total"><td>合計</td><td></td><td></td><td><strong>29</strong></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="s5">
+          <h2><span>5</span>AB を含む4組で、赤17手</h2>
+          <p>ABC、ABD、ABE、ABF では、真ん中の方向 Y は常に B です。AB の白は 00 から 11 へ動きます。そこで、<strong>AB の白で、B の番号が最後に 0 から 1 に変わる1手</strong>に注目します。</p>
+          <p>この手で A の番号が 0 なら、4組の表すべてで上の行から 1 が消えます。A の番号が 1 なら、すべてで下の行から 1 が消えます。4組で同じ1手を見ているので、組ごとに都合のよい行を選ぶことはできません。</p>
+          <p>また、どの組でも BZ の白の B は 0 から 1 に変わる必要があります。したがって、それぞれの表で左右いずれかの列からも、一度は 1 が消えます。行と列で 1 が消える時刻は別々で構いません。</p>
+
+          <h3>1マスにつき何手必要か</h3>
+          <table>
+            <thead>
+              <tr><th scope="col">完成時の値</th><th scope="col">一度は 1 を離れる必要がある</th><th scope="col">その条件がない</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0 または 2</td><td>1手</td><td>1手</td></tr>
+              <tr><td>1</td><td>2手</td><td>0手</td></tr>
+              <tr><td>＊</td><td>1手</td><td>0手</td></tr>
+            </tbody>
+          </table>
+          <p>完成時に 1 へ戻るマスでは、行きと帰りの2手が必要です。選んだ行と列が重なるマスでは、この表の手数を一度だけ足します。</p>
+          <p>たとえば ABC の完成時は <strong>11 / ＊2</strong> です。上の行から 1 が消える場合、両マスが元に戻るので上だけで4手。右下にはさらに1手必要です。左の列からも 1 が消えるなら左下にもう1手が必要ですが、右の列ならその追加は不要です。どちらの場合にも言える下限は5手です。</p>
+
+          <figure class="cost">
+            <div class="cs">
+              <div>
+                <div class="clabel">上の行 ＋ 左の列</div>
+                <div class="cgrid"><span class="req">2手</span><span class="req">2手</span><span class="req">1手</span><span class="free">1手</span>
+                </div><b>計6手以上</b>
+              </div>
+              <div>
+                <div class="clabel">上の行 ＋ 右の列</div>
+                <div class="cgrid"><span class="req">2手</span><span class="req">2手</span><span class="free">0手</span><span class="req">1手</span>
+                </div><b>計5手以上</b>
+              </div>
+            </div>
+            <figcaption>図5　ABC で上の行を使う場合。色付きのマスは一度は 1 を離れる。各マスには必要な赤の手数を記した。</figcaption>
+          </figure>
+          <p>下表では、左列と右列のそれぞれで計算し、小さいほうを採りました。</p>
+          <table class="slim">
+            <thead>
+              <tr><th scope="col">方向の組</th><th scope="col">完成時の表</th><th scope="col">A＝0（上）</th><th scope="col">A＝1（下）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ABC</td><td>11 / ＊2</td><td>5</td><td>4</td></tr>
+              <tr><td>ABD</td><td>11 / ＊2</td><td>5</td><td>4</td></tr>
+              <tr><td>ABE</td><td>01 / 1＊</td><td>4</td><td>4</td></tr>
+              <tr><td>ABF</td><td>00 / 1＊</td><td>3</td><td>5</td></tr>
+              <tr class="total"><td>合計</td><td></td><td><strong>17</strong></td><td><strong>17</strong></td></tr>
+            </tbody>
+          </table>
+          <p>たとえば ABC と ABD でそれぞれ4手に抑えるには、下の行を使う必要があります。すると ABF では5手が必要になります。これが、4組を一緒に考える効果です。</p>
+        </section>
+
+        <section id="s6">
+          <h2><span>6</span>EF を含む4組で、赤17手</h2>
+          <p>AEF、BEF、CEF、DEF の真ん中の方向 Y は E です。今回は <strong>EF の白で、E の番号が最後に 0 から 1 に変わる1手</strong>を見ます。このときの F の番号が、4組に共通する列を決めます。各組で XE の白の E も 0 から 1 に変わるので、上下いずれかの行からも一度は 1 が消えます。どの行かは組ごとに選べます。</p>
+          <p>前節の数え方で、次の表のうち † の付いた2か所以外はそのまま求まります。</p>
+          <table class="slim">
+            <thead>
+              <tr><th scope="col">方向の組</th><th scope="col">完成時の表</th><th scope="col">F＝0（左）</th><th scope="col">F＝1（右）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>AEF</td><td>01 / 0＊</td><td>3</td><td>5</td></tr>
+              <tr><td>BEF</td><td>01 / 0＊</td><td>3</td><td>5</td></tr>
+              <tr><td>CEF</td><td>0＊ / 12</td><td>5 †</td><td>3</td></tr>
+              <tr><td>DEF</td><td>1＊ / 12</td><td>6 †</td><td>4</td></tr>
+              <tr class="total"><td>合計</td><td></td><td><strong>17</strong></td><td><strong>17</strong></td></tr>
+            </tbody>
+          </table>
+
+          <h3>†　右の列には必ず2手以上かかる</h3>
+          <p>CEF と DEF では X は C または D です。どちらも、XY の白は <strong>00 から 01</strong> へ動きます。完成時の右の列も共通で、上が ＊、下が 2 です。</p>
+          <p>仮に右の列が合計1手で済むとしましょう。右下を 1 から 2 にするだけでその1手を使い切り、右上はずっと 1 です。</p>
+          <ol type="1">
+            <li>XY の白で Y が最後に 0 から 1 に変わるとき、右上が 1 なので上の行は使えません。したがって <strong>10 → 11</strong> と動きます。下の行から 1 が消えているので、右下はすでに 2 です。</li>
+            <li>XY の白の完成位置は 01 です。Y はもう変わらないので、その後、XY の白が次に動くときは <strong>11 → 01</strong> です。その間にほかの操作を挟んでも、右上は 1、右下は 2 のままです。この緑には、Y1 上で X1 と X0 が隣り合っていることが必要です。</li>
+            <li>しかし右上が 1 なので、X0 は Z1 を通った<strong>後</strong>に Y1 を通ります。右下は 2 なので、X1 は Z1 を通る<strong>前</strong>に Y1 を通ります。外周で X0 と X1 の出発点の間に Z1 の端点はないので、二つの出発点は Z1 の同じ側です。よって、X0 と X1 が Y1 と交わる地点は Z1 を挟んで反対側にあります。つまり、Y1 上で二つの交点の間に <strong>Z1 が挟まります</strong>。</li>
+          </ol>
+
+          <figure class="narrow">
+            <svg viewBox="-2 -1 348 72" role="img" aria-label="Y1 上の交点の並び">
+              <g>
+                <polyline points="25.00,47.00 333.00,47.00" fill="none" stroke="#b94312" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" />
+                <path d="M325 40 L335 47 L325 54" fill="none" stroke="#b94312" stroke-width="3"/>
+                <text x="11.00" y="51.83" text-anchor="middle" fill="#b94312" font-size="14" font-weight="700" >Y1</text>
+                <polyline points="61.00,28.00 79.00,66.00" fill="none" stroke="#0057aa" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="70.00" cy="47.00" r="5.5" fill="#0057aa" stroke="white" stroke-width="1.4"/>
+                <text x="70.00" y="18.18" text-anchor="middle" fill="#0057aa" font-size="15" font-weight="700" >X1</text>
+                <polyline points="171.00,28.00 189.00,66.00" fill="none" stroke="#007966" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="180.00" cy="47.00" r="5.5" fill="#007966" stroke="white" stroke-width="1.4"/>
+                <text x="180.00" y="18.18" text-anchor="middle" fill="#007966" font-size="15" font-weight="700" >Z1</text>
+                <polyline points="281.00,28.00 299.00,66.00" fill="none" stroke="#0057aa" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="290.00" cy="47.00" r="5.5" fill="#0057aa" stroke="white" stroke-width="1.4"/>
+                <text x="290.00" y="18.18" text-anchor="middle" fill="#0057aa" font-size="15" font-weight="700" >X0</text>
+              </g>
+            </svg>
+            <figcaption>図6　仮定の下での Y1 上の並び。Z1 が間にあるため、必要な緑の1手が押せない。</figcaption>
+          </figure>
+          <p>これでは 11 → 01 と動けません。よって右の列だけで2手以上が必要です。</p>
+          <p>F が 0 の場合、左の列からも 1 が消えます。CEF の左の列は完成時に上が 0、下が 1 なので、1＋2＝3手以上。DEF では上下とも 1 なので、2＋2＝4手以上です。右の列の2手を足すと、表の † の <strong>5手と6手</strong>が得られます。</p>
+        </section>
+
+        <section id="s7">
+          <h2><span>7</span>下限と解が一致する</h2>
+          <p>20組は、AB を含む4組、EF を含む4組、残る12組に分かれます。3方向の中に A、B、E、F の4方向は同時に入らないので、重複はありません。</p>
+          <table>
+            <thead>
+              <tr><th scope="col">数えた操作</th><th scope="col">必要な手数</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>赤　AB を含む4組</td><td>17手以上</td></tr>
+              <tr><td>赤　EF を含む4組</td><td>17手以上</td></tr>
+              <tr><td>赤　残る12組</td><td>29手以上</td></tr>
+              <tr><td>緑</td><td>20手以上</td></tr>
+              <tr class="total"><td>合計</td><td><strong>83手以上</strong></td></tr>
+            </tbody>
+          </table>
+          <p>途中で緑を何回余分に押しても、「最後に番号が変わる1手」は必ずあります。したがって赤63手の下限は、緑の手数にかかわらず成り立ちます。</p>
+          <p>次の手順（ChatGPT 6 Pro の解法）は赤63手・緑20手で、83手目に初めて完成します。これで、<strong>最短手数は83手</strong>と決まります。さらに、すべての83手解は赤63手・緑20手という同じ内訳になります。</p>
+          <pre><code>EHGDBFC60H37C79C420165666F6C6F0F801GD80BEAA77CFC9C9EFEDGFFFCECD891J1H1H191AFHIAFB01</code></pre>
+          <p><a href="../index.html?level=12&amp;s=EHGDBFC60H37C79C420165666F6C6F0F801GD80BEAA77CFC9C9EFEDGFFFCECD891J1H1H191AFHIAFB01" class="replay" target="_blank" rel="noopener noreferrer">この83手解を開く</a></p>
+        </section>
+
+        <section id="s8">
+          <h2><span>補足</span>85手解と83手解の差はどこにあるか</h2>
+          <p>記録集の6解はいずれも緑が20手です。赤は85手解で65手、83手解で63手。どこで2手の差がついたのでしょうか。</p>
+          <p>まず、85手の3解と、83手のうち ChatGPT 6 Pro と ChatGPT 6.2 Astra の2解を比べます。赤の手数は20組のうち19組で一致し、<strong>ABE だけが6手と4手</strong>に分かれます。</p>
+          <p>違いが現れるのは ABE の表の右上、つまり <strong>A0 が E1 と交わるまでに通る B の本数</strong>です。85手の3解では途中で 1 から 0 になり、最後の1手で 1 に戻ります。83手の3解では、ここはずっと 1 のままです。</p>
+          <table class="records">
+            <thead>
+              <tr><th scope="col">記録集の解</th><th scope="col">右上が 1 → 0</th><th scope="col">右上が 0 → 1</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="../index.html?level=12&amp;s=45312EHJF8KHJF8766666110111C9EED88HECK072B8FEJHLKA77AHEHE9JI8DCIFH1HF8798C0FD90A7GGDC" target="_blank" rel="noopener noreferrer">@moririncross</a></td><td>37手目</td><td>85手目</td></tr>
+              <tr><td><a href="../index.html?level=12&amp;s=15275HJF8KHJFD822650111155555ADD6DBFG8F7I8GFI0KLLAB77EFEEJJ8D9IDA8E9HEAIC9111D8ED7GDC" target="_blank" rel="noopener noreferrer">@hiiro_157</a></td><td>34手目</td><td>85手目</td></tr>
+              <tr><td><a href="../index.html?level=12&amp;s=4164270KHJF8EIGD56666611111117ADFI01911G8IBF9FEHGC6DB666CL9CJ8D7FIFFAJKD9HD8DAFDBGGDC" target="_blank" rel="noopener noreferrer">@melqtva</a></td><td>57手目</td><td>85手目</td></tr>
+              <tr><td><a href="../index.html?level=12&amp;s=EHGDBFC60H37C79C420165666F6C6F0F801GD80BEAA77CFC9C9EFEDGFFFCECD891J1H1H191AFHIAFB01" target="_blank" rel="noopener noreferrer">ChatGPT 6 Pro</a></td><td>変化なし</td><td>変化なし</td></tr>
+              <tr><td><a href="../index.html?level=12&amp;s=B6DH0BFD9CA0D4555555FHDJ12222222AE1A11BE9DG8JGEF76CDBDHCCEAIFB8AEG99DGD17C745D5ACF3" target="_blank" rel="noopener noreferrer">ChatGPT 6.2 Astra</a></td><td>変化なし</td><td>変化なし</td></tr>
+              <tr><td><a href="../index.html?level=12&amp;s=131E45543G9J9BH8HB74GD648780007IH64GHF64EDB6CDD0BF1A1J8HGEBADH9EHDA7HEB89EADAGJE6AA" target="_blank" rel="noopener noreferrer">Claude Opus 5.5</a></td><td>変化なし</td><td>変化なし</td></tr>
+            </tbody>
+          </table>
+
+          <figure class="diff">
+            <div class="seq">
+              <div>85手解</div><span>1</span><em>→</em><span class="change">0</span><em>→</em><span>1</span>
+              <div>83手解</div><span>1</span><em>─</em><span>1</span><em>─</em><span>1</span>
+            </div>
+            <figcaption>図7　ABE の右上の値。85手解では行きと帰りに赤を1手ずつ使う。</figcaption>
+          </figure>
+          <p>ある手を省くと、その先に押せる点も変わります。85手の手順からこの2手を抜くだけで解けるわけではありません。</p>
+          <p>第6節の二つの場合も実際に現れます。ChatGPT 6 Pro と ChatGPT 6.2 Astra の解は F＝1 で、AEF・BEF・CEF・DEF の手数は順に 5・5・3・4 です。Claude Opus 5.5 の解は F＝0 で、3・3・5・6 です。どちらも合計は17手です。</p>
+        </section>
+
+        <section id="s9">
+          <h2><span>付録</span>完成図から各マスを検算する</h2>
+          <p>次の表は、完成図で各帯が出発点から順に交わる相手です。◇ は白い領域で、その帯以外の5方向の白い帯と1回ずつ交わります。内部での順番は使いません。</p>
+          <table class="mono">
+            <thead>
+              <tr><th scope="col">帯</th><th scope="col">完成図で交わる順序</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A0</td><td>F0 E0 F1 B0 E1 D0 C0 D1 C1 B1</td></tr>
+              <tr><td>A1</td><td>B0 F0 E0 ◇ C1 D1</td></tr>
+              <tr><td>B0</td><td>A1 F0 E0 F1 A0 E1 D0 C0 D1 C1</td></tr>
+              <tr><td>B1</td><td>F0 E0 ◇ D1 C1 A0</td></tr>
+              <tr><td>C0</td><td>F0 E0 ◇ A0 B0 D1</td></tr>
+              <tr><td>C1</td><td>D0 E0 F0 E1 F1 A1 D1 B1 A0 B0</td></tr>
+              <tr><td>D0</td><td>C1 E0 F0 ◇ A0 B0</td></tr>
+              <tr><td>D1</td><td>E0 F0 E1 F1 A1 C1 B1 A0 B0 C0</td></tr>
+              <tr><td>E0</td><td>D1 C1 D0 F0 C0 B1 A1 B0 A0 F1</td></tr>
+              <tr><td>E1</td><td>F0 D1 C1 ◇ A0 B0</td></tr>
+              <tr><td>F0</td><td>E1 D1 C1 D0 E0 C0 B1 A1 B0 A0</td></tr>
+              <tr><td>F1</td><td>D1 C1 ◇ B0 A0 E0</td></tr>
+            </tbody>
+          </table>
+          <p>たとえば ABC は A0 と A1 の行を読みます。</p>
+          <ul>
+            <li>A0 では、C0 と C1 の前にある B はどちらも B0 だけです。上の行は <strong>11</strong> です。</li>
+            <li>A1 では、C0 は ◇ の中にあるので ＊。C1 の前には B0 と、◇ の中の B1 があります。下の行は <strong>＊2</strong> です。</li>
+          </ul>
+          <p>初期盤面では、どの帯についても、自分より後の方向だけを残すと、番号 0 の帯がアルファベット順、その後に番号 1 の帯が逆順に並びます。たとえば A0 と A1 から B、C、D、E、F だけを読むと、どちらも B0 C0 D0 E0 F0 F1 E1 D1 C1 B1 です。したがって全20組の表が <strong>11 / 11</strong> から始まります。</p>
+
+          <h3>検証に使ったプログラム</h3>
+          <p><strong>2026年12月12日時点</strong>の<a href="https://github.com/tatt61880/tyo2020pzl/blob/2b62f31fec191dce48086560fcbd0e814df98c3f/src/tyo2020pzl.js" target="_blank" rel="noopener noreferrer">パズルのプログラム</a>で、記録集の6解を検証しました。すべての操作が可能で、それぞれ最終手で初めて完成することを確認しました。</p>
+          <p>第7節の完成形から、白い菱形3枚だけを動かす赤の操作を繰り返して到達できる配置を調べました。元の完成形を含めて908通りありました。すべてが完成と判定され、上の表の ◇ の外の順序も、20組の表の ＊ 以外の値も同じでした。証明では、この908通りで完成形をすべて尽くすとは仮定していません。</p>
+          <details>
+            <summary>補足　検証に使ったファイルの SHA-256</summary>
+            <pre><code>fd199711147b1fcbcabb2677cd136a6056c1539cfca82fab3a3f913e02bc412b</code></pre>
+          </details>
+
+          <h3>証明と執筆</h3>
+          <p>2026年12月4日、ChatGPT 6 Pro が83手解を見つけ、計算機を使って最短性を検証しました。ここで紹介した、紙と鉛筆で追える証明とその解説は ChatGPT が作成しました。</p>
+        </section>
+
+        <footer><a href="../index.html#records">パズルの記録集へ</a><a href="#top">このページの先頭へ ↑</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
