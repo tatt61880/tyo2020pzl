@@ -84,6 +84,26 @@ body {
   background-color: #edf4fb;
 }
 
+/* iOS 27のホーム画面起動時に、ステータスバーのぼかしがタイトルにかかるのを防ぐ。
+   https://bugs.webkit.org/show_bug.cgi?id=329103 */
+@media (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) and (background-clip: text) {
+    .ios-status-bar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1;
+
+      /* WebKitは高さが10pxを超える固定要素の背景色を参照する。 */
+      height: 11px;
+      pointer-events: none;
+      background-color: inherit;
+
+      /* 空要素の文字部分だけに背景を限定し、ページ上には何も描かない。 */
+      background-clip: text;
+    }
+  }
+}
+
 #contents {
   padding: 0 0 2px;
   margin: 0;
