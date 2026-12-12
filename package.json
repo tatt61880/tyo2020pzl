@@ -15,10 +15,10 @@
   "homepage": "https://tatt61880.github.io/tyo2020pzl/",
   "scripts": {
     "lint": "npm run eslint && npm run html-validate && npm run stylelint && npm run prettier",
-    "eslint": "eslint eslint.config.js ./src/*.js --fix",
+    "eslint": "eslint eslint.config.js \"*/*.js\" \".github/scripts/*.mjs\" --fix",
     "html-validate": "html-validate \"./*.html\" \"./*/index.html\"",
-    "prettier": "prettier --write eslint.config.js \"src/*.js\" \"css/*.css\"",
-    "stylelint": "stylelint ./css/*.css --fix"
+    "prettier": "prettier --write eslint.config.js \"*/*.{js,css}\" \".github/scripts/*.mjs\"",
+    "stylelint": "stylelint \"*/*.css\" --fix"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
