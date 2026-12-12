@@ -260,18 +260,14 @@ button.level-open {
   border-radius: 12px;
 }
 
-input[type='button'].savedata,
-:where(#random) input[type='button'].option {
+input[type='button'].savedata {
+  display: block;
   min-width: 7em;
   padding-inline: 5px;
+  margin: 0 auto 9px;
   font-size: 16px;
   border-width: 2px;
   border-radius: 10px;
-}
-
-input[type='button'].savedata {
-  display: block;
-  margin: 0 auto 9px;
 }
 
 #button-random {
@@ -786,6 +782,17 @@ button.round[aria-expanded='true']::after {
   color: #245a8d;
   border: 2px solid #245a8d;
   border-radius: 10px;
+}
+
+:where(#random) .option-actions {
+  /* 模様パネルの外側の余白と枠線の分も空け、ボタンの両端を揃える。 */
+  margin: 15px 18px;
+}
+
+:where(#random) input[type='button'].option {
+  min-width: 0;
+  height: 48px;
+  font-size: 16px;
 }
 
 .shape-picker input,

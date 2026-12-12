@@ -341,8 +341,10 @@
             <span id="random-title">ランダム動作</span>
           </button>
           <div id="random" style="display: none; clear: both; text-align: center;">
-            <input type="button" class="option" value="1手動かす" id="button-random">
-            <input type="button" class="option" value="動かし続ける" id="button-random-interval">
+            <div class="option-actions">
+              <input type="button" class="option" value="1手動かす" id="button-random">
+              <input type="button" class="option" value="動かし続ける" id="button-random-interval">
+            </div>
             <div class="random-speed">
               低速
               <input type="range" class="range-slider" id="range-random" min="50" max="500" aria-label="ランダム動作の速度">
