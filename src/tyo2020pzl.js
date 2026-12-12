@@ -950,6 +950,7 @@
     } else if (options.shape !== 'none') {
       const element = createShapeElement(options.shape, w, h, rects[0]);
       element.id = id;
+      element.setAttribute('vector-effect', 'var(--piece-vector-effect, none)');
       defs.append(element);
     }
   }
@@ -974,7 +975,7 @@
     const path = svg('path', { d: arcs || polygonPath(shape, w, h) });
     if (arcs) {
       path.setAttribute('transform', `scale(${w} ${h})`);
-      path.setAttribute('stroke-width', 1 / w);
+      path.setAttribute('stroke-width', `var(--piece-width, ${1 / w})`);
     }
     return path;
   }
@@ -1023,6 +1024,7 @@
     } else if (['div', 'lines', 'lines2'].includes(options.shape)) {
       stroke = 'none';
     }
+    if (!unused && !overlay && !bShapeImage) stroke = `var(--piece-outline, ${stroke})`;
     return svg('use', { href: `#${board.id}-shape-${type}`, fill, stroke });
   }
 
@@ -1124,13 +1126,16 @@
   }
 
   function updateColors() {
+    // 白い盤面と区別しにくい色だけ、塗りを保ったまま輪郭と境界線を補う。
+    const pale = hsv2rgb(hueValue, satValue, valValue).every((value) => value >= 224);
     elems.currentColor.style.backgroundColor = colorFillNormalPiece;
     for (const board of [boardMain, boardTarget]) {
       board.style.setProperty('--normal-color', colorFillNormalPiece);
       board.style.setProperty('--proper-color', colorFillProperPiece);
       board.style.setProperty('--normal-index', colorFillNormalPieceIndex);
       board.style.setProperty('--proper-index', colorFillProperPieceIndex);
-      board.style.setProperty('--lozenge', colorStrokeLozenge);
+      board.classList.toggle('pale-pieces', pale);
+      board.style.setProperty('--lozenge', pale ? '#b8c9da' : colorStrokeLozenge);
     }
   }
 

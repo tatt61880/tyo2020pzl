@@ -667,6 +667,18 @@ button.round[aria-expanded='true']::after {
   color: var(--proper-color);
 }
 
+.pale-pieces {
+  --piece-outline: #405a76;
+
+  /* 左上の縮小見本や縦横比の異なる模様でも輪郭の太さを揃える。 */
+  --piece-vector-effect: non-scaling-stroke;
+  --piece-width: 1px;
+}
+
+.pale-pieces .proper {
+  --piece-outline: #82a6c6;
+}
+
 /* 操作点を描き直しても、押下からクリックまで盤面自身がイベントを受け取る。 */
 .puzzle-board > * {
   pointer-events: none;
