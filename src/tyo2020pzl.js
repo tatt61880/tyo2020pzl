@@ -276,11 +276,8 @@
       document.getElementById('current-level').value = String(num);
 
       const selectLevel = document.getElementById('select-level');
-      if (![...selectLevel.options].some((option) => Number(option.value) === num)) {
-        const option = document.createElement('option');
-        option.value = String(num);
-        option.textContent = `レベル${num}`;
-        selectLevel.appendChild(option);
+      for (let level = 4; level <= MAX_LEVEL; level += 2) {
+        selectLevel.add(new Option(`レベル${level}`, String(level)));
       }
       selectLevel.value = String(num);
     }
