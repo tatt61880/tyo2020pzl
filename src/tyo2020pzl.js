@@ -239,6 +239,7 @@
       const params = new URLSearchParams(location.search);
       num = params.has('level') ? Number(params.get('level')) : 12;
       dataLoad = params.get('s') || '';
+      if (params.has('s')) setSectionExpanded('savedata', true);
       const MAX_LEVEL = 70;
       if (!Number.isInteger(num) || num < 4 || num > MAX_LEVEL) {
         window.alert(
@@ -2128,12 +2129,15 @@
   }
 
   function onClickOpenClose(clickId) {
-    const obj = document.getElementById(clickId).style;
-    const closedFlag = obj.display === 'none';
-    if (clickId === 'savedata' && !closedFlag) setHistoryPlaying(false);
-    obj.display = closedFlag ? 'block' : 'none';
-    const title = document.getElementById(`${clickId}Title`);
-    title.parentElement.setAttribute('aria-expanded', String(closedFlag));
+    const closed = document.getElementById(clickId).style.display === 'none';
+    setSectionExpanded(clickId, closed);
+  }
+
+  function setSectionExpanded(id, expanded) {
+    if (id === 'savedata' && !expanded) setHistoryPlaying(false);
+    document.getElementById(id).style.display = expanded ? 'block' : 'none';
+    const title = document.getElementById(`${id}Title`);
+    title.parentElement.setAttribute('aria-expanded', String(expanded));
   }
 
   window.tyo2020pzl.drawColorSelector = drawColorSelector;
