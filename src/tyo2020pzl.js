@@ -429,44 +429,18 @@
   // 方向ごとに平行な辺をつないだ帯が2本ある。片方を内側、もう片方を外側とする。
   // 内側同士の交点は白い菱形。外側の帯をたどれば、藍色の菱形をすべて配置できる。
   function setRingTargetState() {
-    // 「いろんな模様」の公開手順から取り出した帯の交差順。先頭の符号は外側の帯の位置。
-    // A, B, ... は外側、a, b, ... は内側で、同じ文字の大小は平行な2本を表す。
-    const published = {
-      8: ['-DdcbCB', '+cDdCaA', '+DdBaAb', '-CBcbaA'],
-      20: [
-        '-jIHihgDEfedGFcJbCB',
-        '+cDEdCefHIghGFijaJA',
-        '+DEdBefHIghijaGFJAb',
-        '-CBcHIbajihgAJEfGFe',
-        '-dCBcHIbajihgAJDfGF',
-        '+gHIhGBijaCbcAJdeDE',
-        '+HIhFBijaCbcAJdeDEf',
-        '-GFgBCfedcEDbaIjAJi',
-        '-hGFgBCfedcEDbaHjAJ',
-        '+aBCbAcFGdefEDghiHI',
-      ],
-    }[num];
-
     // 穴の中心のずれは、各方向の単位ベクトルに符号を付けた和の -1/2 倍。
     // 2のべき乗では最も中心に近い位置を採用する。4だけは初期位置の反対側にする。
-    const closest = { 4: '--', 16: '-++--++-', 32: '+--+-++--++-+--+' }[num];
+    const closest = { 4: '--', 8: '-++-', 16: '-++--++-', 32: '+--+-++--++-+--+' }[num];
     const count = num / 2;
     // count = block × 奇数。block 本おきに符号を交互にすると正奇数角形の辺の和が0になる。
     const block = count & -count;
     const bands = Array.from({ length: count }, (_, i) => {
-      const sign = published?.[i][0] ?? closest?.[i];
-      const positive = sign ? sign === '+' : Math.floor(i / block) % 2 === 0;
+      const positive = closest ? closest[i] === '+' : Math.floor(i / block) % 2 === 0;
       return { side: positive ? 1 : -1, x: scale * cos[2 * i + 1], y: scale * sin[2 * i + 1] };
     });
 
     function crossings(i) {
-      if (published) {
-        return Array.from(published[i].slice(1), (letter) => ({
-          j: letter.toUpperCase().charCodeAt(0) - 65,
-          outer: letter === letter.toUpperCase(),
-        }));
-      }
-
       // 各帯を、その辺方向を法線とする直線で表す。外側は単位円、内側は小円に接する。
       // 内側同士の交点がすべて単位円の内側に入るように半径を選び、穴を正多角形に保つ。
       const radius = sin[1] / 2;
