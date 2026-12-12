@@ -271,7 +271,8 @@
       }
 
       numPrev = num;
-      numChanged();
+      // 移動前のレベルのセーブデータを別の盤面で再生しない。
+      if (redirectIfLevelChanged()) return;
 
       document.getElementById('current-level').value = String(num);
 
@@ -728,7 +729,7 @@
   function init() {
     if (numPrev !== num) {
       numPrev = num;
-      numChanged();
+      if (redirectIfLevelChanged()) return;
     }
     initScale();
 
@@ -787,10 +788,12 @@
     initProperFlags();
   }
 
-  function numChanged() {
+  function redirectIfLevelChanged() {
     const params = new URLSearchParams(location.search);
     const numUrl = params.has('level') ? Number(params.get('level')) : 12;
-    if (numUrl !== num) location.search = `?level=${num}`;
+    if (numUrl === num) return false;
+    location.search = `?level=${num}`;
+    return true;
   }
 
   function svg(tag, attrs = {}) {
