@@ -54,6 +54,7 @@
     showUnusedPieces: { type: OptionType.checkbox, onchange: draw },
     showIndex: { type: OptionType.checkbox, onchange: draw },
     showLines: { type: OptionType.checkbox, onchange: draw },
+    animateTurns: { type: OptionType.checkbox, onchange: cancelTurnAnimations },
   };
 
   const elems = {
@@ -224,6 +225,17 @@
           break;
       }
     }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const animateTurns = document.getElementById('options-animateTurns');
+    function syncTurnPreference() {
+      // 手動で切り替えた後は、端末の設定よりチェック状態を優先する。
+      animateTurns.defaultChecked = !reducedMotion.matches;
+      options.animateTurns = animateTurns.checked;
+      if (!options.animateTurns) cancelTurnAnimations();
+    }
+    syncTurnPreference();
+    reducedMotion.addEventListener('change', syncTurnPreference);
   }
 
   function onLoad() {
@@ -1149,8 +1161,13 @@
 
   const turnAnimations = [];
 
+  function cancelTurnAnimations() {
+    for (const animation of turnAnimations) animation.cancel();
+    turnAnimations.length = 0;
+  }
+
   function turnDuration() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    if (!options.animateTurns) return 0;
     const duration = 120;
     // 連続動作中も次の手までに回転を終える。
     if (playbackTimer !== null) return Math.min(duration, playbackIntervalMs() * 0.85);
@@ -1188,8 +1205,7 @@
 
   function updateBoard(direction = 0) {
     // 位置と向きは常に手順どおりに確定し、連打やシークでは直前の演出だけを終える。
-    for (const animation of turnAnimations) animation.cancel();
-    turnAnimations.length = 0;
+    cancelTurnAnimations();
     const duration = direction === 0 ? 0 : turnDuration();
 
     // 手順の再生中も定義と描画順を保ち、移動したピースだけを更新する。
