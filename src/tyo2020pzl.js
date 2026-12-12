@@ -254,7 +254,7 @@
       num = params.has('level') ? Number(params.get('level')) : 12;
       dataLoad = params.get('s') || '';
       if (params.has('s')) setSectionExpanded('savedata', true);
-      const MAX_LEVEL = 70;
+      const MAX_LEVEL = 50;
       if (!Number.isInteger(num) || num < 4 || num > MAX_LEVEL) {
         window.alert(`レベルは4〜${MAX_LEVEL}の偶数を指定してください。レベル12を読み込みます。`);
         num = 12;
@@ -448,7 +448,7 @@
 
     // 穴の中心のずれは、各方向の単位ベクトルに符号を付けた和の -1/2 倍。
     // 2のべき乗では最も中心に近い位置を採用する。4だけは初期位置の反対側にする。
-    const closest = { 4: '--', 16: '-++--++-', 32: '+--+-++--++-+--+', 64: '++---+-+-+--++-++-++--+-+-+---++' }[num];
+    const closest = { 4: '--', 16: '-++--++-', 32: '+--+-++--++-+--+' }[num];
     const count = num / 2;
     // count = block × 奇数。block 本おきに符号を交互にすると正奇数角形の辺の和が0になる。
     const block = count & -count;
