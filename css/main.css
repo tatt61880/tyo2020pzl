@@ -516,16 +516,22 @@ button[aria-expanded="true"] > span::before {
   }
 }
 
-#left {
-  float: left;
-  width: 600px;
-  max-width: 100%;
+.puzzle-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+#left,
+#right {
+  flex: 1 1 600px;
+  min-width: 0;
+  max-width: 600px;
 }
 
 #right {
-  float: left;
-  width: 400px;
-  max-width: 100%;
+  flex-basis: 400px;
 }
 
 .puzzle-board,
