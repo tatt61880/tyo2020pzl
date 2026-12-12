@@ -1375,8 +1375,8 @@
 
   function updateProgressPost() {
     const button = elems.buttonTweet;
-    button.hidden = !options.showTweetButton || elems.currentStatus.hidden;
-    if (!button.hidden) button.search = getPostParams();
+    button.hidden = !options.showTweetButton;
+    if (!button.hidden && !elems.currentStatus.hidden) button.search = getPostParams();
   }
 
   function getPostParams(completion = null) {
@@ -1591,6 +1591,12 @@
     elems.currentStatus.hidden = firstCompletion?.count.total === clickCount.total;
     const finish = elems.finish;
     finish.hidden = firstCompletion === null;
+    // 再生やシークで操作ボタンが上下しないよう、履歴の末尾で必要な高さを確保する。
+    const finishStep = history.at(-1)?.after.firstCompletion?.count.total;
+    const twoRows = finishStep !== undefined && finishStep < history.length;
+    elems.currentStatus.classList.toggle('reserve-share', finishStep === history.length);
+    elems.currentStatus.classList.toggle('reserve-row', twoRows && elems.currentStatus.hidden);
+    finish.classList.toggle('reserve-row', twoRows && finish.hidden);
     if (firstCompletion !== null) {
       const count = firstCompletion.count;
       updateMoveCount('textFinishCount', `${count.total}手目に完成！！`, count);

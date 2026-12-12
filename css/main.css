@@ -299,7 +299,10 @@ select {
   cursor: pointer;
 }
 
-.move-status:not([hidden]) {
+.move-status:not([hidden]),
+.move-status.reserve-row {
+  --share-height: 44px;
+
   display: flex;
   gap: 4px;
   align-items: center;
@@ -307,7 +310,13 @@ select {
   margin: 0 8px;
 }
 
+.move-status.reserve-row {
+  visibility: hidden;
+}
+
+.move-status.reserve-share,
 .move-status:has(.share-button:not([hidden])) {
+  min-height: var(--share-height);
   margin-block: 4px 8px;
 }
 
@@ -323,7 +332,7 @@ select {
   gap: 5px;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: var(--share-height);
   padding: 0 12px;
   font-weight: bold;
   color: white;
