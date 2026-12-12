@@ -38,19 +38,31 @@
           <svg id="boardMain" class="puzzle-board" viewBox="0 0 600 600" aria-label="パズル盤面"></svg>
         </div>
         <h1 id="lowerTitle" style="display: none;">東京2020オリンピック・エンブレム・パズル</h1>
-        <span id="textClickCount" class="move-count"><span class="count-label">初期化中…</span><span class="count-detail"
-            hidden>（<img class="move-point" src="./images/red-move-point.svg?2026.12.05" alt="赤い点"><span
-              class="red-count">0</span>, <img class="move-point" src="./images/green-move-point.svg?2026.12.05"
-              alt="緑の点"><span class="green-count">0</span>）</span></span>
-        <div id="buttonTweet" class="share-button" style="display: none;"></div>
-        <div id="finish" style="display: none;">
+        <div id="currentStatus" class="move-status">
+          <span id="textClickCount" class="move-count"><span class="count-label">初期化中…</span><span class="count-detail"
+              hidden>（<img class="move-point" src="./images/red-move-point.svg?2026.12.05" alt="赤い点"><span
+                class="red-count">0</span>, <img class="move-point" src="./images/green-move-point.svg?2026.12.05"
+                alt="緑の点"><span class="green-count">0</span>）</span></span>
+          <a id="buttonTweet" class="share-button" href="https://twitter.com/intent/tweet" target="_blank"
+            rel="noopener noreferrer" aria-label="現在の盤面をXに投稿" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path id="x-mark" fill="currentColor" fill-rule="evenodd"
+                d="M18.9 2h3.4l-7.4 8.5L23.6 22h-6.8l-5.4-7.1L5.2 22H1.8l8-9.1L1.4 2h7L13.3 8.5ZM17.8 20h1.9L7.4 3.9h-2Z" />
+            </svg>に投稿
+          </a>
+        </div>
+        <div id="finish" class="move-status" hidden>
           <span id="textFinishCount" class="move-count" style="color: #f00"><span class="count-label"></span><span
               class="count-detail" hidden>（<img class="move-point" src="./images/red-move-point.svg?2026.12.05"
                 alt="赤い点"><span class="red-count">0</span>, <img class="move-point"
                 src="./images/green-move-point.svg?2026.12.05" alt="緑の点"><span
                 class="green-count">0</span>）</span></span>
-          <div id="buttonTweet2" class="completion-share-button" style="display: inline"></div>
-          <script>!function (d, s, id) { var js, fjs = d.getElementsByTagName(s)[0], p = /^http:/.test(d.location) ? 'http' : 'https'; if (!d.getElementById(id)) { js = d.createElement(s); js.id = id; js.src = p + '://platform.twitter.com/widgets.js'; fjs.parentNode.insertBefore(js, fjs); } }(document, 'script', 'twitter-wjs'); </script>
+          <a id="buttonTweet2" class="share-button" href="https://twitter.com/intent/tweet" target="_blank"
+            rel="noopener noreferrer" aria-label="最初に完成した手順をXに投稿">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#x-mark" />
+            </svg>に投稿
+          </a>
         </div>
       </div>
 
@@ -284,10 +296,9 @@
                 </label>
                 <hr class="option">
                 <label for="options-showTweetButton">
-                  <input type="checkbox" id="options-showTweetButton">未完成時用ツイートボタン
+                  <input type="checkbox" id="options-showTweetButton">プレイ中も「Xに投稿」を表示
                 </label>
-                <br>
-                <p>※未完成時用ツイートボタンは、ツイート直前に表示すればOKです。表示中は盤面変更の度に更新します。</p>
+                <p>完成すると、この設定にかかわらず投稿ボタンが表示されます。</p>
               </div>
             </div>
           </div>

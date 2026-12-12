@@ -57,11 +57,15 @@
 
     showTweetButton: {
       type: OptionType.checkbox,
-      onchange: onOptionShowTweetButtonChanged,
+      onchange: updateProgressPost,
     },
   };
 
   const elems = {
+    currentStatus: {},
+    finish: {},
+    buttonTweet: {},
+    buttonTweet2: {},
     buttonLoad: { click: onButtonClickSavedataLoad },
     buttonUndo: {},
     buttonRedo: {},
@@ -131,7 +135,7 @@
   function updateButtonPressed(event) {
     if (!event.isPrimary || event.pointerType === 'mouse') return;
     const button = event.target.closest?.(
-      'button.round, button.playback-button, button.level-open, input[type="button"], input[type="file"], a.twitter-share-button',
+      'button.round, button.playback-button, button.level-open, input[type="button"], input[type="file"], a.share-button',
     );
     button?.classList.toggle('is-held', event.type === 'pointerdown' && event.button === 0);
   }
@@ -273,7 +277,6 @@
       numPrev = num;
       numChanged();
 
-      document.getElementById('finish').style.display = 'none';
       document.getElementById('currentLevel').value = String(num);
 
       const selectLevel = document.getElementById('selectLevel');
@@ -292,7 +295,6 @@
 
     updateTargetLocation();
     initShapePicker();
-    updateShowTweetButton();
 
     init();
     const maxLength = 10000;
@@ -348,13 +350,6 @@
     const current = document.getElementById('currentShape');
     current.replaceChildren(label.title);
     if (icon) current.prepend(icon.cloneNode(true));
-  }
-
-  function updateShowTweetButton() {
-    if (options.showTweetButton) {
-      addTweetButton(false);
-    }
-    document.getElementById('buttonTweet').style.display = options.showTweetButton ? 'inline' : 'none';
   }
 
   function initializePairVartex() {
@@ -1378,17 +1373,13 @@
     return true;
   }
 
-  function addTweetButton(finished) {
-    if (!finished && !options.showTweetButton) return;
-    const buttonID = finished ? 'buttonTweet2' : 'buttonTweet';
-    const d = document.getElementById(buttonID);
-    while (d.firstChild !== null) d.removeChild(d.firstChild);
+  function updateProgressPost() {
+    const button = elems.buttonTweet;
+    button.hidden = !options.showTweetButton || elems.currentStatus.hidden;
+    if (!button.hidden) button.search = getPostParams();
+  }
 
-    const ele = document.createElement('a');
-    ele.setAttribute('target', '_blank');
-    ele.setAttribute('rel', 'noopener noreferrer');
-    ele.setAttribute('class', 'twitter-share-button');
-
+  function getPostParams(completion = null) {
     let title;
 
     if (num === 12) {
@@ -1399,38 +1390,23 @@
       title = `「東京2020オリンピック・エンブレム・パズル（${num}角形ベース）」`;
     }
 
-    if (finished) {
-      ele.setAttribute(
-        'data-text',
-        `${title}を${firstCompletion.count.total}手（赤${firstCompletion.count.red}, 緑${firstCompletion.count.green}）で解きました！`,
-      );
+    const count = completion?.count ?? clickCount;
+    let text;
+    if (completion) {
+      text = `${title}を${count.total}手（赤${count.red}, 緑${count.green}）で解きました！`;
+    } else if (count.total === 0) {
+      text = `今から、${title}に挑戦します！`;
     } else {
-      if (clickCount.total === 0) {
-        ele.setAttribute('data-text', `今から、${title}に挑戦します！`);
-      } else {
-        ele.setAttribute('data-text', `${title}に挑戦中！ 現在${clickCount.total}手目（赤${clickCount.red}, 緑${clickCount.green}）`);
-      }
+      text = `${title}に挑戦中！ 現在${count.total}手目（赤${count.red}, 緑${count.green}）`;
     }
+
     const url = new URL(location.href);
     url.search = '';
     url.hash = '';
     url.searchParams.set('level', num);
-    const savedata = finished ? firstCompletion.data : dataCurrent;
+    const savedata = completion?.data ?? dataCurrent;
     if (savedata !== '') url.searchParams.set('s', savedata);
-    ele.setAttribute('data-url', url.href);
-    ele.setAttribute('data-via', 'tatt61880');
-    ele.setAttribute('data-hashtags', 'tyo2020pzl');
-    const intent = new URL('https://twitter.com/intent/tweet');
-    intent.searchParams.set('text', ele.getAttribute('data-text'));
-    intent.searchParams.set('url', url.href);
-    intent.searchParams.set('via', 'tatt61880');
-    intent.searchParams.set('hashtags', 'tyo2020pzl');
-    ele.href = intent.href;
-    const str = document.createTextNode('Xで共有');
-    ele.appendChild(str);
-    d.appendChild(ele);
-
-    window.twttr?.widgets?.load(d);
+    return new URLSearchParams({ text, url: url.href, via: 'tatt61880', hashtags: 'tyo2020pzl' }).toString();
   }
 
   function itoa(n) {
@@ -1611,13 +1587,15 @@
     seek.value = historyIndex;
     seek.setAttribute('aria-valuetext', `${history.length}手中${historyIndex}手目`);
     seek.style.setProperty('--seek-progress', history.length ? historyIndex / history.length : 0);
-    const finish = document.getElementById('finish');
-    finish.style.display = firstCompletion === null ? 'none' : 'block';
+    // 初めて完成した手では、同じ盤面に対する手数と投稿ボタンを二重に表示しない。
+    elems.currentStatus.hidden = firstCompletion?.count.total === clickCount.total;
+    const finish = elems.finish;
+    finish.hidden = firstCompletion === null;
     if (firstCompletion !== null) {
       const count = firstCompletion.count;
       updateMoveCount('textFinishCount', `${count.total}手目に完成！！`, count);
       if (finish.dataset.savedata !== firstCompletion.data) {
-        addTweetButton(true);
+        elems.buttonTweet2.search = getPostParams(firstCompletion);
         finish.dataset.savedata = firstCompletion.data;
       }
     }
@@ -1627,7 +1605,7 @@
     } else {
       updateBoard(direction);
     }
-    addTweetButton(false);
+    updateProgressPost();
   }
 
   function onClick(e) {
@@ -1882,9 +1860,6 @@
     document.getElementById('myFile').value = '';
     showCurrentShape();
     draw();
-  }
-  function onOptionShowTweetButtonChanged() {
-    updateShowTweetButton();
   }
 
   // ======================================================================

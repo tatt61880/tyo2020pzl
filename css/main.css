@@ -233,7 +233,7 @@ input[type='button'].savedata {
 }
 
 :is(button.round, button.level-open, input[type='button']):enabled:is(:active, .is-held),
-a.twitter-share-button:is(:active, .is-held) {
+a.share-button:is(:active, .is-held) {
   filter: brightness(0.9) url('#button-press-offset');
 }
 
@@ -297,6 +297,46 @@ label {
 
 select {
   cursor: pointer;
+}
+
+.move-status:not([hidden]) {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 8px;
+}
+
+.move-status:has(.share-button:not([hidden])) {
+  margin-block: 4px 8px;
+}
+
+.move-count {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.share-button:not([hidden]) {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  touch-action: manipulation;
+  background-color: #101419;
+  border-radius: 22px;
+}
+
+@media (hover: hover) {
+  .share-button:hover {
+    background-color: #30363d;
+  }
 }
 
 .move-count span {
@@ -767,10 +807,4 @@ input[type='button']:disabled {
 :focus-visible {
   outline: 3px solid #176bb1;
   outline-offset: 2px;
-}
-
-.share-button a,
-.completion-share-button a {
-  display: inline-block;
-  padding: 8px 12px;
 }
