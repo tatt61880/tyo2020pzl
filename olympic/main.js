@@ -347,7 +347,7 @@
       }
       const posIdx = (typeNum - 1) % 3;
       if (countStep2 > 0) {
-        let rotAdd = 0.0;
+        let rotAdd;
         const rotMax = Math.PI / 3;
         if (countStep2 >= countStep2Total) {
           rotAdd = rotMax;
@@ -367,7 +367,7 @@
         rot += rotAdd;
       }
       if (countStep3 > 0 && typeNum > 3) {
-        let rotAdd = 0.0;
+        let rotAdd;
         const rotMax = Math.PI;
         if (countStep3 >= countStep3Total) {
           rotAdd = rotMax;

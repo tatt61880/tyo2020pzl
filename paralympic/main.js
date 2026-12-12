@@ -257,7 +257,7 @@
         ctx.fillStyle = '#8fb';
       }
       if (countStep2 > 0) {
-        let rotAdd = 0.0;
+        let rotAdd;
         if (countStep2 > countStep2Total) {
           rotAdd = Math.PI;
         } else {
