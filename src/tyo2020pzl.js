@@ -544,8 +544,10 @@
   }
 
   function initRepeatControls() {
+    const firstRepeatDelayMs = 400;
     const repeatIntervalMs = 140;
     const { buttonUndo, buttonRedo, buttonRandom } = elems;
+    const repeatButtons = [buttonUndo, buttonRedo, buttonRandom];
     let held = null;
 
     function stepButton(button) {
@@ -555,7 +557,7 @@
 
     function stopRepeat() {
       if (!held) return;
-      clearInterval(held.timer);
+      clearTimeout(held.timer);
       held.button.classList.remove('is-held');
       held = null;
     }
@@ -567,11 +569,12 @@
         button,
         key: code || key?.toLowerCase(),
         pointerId,
-        timer: setInterval(step, repeatIntervalMs),
+        timer: null,
       };
-      step();
+      step(firstRepeatDelayMs);
 
-      function step() {
+      function step(delay) {
+        held.timer = setTimeout(() => step(repeatIntervalMs), delay);
         stepButton(button);
         if (button.disabled) stopRepeat();
       }
@@ -584,7 +587,7 @@
       },
       true,
     );
-    for (const button of [buttonUndo, buttonRedo, buttonRandom]) {
+    for (const button of repeatButtons) {
       button.addEventListener('blur', stopRepeat);
       button.addEventListener('pointerdown', (event) => {
         if (!event.isPrimary || event.button !== 0) return;
@@ -626,8 +629,8 @@
         button = buttonUndo;
       } else if (key === 'y' || key === 'arrowright') {
         button = buttonRedo;
-      } else if (event.target === buttonRandom && (key === ' ' || key === 'enter')) {
-        button = buttonRandom;
+      } else if ((key === ' ' || key === 'enter') && repeatButtons.includes(event.target)) {
+        button = event.target;
       } else {
         return;
       }
