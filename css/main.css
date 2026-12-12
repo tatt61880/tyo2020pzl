@@ -75,20 +75,6 @@ body {
   background-color: white;
 }
 
-input[type='button'].savedata {
-  display: block;
-  height: 48px;
-  padding: 0 10px;
-  margin: 0 auto 5px;
-  font-size: 130%;
-  font-weight: bold;
-  color: #245a8d;
-  cursor: pointer;
-  background-color: #dbeafe;
-  border: 3px solid #245a8d;
-  border-radius: 12px;
-}
-
 .savedata-controls {
   display: flex;
   flex-wrap: wrap;
@@ -256,6 +242,7 @@ input[type='file']:enabled:is(:active, .is-held)::file-selector-button,
 }
 
 input[type='button'].option,
+input[type='button'].savedata,
 button.level-open {
   height: 48px;
   padding: 0 10px;
@@ -268,12 +255,18 @@ button.level-open {
   border-radius: 12px;
 }
 
+input[type='button'].savedata,
 :where(#random) input[type='button'].option {
   min-width: 7em;
   padding-inline: 5px;
   font-size: 16px;
   border-width: 2px;
   border-radius: 10px;
+}
+
+input[type='button'].savedata {
+  display: block;
+  margin: 0 auto 9px;
 }
 
 /* stylelint-disable-next-line selector-id-pattern -- 既存の「1手動かす」ボタンの ID */
