@@ -620,10 +620,13 @@
         event.metaKey ||
         event.altKey ||
         event.shiftKey ||
-        event.target.closest?.('textarea, select, input:not([type="button"]), [contenteditable]')
+        event.target.closest?.('textarea, [contenteditable]')
       )
         return;
       const key = event.key.toLowerCase();
+      // スライダーや選択欄では左右キーをブラウザの操作に残す。
+      const isArrow = key === 'arrowleft' || key === 'arrowright';
+      if (isArrow && event.target.closest?.('select, input[type="range"], input[type="radio"]')) return;
       let button;
       if (key === 'z' || key === 'arrowleft') {
         button = buttonUndo;
