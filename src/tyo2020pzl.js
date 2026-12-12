@@ -81,14 +81,13 @@
         if (playbackTimer !== null) startPlaybackTimer();
       },
     },
-    textareaSavedata: { focus: () => setHistoryPlaying(false) },
+    textareaSavedata: { focus: stopAutoMoves },
 
     buttonDefaultColor: { click: onButtonClickDefaultColor },
     buttonResetShape: { click: () => document.getElementById('options-shape-default').click() },
     buttonRandom: {},
-    buttonRandomInterval: { click: onButtonClickRandomInterval },
-    buttonRandomIntervalStop: { click: onButtonClickRandomIntervalStop },
-    rangeRandom: { change: oninputRange, input: oninputRange },
+    buttonRandomInterval: { click: toggleRandom },
+    rangeRandom: { change: onRandomSpeedChanged, input: onRandomSpeedChanged },
 
     canvasForColor: {},
   };
@@ -1158,7 +1157,7 @@
     const duration = 120;
     // 連続動作中も次の手までに回転を終える。
     if (playbackTimer !== null) return Math.min(duration, playbackIntervalMs() * 0.85);
-    if (bRandomInterval) return Math.min(duration, randomIntervalMs() * 0.85);
+    if (timerRandom !== null) return Math.min(duration, randomIntervalMs() * 0.85);
     return duration;
   }
 
@@ -1651,8 +1650,7 @@
     refreshState({ direction: 1 });
   }
 
-  let timerRandom;
-  let bRandomInterval = false;
+  let timerRandom = null;
   function randomIntervalMs() {
     return 550 - Number(elems.rangeRandom.value);
   }
@@ -1663,30 +1661,32 @@
     range.style.setProperty('--seek-progress', progress);
     range.setAttribute('aria-valuetext', `1手あたり${randomIntervalMs()}ミリ秒`);
   }
-  function setTimerRandom() {
+  function startRandomTimer() {
+    clearInterval(timerRandom);
     timerRandom = setInterval(moveRandom, randomIntervalMs());
   }
-  function onButtonClickRandomInterval(event) {
-    setHistoryPlaying(false);
-    elems.buttonRandomIntervalStop.style.visibility = 'visible';
-    event.preventDefault();
-    if (!bRandomInterval) {
-      bRandomInterval = true;
-      setTimerRandom();
+  function toggleRandom() {
+    if (timerRandom !== null) {
+      stopRandom();
+      return;
     }
+    setHistoryPlaying(false);
+    elems.buttonRandomInterval.value = '停止';
+    startRandomTimer();
   }
-  function onButtonClickRandomIntervalStop(event) {
-    elems.buttonRandomIntervalStop.style.visibility = 'hidden';
-    event.preventDefault();
+  function stopRandom() {
+    if (timerRandom === null) return;
+    clearInterval(timerRandom);
+    timerRandom = null;
+    elems.buttonRandomInterval.value = '動かし続ける';
+  }
+  function stopAutoMoves() {
+    setHistoryPlaying(false);
     stopRandom();
   }
-  function oninputRange(event) {
-    event.preventDefault();
+  function onRandomSpeedChanged() {
     updateRandomSpeed();
-    if (bRandomInterval) {
-      clearInterval(timerRandom);
-      setTimerRandom();
-    }
+    if (timerRandom !== null) startRandomTimer();
   }
 
   function parseSavedata(dataStr) {
@@ -1718,8 +1718,7 @@
   }
 
   function loadData(dataStr) {
-    setHistoryPlaying(false);
-    stopRandom();
+    stopAutoMoves();
     let moves;
     try {
       moves = parseSavedata(dataStr);
@@ -1770,20 +1769,13 @@
     loadData(elems.textareaSavedata.value);
   }
 
-  function stopRandom() {
-    bRandomInterval = false;
-    clearInterval(timerRandom);
-    elems.buttonRandomIntervalStop.style.visibility = 'hidden';
-  }
-
   function stepHistory(button) {
     if (button.disabled) return;
     goToHistoryStep(historyIndex + (button === elems.buttonUndo ? -1 : 1));
   }
 
   function goToHistoryStep(index) {
-    setHistoryPlaying(false);
-    stopRandom();
+    stopAutoMoves();
     seekHistory(index);
   }
 
@@ -2136,7 +2128,10 @@
 
   function setSectionExpanded(id, expanded) {
     if (id === 'savedata' && !expanded) setHistoryPlaying(false);
-    if (id === 'random' && expanded) updateRandomSpeed();
+    if (id === 'random') {
+      if (expanded) updateRandomSpeed();
+      else stopRandom();
+    }
     document.getElementById(id).style.display = expanded ? 'block' : 'none';
     const title = document.getElementById(`${id}Title`);
     title.parentElement.setAttribute('aria-expanded', String(expanded));
