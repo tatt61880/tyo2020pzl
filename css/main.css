@@ -3,7 +3,7 @@
 html {
   padding: 0;
   margin: 0;
-  font-family: Meiryo, Arial, Verdana, "Hiragino Kaku Gothic Pro", Osaka, "MS PGothic", sans-serif;
+  font-family: Meiryo, Arial, Verdana, 'Hiragino Kaku Gothic Pro', Osaka, 'MS PGothic', sans-serif;
   font-size: 14px;
 }
 
@@ -31,7 +31,7 @@ h5,
 h6 {
   padding: 2px 10px;
   margin: 0;
-  font-size: 1.0em;
+  font-size: 1em;
   font-weight: normal;
 }
 
@@ -60,7 +60,7 @@ td {
 }
 
 pre {
-  font-family: "ＭＳ ゴシック", "MS Gothic", "Osaka-等幅", Osaka-Mono, monospace;
+  font-family: 'ＭＳ ゴシック', 'MS Gothic', 'Osaka-等幅', Osaka-Mono, monospace;
 }
 
 body {
@@ -75,7 +75,7 @@ body {
   background-color: white;
 }
 
-input[type="button"].savedata {
+input[type='button'].savedata {
   display: block;
   height: 48px;
   padding: 0 10px;
@@ -232,12 +232,12 @@ input[type="button"].savedata {
   opacity: 0.45;
 }
 
-:is(button.round, button.level-open, input[type="button"]):enabled:is(:active, .is-held),
+:is(button.round, button.level-open, input[type='button']):enabled:is(:active, .is-held),
 a.twitter-share-button:is(:active, .is-held) {
-  filter: brightness(0.9) url("#button-press-offset");
+  filter: brightness(0.9) url('#button-press-offset');
 }
 
-input[type="file"]:enabled:is(:active, .is-held)::file-selector-button,
+input[type='file']:enabled:is(:active, .is-held)::file-selector-button,
 .history-button:enabled:is(:active, .is-held) svg,
 .playback-button:enabled:is(:active, .is-held) svg {
   filter: brightness(0.9);
@@ -255,7 +255,7 @@ input[type="file"]:enabled:is(:active, .is-held)::file-selector-button,
   }
 }
 
-input[type="button"].option,
+input[type='button'].option,
 button.level-open {
   height: 48px;
   padding: 0 10px;
@@ -279,8 +279,8 @@ hr.option {
   border-top: 1px solid #c9dced;
 }
 
-input[type="radio"],
-input[type="checkbox"] {
+input[type='radio'],
+input[type='checkbox'] {
   flex: none;
   margin: 0;
   cursor: pointer;
@@ -371,7 +371,7 @@ textarea {
 .level-label::before,
 .level-label::after {
   flex: 1;
-  content: "";
+  content: '';
   border-top: 1px solid #b7cee4;
 }
 
@@ -426,7 +426,7 @@ textarea {
   height: 8px;
   margin-top: -4px;
   pointer-events: none;
-  content: "";
+  content: '';
   border-right: 2px solid;
   border-bottom: 2px solid;
   transform: rotate(45deg);
@@ -517,7 +517,9 @@ button.round span {
     linear-gradient(to left, var(--header-bg) 36px, transparent 60px, var(--header-bg) 132px),
     conic-gradient(var(--tile) 25%, transparent 0 50%, var(--tile) 0 75%, transparent 0);
   background-position: right center;
-  background-size: 100% 100%, 24px 24px;
+  background-size:
+    100% 100%,
+    24px 24px;
   border-radius: 11px;
 }
 
@@ -538,7 +540,7 @@ button.round span {
   }
 }
 
-button.round[aria-expanded="true"] {
+button.round[aria-expanded='true'] {
   --header-bg: #e0edfa;
 
   color: #163b60;
@@ -546,7 +548,7 @@ button.round[aria-expanded="true"] {
   border-bottom-left-radius: 0;
 }
 
-.panel > button.round[aria-expanded="true"] {
+.panel > button.round[aria-expanded='true'] {
   --header-bg: #004080;
   --tile: rgb(255 255 255 / 10%);
 
@@ -558,7 +560,7 @@ button.round::after {
   height: 11px;
   aspect-ratio: cos(30deg);
   forced-color-adjust: preserve-parent-color;
-  content: "";
+  content: '';
   background-color: currentcolor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
@@ -567,7 +569,7 @@ button.round::after {
   height: 14px;
 }
 
-button.round[aria-expanded="true"]::after {
+button.round[aria-expanded='true']::after {
   transform: rotate(90deg);
 }
 
@@ -648,7 +650,7 @@ button.round[aria-expanded="true"]::after {
   border-radius: 12px;
 }
 
-[aria-expanded="true"] > .current-shape {
+[aria-expanded='true'] > .current-shape {
   background-color: white;
 }
 
@@ -699,7 +701,7 @@ button.round[aria-expanded="true"]::after {
 }
 
 .shape-file,
-.shape-actions input[type="button"] {
+.shape-actions input[type='button'] {
   box-sizing: border-box;
   height: 44px;
   padding: 0;
@@ -735,7 +737,7 @@ button.round[aria-expanded="true"]::after {
 
 .shape-picker label:active,
 .shape-file:active {
-  filter: brightness(0.9) url("#button-press-offset");
+  filter: brightness(0.9) url('#button-press-offset');
 }
 
 .shape-picker label:has(:checked),
@@ -755,7 +757,7 @@ button.round[aria-expanded="true"]::after {
   }
 }
 
-input[type="button"]:disabled {
+input[type='button']:disabled {
   color: #67788b;
   cursor: default;
   background-color: #e8eef5;

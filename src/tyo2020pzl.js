@@ -131,7 +131,7 @@
   function updateButtonPressed(event) {
     if (!event.isPrimary || event.pointerType === 'mouse') return;
     const button = event.target.closest?.(
-      'button.round, button.playback-button, button.level-open, input[type="button"], input[type="file"], a.twitter-share-button'
+      'button.round, button.playback-button, button.level-open, input[type="button"], input[type="file"], a.twitter-share-button',
     );
     button?.classList.toggle('is-held', event.type === 'pointerdown' && event.button === 0);
   }
@@ -174,13 +174,11 @@
         myImg.onerror = function () {
           if (imageUrl !== blobUrl) return;
           onOptionShapeChanged();
-          window.alert(
-            'この画像を読み込めませんでした。別の画像を選択してください。'
-          );
+          window.alert('この画像を読み込めませんでした。別の画像を選択してください。');
         };
         myImg.src = blobUrl;
       },
-      false
+      false,
     );
   }
 
@@ -200,7 +198,7 @@
                 options[optionName] = elem.checked;
                 optionOnchange();
               },
-              false
+              false,
             );
           }
           break;
@@ -220,7 +218,7 @@
                   }
                   optionOnchange();
                 },
-                false
+                false,
               );
             }
           }
@@ -242,9 +240,7 @@
       if (params.has('s')) setSectionExpanded('savedata', true);
       const MAX_LEVEL = 70;
       if (!Number.isInteger(num) || num < 4 || num > MAX_LEVEL) {
-        window.alert(
-          `レベルは4〜${MAX_LEVEL}の偶数を指定してください。レベル12を読み込みます。`
-        );
+        window.alert(`レベルは4〜${MAX_LEVEL}の偶数を指定してください。レベル12を読み込みます。`);
         num = 12;
       } else if (num % 2 === 1) {
         if (
@@ -281,9 +277,7 @@
       document.getElementById('currentLevel').value = String(num);
 
       const selectLevel = document.getElementById('selectLevel');
-      if (
-        ![...selectLevel.options].some((option) => Number(option.value) === num)
-      ) {
+      if (![...selectLevel.options].some((option) => Number(option.value) === num)) {
         const option = document.createElement('option');
         option.value = String(num);
         option.textContent = `レベル${num}`;
@@ -334,8 +328,7 @@
         options.target = elem.value;
       }
     }
-    document.getElementById('divTargetBoard').style.display =
-      options.target === 'other' ? 'block' : 'none';
+    document.getElementById('divTargetBoard').style.display = options.target === 'other' ? 'block' : 'none';
   }
 
   function initShapePicker() {
@@ -361,8 +354,7 @@
     if (options.showTweetButton) {
       addTweetButton(false);
     }
-    document.getElementById('buttonTweet').style.display =
-      options.showTweetButton ? 'inline' : 'none';
+    document.getElementById('buttonTweet').style.display = options.showTweetButton ? 'inline' : 'none';
   }
 
   function initializePairVartex() {
@@ -380,18 +372,8 @@
       const xs = x * s;
       const yc = y * c;
       const ys = y * s;
-      pieceVertexX[idx] = [
-        cx + xc - ys,
-        cx - xc - ys,
-        cx - xc + ys,
-        cx + xc + ys,
-      ];
-      pieceVertexY[idx] = [
-        cy + xs + yc,
-        cy - xs + yc,
-        cy - xs - yc,
-        cy + xs - yc,
-      ];
+      pieceVertexX[idx] = [cx + xc - ys, cx - xc - ys, cx - xc + ys, cx + xc + ys];
+      pieceVertexY[idx] = [cy + xs + yc, cy - xs + yc, cy - xs - yc, cy + xs - yc];
     }
 
     for (let i = 0; i < pieceNum * 4; i++) {
@@ -405,10 +387,7 @@
         const point1Y = pieceVertexY[piece1id][point1id];
         for (let piece2id = piece1id + 1; piece2id < pieceNum; piece2id++) {
           for (let point2id = 0; point2id < 4; point2id++) {
-            if (
-              nearlyEqual(point1X, pieceVertexX[piece2id][point2id]) &&
-              nearlyEqual(point1Y, pieceVertexY[piece2id][point2id])
-            ) {
+            if (nearlyEqual(point1X, pieceVertexX[piece2id][point2id]) && nearlyEqual(point1Y, pieceVertexY[piece2id][point2id])) {
               pairVertex[piece1id * 4 + point1id] = piece2id * 4 + point2id;
               pairVertex[piece2id * 4 + point2id] = piece1id * 4 + point1id;
               // goto
@@ -423,13 +402,7 @@
 
   function initializeState() {
     const rotX = centerX;
-    const rotY =
-      (Math.pow(
-        Math.pow(rr[num / 2 - 1], 2.0) - Math.pow(r[0] / 2.0, 2.0),
-        0.5
-      ) +
-        rects[0].h / 2.0) /
-      2.0;
+    const rotY = (Math.pow(Math.pow(rr[num / 2 - 1], 2.0) - Math.pow(r[0] / 2.0, 2.0), 0.5) + rects[0].h / 2.0) / 2.0;
     const rotY1 = centerY + rotY;
     const rotY2 = centerY - rotY;
 
@@ -470,13 +443,7 @@
     const rot2Y = [];
 
     const rx1 = 0.0;
-    const ry1 =
-      (Math.pow(
-        Math.pow(rr[num / 2 - 1], 2.0) - Math.pow(r[0] / 2.0, 2.0),
-        0.5
-      ) +
-        rects[0].h / 2.0) /
-      2.0;
+    const ry1 = (Math.pow(Math.pow(rr[num / 2 - 1], 2.0) - Math.pow(r[0] / 2.0, 2.0), 0.5) + rects[0].h / 2.0) / 2.0;
 
     let theta;
     for (let i = 0; i < 3; i++) {
@@ -486,10 +453,7 @@
     }
 
     const rx2A = L[num / 6] / 2.0;
-    const ry2A = -Math.pow(
-      Math.pow(rr[num / 6], 2.0) - Math.pow(rx2A, 2.0),
-      0.5
-    );
+    const ry2A = -Math.pow(Math.pow(rr[num / 6], 2.0) - Math.pow(rx2A, 2.0), 0.5);
     const rx2BBB = -rx2A;
     const ry2BBB = ry2A;
 
@@ -517,37 +481,20 @@
         let unusedFlag = false;
         if (j + 1 < index && index < j + 1 + (num / 6) * 2 && index < num - j) {
           typeNum = 1;
-        } else if (
-          j + 1 < index - (num * 2) / 3 &&
-          index - (num * 2) / 3 < j + 1 + (num / 6) * 2 &&
-          index - (num * 2) / 3 < num - j
-        ) {
+        } else if (j + 1 < index - (num * 2) / 3 && index - (num * 2) / 3 < j + 1 + (num / 6) * 2 && index - (num * 2) / 3 < num - j) {
           typeNum = 2;
-        } else if (
-          j + 1 < index - (num * 4) / 3 &&
-          index - (num * 4) / 3 < j + 1 + (num / 6) * 2 &&
-          index - (num * 4) / 3 < num - j
-        ) {
+        } else if (j + 1 < index - (num * 4) / 3 && index - (num * 4) / 3 < j + 1 + (num / 6) * 2 && index - (num * 4) / 3 < num - j) {
           typeNum = 3;
         } else if (j + 1 < index && index < num - j) {
           typeNum = 1;
           unusedFlag = true;
-        } else if (
-          j + 1 < index - (num * 2) / 3 &&
-          index - (num * 2) / 3 < num - j
-        ) {
+        } else if (j + 1 < index - (num * 2) / 3 && index - (num * 2) / 3 < num - j) {
           typeNum = 2;
           unusedFlag = true;
-        } else if (
-          j + 1 < index - (num * 4) / 3 &&
-          index - (num * 4) / 3 < num - j
-        ) {
+        } else if (j + 1 < index - (num * 4) / 3 && index - (num * 4) / 3 < num - j) {
           typeNum = 3;
           unusedFlag = true;
-        } else if (
-          j + 1 < index + (num * 2) / 3 &&
-          index + (num * 2) / 3 < num - j
-        ) {
+        } else if (j + 1 < index + (num * 2) / 3 && index + (num * 2) / 3 < num - j) {
           typeNum = 1;
           unusedFlag = true;
         }
@@ -562,34 +509,19 @@
           const rotAdd = num / 3;
           const cxOld = cx;
           const cyOld = cy;
-          cx =
-            (cxOld - rot1X[posIdx]) * cos[rotAdd] -
-            (cyOld - rot1Y[posIdx]) * sin[rotAdd] +
-            rot1X[posIdx];
-          cy =
-            (cxOld - rot1X[posIdx]) * sin[rotAdd] +
-            (cyOld - rot1Y[posIdx]) * cos[rotAdd] +
-            rot1Y[posIdx];
+          cx = (cxOld - rot1X[posIdx]) * cos[rotAdd] - (cyOld - rot1Y[posIdx]) * sin[rotAdd] + rot1X[posIdx];
+          cy = (cxOld - rot1X[posIdx]) * sin[rotAdd] + (cyOld - rot1Y[posIdx]) * cos[rotAdd] + rot1Y[posIdx];
           rot += rotAdd;
         }
 
         for (let n = 0; n < 3; n++) {
-          if (
-            j + 1 < index - (num * 2 * n) / 3 &&
-            index - (num * 2 * n) / 3 < num / 3 + 1 - j
-          ) {
+          if (j + 1 < index - (num * 2 * n) / 3 && index - (num * 2 * n) / 3 < num / 3 + 1 - j) {
             unusedFlag = false;
             const rotAdd = num;
             const cxOld = cx;
             const cyOld = cy;
-            cx =
-              (cxOld - rot2X[posIdx]) * cos[rotAdd] -
-              (cyOld - rot2Y[posIdx]) * sin[rotAdd] +
-              rot2X[posIdx];
-            cy =
-              (cxOld - rot2X[posIdx]) * sin[rotAdd] +
-              (cyOld - rot2Y[posIdx]) * cos[rotAdd] +
-              rot2Y[posIdx];
+            cx = (cxOld - rot2X[posIdx]) * cos[rotAdd] - (cyOld - rot2Y[posIdx]) * sin[rotAdd] + rot2X[posIdx];
+            cy = (cxOld - rot2X[posIdx]) * sin[rotAdd] + (cyOld - rot2Y[posIdx]) * cos[rotAdd] + rot2Y[posIdx];
             rot += rotAdd;
           }
         }
@@ -643,7 +575,7 @@
       (event) => {
         if (event.isPrimary && event.button === 0) stopRepeat();
       },
-      true
+      true,
     );
     for (const button of [buttonUndo, buttonRedo, buttonRandom]) {
       button.addEventListener('pointerdown', (event) => {
@@ -664,7 +596,7 @@
         (event) => {
           if (event.pointerId === held?.pointerId) stopRepeat();
         },
-        true
+        true,
       );
     }
 
@@ -677,9 +609,7 @@
         event.metaKey ||
         event.altKey ||
         event.shiftKey ||
-        event.target.closest?.(
-          'textarea, select, input:not([type="button"]), [contenteditable]'
-        )
+        event.target.closest?.('textarea, select, input:not([type="button"]), [contenteditable]')
       )
         return;
       const key = event.key.toLowerCase();
@@ -688,9 +618,7 @@
         button = buttonUndo;
       } else if (key === 'y' || key === 'arrowright') {
         button = buttonRedo;
-      } else if (
-        event.target === buttonRandom && (key === ' ' || key === 'enter')
-      ) {
+      } else if (event.target === buttonRandom && (key === ' ' || key === 'enter')) {
         button = buttonRandom;
       } else {
         return;
@@ -756,24 +684,17 @@
     for (let i = 1; i < num / 2 - 1; i++) {
       r[i] =
         Math.pow(
-          Math.pow(r[i - 1] + rects[i - 1].w / 2.0, 2.0) +
-            Math.pow(rects[i - 1].h / 2.0, 2.0) -
-            Math.pow(rects[i].h / 2.0, 2.0),
-          0.5
+          Math.pow(r[i - 1] + rects[i - 1].w / 2.0, 2.0) + Math.pow(rects[i - 1].h / 2.0, 2.0) - Math.pow(rects[i].h / 2.0, 2.0),
+          0.5,
         ) +
         rects[i].w / 2.0;
     }
     rr[0] = L[num / 2 - 1] / 2.0;
     for (let i = 1; i < num / 2; i++) {
       rr[i] = Math.pow(
-        Math.pow(
-          Math.pow(
-            Math.pow(rr[i - 1], 2.0) - Math.pow(rects[i - 1].h / 2.0, 2.0),
-            0.5
-          ) + rects[i - 1].w,
-          2.0
-        ) + Math.pow(rects[i - 1].h / 2.0, 2.0),
-        0.5
+        Math.pow(Math.pow(Math.pow(rr[i - 1], 2.0) - Math.pow(rects[i - 1].h / 2.0, 2.0), 0.5) + rects[i - 1].w, 2.0) +
+          Math.pow(rects[i - 1].h / 2.0, 2.0),
+        0.5,
       );
     }
 
@@ -801,55 +722,139 @@
       return 'M' + points.map(([x, y]) => `${x * w},${y * h}`).join(' ') + 'Z';
     }
     function diamond(x, y, radius) {
-      return polygon([[x, y + radius], [x + radius, y], [x, y - radius], [x - radius, y]]);
+      return polygon([
+        [x, y + radius],
+        [x + radius, y],
+        [x, y - radius],
+        [x - radius, y],
+      ]);
     }
     switch (shape) {
       case 'octagram':
         return polygon([
-          [0, 1], [0.5, -0.5], [-1, 0], [0.5, 0.5],
-          [0, -1], [-0.5, 0.5], [1, 0], [-0.5, -0.5],
+          [0, 1],
+          [0.5, -0.5],
+          [-1, 0],
+          [0.5, 0.5],
+          [0, -1],
+          [-0.5, 0.5],
+          [1, 0],
+          [-0.5, -0.5],
         ]);
       case 'octangle': {
         const a = 1 / 3;
         const b = 2 / 3;
-        return polygon([[a, b], [b, a], [b, -a], [a, -b], [-a, -b], [-b, -a], [-b, a], [-a, b]]);
+        return polygon([
+          [a, b],
+          [b, a],
+          [b, -a],
+          [a, -b],
+          [-a, -b],
+          [-b, -a],
+          [-b, a],
+          [-a, b],
+        ]);
       }
       case 'rectS':
         return diamond(0, 0, 0.5);
       case 'rect':
         return diamond(0, 0, 0.8);
       case 'rects':
-        return diamond(0, 0.5, 0.4) + diamond(0.5, 0, 0.4) +
-          diamond(0, -0.5, 0.4) + diamond(-0.5, 0, 0.4);
+        return diamond(0, 0.5, 0.4) + diamond(0.5, 0, 0.4) + diamond(0, -0.5, 0.4) + diamond(-0.5, 0, 0.4);
       case 'plus1':
         return polygon([
-          [0.35, 0.65], [0.65, 0.35], [0.3, 0], [0.65, -0.35],
-          [0.35, -0.65], [0, -0.3], [-0.35, -0.65], [-0.65, -0.35],
-          [-0.3, 0], [-0.65, 0.35], [-0.35, 0.65], [0, 0.3],
+          [0.35, 0.65],
+          [0.65, 0.35],
+          [0.3, 0],
+          [0.65, -0.35],
+          [0.35, -0.65],
+          [0, -0.3],
+          [-0.35, -0.65],
+          [-0.65, -0.35],
+          [-0.3, 0],
+          [-0.65, 0.35],
+          [-0.35, 0.65],
+          [0, 0.3],
         ]);
       case 'plus2': {
         const a = 0.3 / Math.SQRT2;
         const b = 1 - a;
         return polygon([
-          [-a, b], [a, b], [a, a], [b, a], [b, -a], [a, -a],
-          [a, -b], [-a, -b], [-a, -a], [-b, -a], [-b, a], [-a, a],
+          [-a, b],
+          [a, b],
+          [a, a],
+          [b, a],
+          [b, -a],
+          [a, -a],
+          [a, -b],
+          [-a, -b],
+          [-a, -a],
+          [-b, -a],
+          [-b, a],
+          [-a, a],
         ]);
       }
       case 'div': {
         const a = 1 / 3;
         const b = 2 / 3;
         const inset = 0.28;
-        return polygon([[a, b], [b, a], [-a, -b], [-b, -a]]) +
-          polygon([[b, -a], [a, -b], [a - inset, inset - b], [b - inset, inset - a]]) +
-          polygon([[-b, a], [-a, b], [inset - a, b - inset], [inset - b, a - inset]]);
+        return (
+          polygon([
+            [a, b],
+            [b, a],
+            [-a, -b],
+            [-b, -a],
+          ]) +
+          polygon([
+            [b, -a],
+            [a, -b],
+            [a - inset, inset - b],
+            [b - inset, inset - a],
+          ]) +
+          polygon([
+            [-b, a],
+            [-a, b],
+            [inset - a, b - inset],
+            [inset - b, a - inset],
+          ])
+        );
       }
       case 'lines':
-        return polygon([[-0.75, -0.25], [-1, 0], [-0.75, 0.25]]) +
-          polygon([[-0.25, 0.75], [0, 1], [0.25, 0.75], [0.25, -0.75], [0, -1], [-0.25, -0.75]]) +
-          polygon([[0.75, -0.25], [1, 0], [0.75, 0.25]]);
+        return (
+          polygon([
+            [-0.75, -0.25],
+            [-1, 0],
+            [-0.75, 0.25],
+          ]) +
+          polygon([
+            [-0.25, 0.75],
+            [0, 1],
+            [0.25, 0.75],
+            [0.25, -0.75],
+            [0, -1],
+            [-0.25, -0.75],
+          ]) +
+          polygon([
+            [0.75, -0.25],
+            [1, 0],
+            [0.75, 0.25],
+          ])
+        );
       case 'lines2':
-        return polygon([[-0.75, -0.25], [-0.75, 0.25], [-0.25, 0.75], [-0.25, -0.75]]) +
-          polygon([[0.75, -0.25], [0.75, 0.25], [0.25, 0.75], [0.25, -0.75]]);
+        return (
+          polygon([
+            [-0.75, -0.25],
+            [-0.75, 0.25],
+            [-0.25, 0.75],
+            [-0.25, -0.75],
+          ]) +
+          polygon([
+            [0.75, -0.25],
+            [0.75, 0.25],
+            [0.25, 0.75],
+            [0.25, -0.75],
+          ])
+        );
       default:
         return '';
     }
@@ -866,22 +871,40 @@
       case 'espille1':
       case 'flower1':
         return arcs(shape === 'flower1' ? 0.5 : Math.SQRT1_2, [
-          [0.5, 0.5], [0.5, -0.5], [-0.5, -0.5], [-0.5, 0.5],
+          [0.5, 0.5],
+          [0.5, -0.5],
+          [-0.5, -0.5],
+          [-0.5, 0.5],
         ]);
       case 'espille2':
       case 'flower2':
         return arcs(shape === 'flower2' ? Math.SQRT1_2 : 1, [
-          [1, 0], [0, -1], [-1, 0], [0, 1],
+          [1, 0],
+          [0, -1],
+          [-1, 0],
+          [0, 1],
         ]);
       case 'cross1':
         return arcs(1, [
-          [-a, 0], [-0.5, -0.5], [0, -a], [0.5, -0.5],
-          [a, 0], [0.5, 0.5], [0, a], [-0.5, 0.5],
+          [-a, 0],
+          [-0.5, -0.5],
+          [0, -a],
+          [0.5, -0.5],
+          [a, 0],
+          [0.5, 0.5],
+          [0, a],
+          [-0.5, 0.5],
         ]);
       case 'cross2':
         return arcs(Math.SQRT2, [
-          [-a, -a], [0, -1], [a, -a], [1, 0],
-          [a, a], [0, 1], [-a, a], [-1, 0],
+          [-a, -a],
+          [0, -1],
+          [a, -a],
+          [1, 0],
+          [a, a],
+          [0, 1],
+          [-a, a],
+          [-1, 0],
         ]);
       default:
         return '';
@@ -898,10 +921,19 @@
     if (bShapeImage) {
       const clip = svg('clipPath', { id: id + '-clip' });
       clip.append(svg('polygon', { points: diamondPoints(w, h) }));
-      defs.append(clip, svg('image', {
-        id, href: imageUrl, x: -w, y: -h, width: 2 * w, height: 2 * h,
-        preserveAspectRatio: 'none', 'clip-path': `url(#${clip.id})`,
-      }));
+      defs.append(
+        clip,
+        svg('image', {
+          id,
+          href: imageUrl,
+          x: -w,
+          y: -h,
+          width: 2 * w,
+          height: 2 * h,
+          preserveAspectRatio: 'none',
+          'clip-path': `url(#${clip.id})`,
+        }),
+      );
     } else if (options.shape !== 'none') {
       const element = createShapeElement(options.shape, w, h, rects[0]);
       element.id = id;
@@ -936,7 +968,10 @@
 
   function createShapeSample(shape) {
     const sample = svg('svg', {
-      class: 'shape-sample', viewBox: '-24 -24 48 48', 'aria-hidden': true, fill: 'currentColor',
+      class: 'shape-sample',
+      viewBox: '-24 -24 48 48',
+      'aria-hidden': true,
+      fill: 'currentColor',
     });
     if (shape.startsWith('circle')) {
       // 大きさの異なる菱形を想定し、基準のピースに合わせる円と区別する。
@@ -980,7 +1015,7 @@
 
   function createPiece(id) {
     const type = rectTypes[id];
-    const angle = rots[id] * 180 / num;
+    const angle = (rots[id] * 180) / num;
     const group = svg('g');
     let shape;
     let label;
@@ -993,14 +1028,21 @@
     }
     if (options.showLozenges) {
       const { w, h } = rects[type];
-      group.append(svg('polygon', {
-        points: diamondPoints(w, h), transform: `rotate(${angle})`,
-        fill: 'none', stroke: 'var(--lozenge)',
-      }));
+      group.append(
+        svg('polygon', {
+          points: diamondPoints(w, h),
+          transform: `rotate(${angle})`,
+          fill: 'none',
+          stroke: 'var(--lozenge)',
+        }),
+      );
     }
     if (options.showIndex) {
       label = svg('text', {
-        x: -4, y: 4, 'font-size': 10, 'font-family': 'sans-serif',
+        x: -4,
+        y: 4,
+        'font-size': 10,
+        'font-family': 'sans-serif',
         fill: unusedFlags[id] ? colorFillUnusedPieceIndex : 'var(--index-color)',
       });
       label.textContent = id;
@@ -1017,7 +1059,7 @@
       if (targetUnusedFlags[i]) continue;
       const shape = createShape(board, targetRectTypes[i], false, overlay);
       if (!shape) continue;
-      const angle = targetRots[i] * 180 / num;
+      const angle = (targetRots[i] * 180) / num;
       shape.setAttribute('transform', `translate(${targetCxs[i]} ${targetCys[i]}) rotate(${angle})`);
       group.append(shape);
       if (!overlay) targetViews[i] = shape;
@@ -1105,7 +1147,9 @@
       boardMain.append(lines);
     }
     completion = svg('image', {
-      href: './images/completion.svg?2026.12.05', width: 128, height: 86,
+      href: './images/completion.svg?2026.12.05',
+      width: 128,
+      height: 86,
     });
     boardMain.append(completion);
     updateColors();
@@ -1127,18 +1171,27 @@
     // 赤点・緑点とも、移動前後のピース中心を結ぶ線分の中点が回転中心。
     const cx = (view.x + x) / 2;
     const cy = (view.y + y) / 2;
-    const transform = (angle) =>
-      `translate(${cx}px, ${cy}px) rotate(${angle}deg) translate(${x - cx}px, ${y - cy}px)`;
+    const transform = (angle) => `translate(${cx}px, ${cy}px) rotate(${angle}deg) translate(${x - cx}px, ${y - cy}px)`;
     const timing = { duration, easing: 'ease-in-out' };
     const start = -180 * direction;
-    turnAnimations.push(view.group.animate({
-      transform: [transform(start), transform(0)],
-    }, timing));
+    turnAnimations.push(
+      view.group.animate(
+        {
+          transform: [transform(start), transform(0)],
+        },
+        timing,
+      ),
+    );
     if (view.label) {
       // 番号はピース中心と一緒に移動させ、文字だけ逆回転して正立させる。
-      turnAnimations.push(view.label.animate({
-        transform: [`rotate(${-start}deg)`, 'rotate(0deg)'],
-      }, timing));
+      turnAnimations.push(
+        view.label.animate(
+          {
+            transform: [`rotate(${-start}deg)`, 'rotate(0deg)'],
+          },
+          timing,
+        ),
+      );
     }
   }
 
@@ -1156,7 +1209,7 @@
       if (view.x === x && view.y === y && view.turned === halfTurns[i]) continue;
       if (duration) animateTurn(view, x, y, direction, duration);
       if (bShapeImage && view.shape) {
-        const angle = rots[i] * 180 / num + (halfTurns[i] ? 180 : 0);
+        const angle = (rots[i] * 180) / num + (halfTurns[i] ? 180 : 0);
         view.shape.setAttribute('transform', `rotate(${angle})`);
       }
       view.turned = halfTurns[i];
@@ -1216,18 +1269,8 @@
       const xs = x * s;
       const yc = y * c;
       const ys = y * s;
-      pieceVertexX[idx] = [
-        cx + xc - ys,
-        cx - xc - ys,
-        cx - xc + ys,
-        cx + xc + ys,
-      ];
-      pieceVertexY[idx] = [
-        cy + xs + yc,
-        cy - xs + yc,
-        cy - xs - yc,
-        cy + xs - yc,
-      ];
+      pieceVertexX[idx] = [cx + xc - ys, cx - xc - ys, cx - xc + ys, cx + xc + ys];
+      pieceVertexY[idx] = [cy + xs + yc, cy - xs + yc, cy - xs - yc, cy + xs - yc];
     }
     pointNum = 0;
     for (let p11 = 0; p11 < pieceNum * 4; p11++) {
@@ -1248,11 +1291,7 @@
       if (
         unusedFlags[piece1id] !== unusedFlags[piece2id] &&
         rectTypes[piece1id] === rectTypes[piece2id] &&
-        nearlyEqualForRot(
-          rots[piece1id],
-          rots[piece2id],
-          (rectTypes[piece1id] + 1) * 4 === num ? 4 : 2
-        )
+        nearlyEqualForRot(rots[piece1id], rots[piece2id], (rectTypes[piece1id] + 1) * 4 === num ? 4 : 2)
       ) {
         if (clickID === null || pointNum === clickID) {
           clickPoints[pointNum] = {
@@ -1281,14 +1320,8 @@
       if (pairVertex[nextId[p31]] === p11) {
         if (clickID === null || pointNum === clickID) {
           // for swapping 3 objects; (トリオ)
-          const px =
-            ((cxs[piece1id] + cxs[piece2id] + cxs[piece3id]) * 2 -
-              (point1X + point2X + point3X)) /
-            3;
-          const py =
-            ((cys[piece1id] + cys[piece2id] + cys[piece3id]) * 2 -
-              (point1Y + point2Y + point3Y)) /
-            3;
+          const px = ((cxs[piece1id] + cxs[piece2id] + cxs[piece3id]) * 2 - (point1X + point2X + point3X)) / 3;
+          const py = ((cys[piece1id] + cys[piece2id] + cys[piece3id]) * 2 - (point1Y + point2Y + point3Y)) / 3;
           clickPoints[pointNum] = {
             px,
             py,
@@ -1311,11 +1344,7 @@
       targetRectTypes[targetId] === rectTypes[pieceId] &&
       nearlyEqual(targetCxs[targetId], cxs[pieceId]) &&
       nearlyEqual(targetCys[targetId], cys[pieceId]) &&
-      nearlyEqualForRot(
-        targetRots[targetId],
-        rots[pieceId],
-        (rectTypes[targetId] + 1) * 4 === num ? 4 : 2
-      )
+      nearlyEqualForRot(targetRots[targetId], rots[pieceId], (rectTypes[targetId] + 1) * 4 === num ? 4 : 2)
     );
   }
 
@@ -1373,16 +1402,13 @@
     if (finished) {
       ele.setAttribute(
         'data-text',
-        `${title}を${firstCompletion.count.total}手（赤${firstCompletion.count.red}, 緑${firstCompletion.count.green}）で解きました！`
+        `${title}を${firstCompletion.count.total}手（赤${firstCompletion.count.red}, 緑${firstCompletion.count.green}）で解きました！`,
       );
     } else {
       if (clickCount.total === 0) {
         ele.setAttribute('data-text', `今から、${title}に挑戦します！`);
       } else {
-        ele.setAttribute(
-          'data-text',
-          `${title}に挑戦中！ 現在${clickCount.total}手目（赤${clickCount.red}, 緑${clickCount.green}）`
-        );
+        ele.setAttribute('data-text', `${title}に挑戦中！ 現在${clickCount.total}手目（赤${clickCount.red}, 緑${clickCount.green}）`);
       }
     }
     const url = new URL(location.href);
@@ -1694,16 +1720,8 @@
       else if (char === '(') {
         const end = dataStr.indexOf(')', i + 1);
         const digits = dataStr.slice(i + 1, end);
-        if (
-          end === -1 ||
-          !/^\d+$/.test(digits) ||
-          !Number.isSafeInteger(Number(digits))
-        ) {
-          throw new Error(
-            `${
-              i + 1
-            }文字目からの括弧内には整数を指定し、閉じ括弧を付けてください。`
-          );
+        if (end === -1 || !/^\d+$/.test(digits) || !Number.isSafeInteger(Number(digits))) {
+          throw new Error(`${i + 1}文字目からの括弧内には整数を指定し、閉じ括弧を付けてください。`);
         }
         id = Number(digits);
         i = end;
@@ -1729,7 +1747,7 @@
     const previous = {
       state: captureState(
         Array.from({ length: pieceNum }, (_, i) => i),
-        Array.from({ length: pieceNum * 4 }, (_, i) => i)
+        Array.from({ length: pieceNum * 4 }, (_, i) => i),
       ),
       data: dataCurrent,
       history,
@@ -1751,9 +1769,7 @@
         historyIndex = previous.index;
         calcClickPoints();
         refreshState({ updateText: false });
-        window.alert(
-          `${move.position}文字目の操作は、この盤面では使えません。読み込む前の状態を保持しました。`
-        );
+        window.alert(`${move.position}文字目の操作は、この盤面では使えません。読み込む前の状態を保持しました。`);
         return false;
       }
       movePieces(id);
@@ -1887,12 +1903,8 @@
   function calcIndexColorText(c1) {
     function calcColorDistance(c1, c2) {
       return (
-        Math.abs(
-          (c1[0] - c2[0]) * 299 + (c1[1] - c2[1]) * 587 + (c1[2] - c2[2]) * 114
-        ) *
-        (Math.abs(c1[0] - c2[0]) +
-          Math.abs(c1[1] - c2[1]) +
-          Math.abs(c1[2] - c2[2]))
+        Math.abs((c1[0] - c2[0]) * 299 + (c1[1] - c2[1]) * 587 + (c1[2] - c2[2]) * 114) *
+        (Math.abs(c1[0] - c2[0]) + Math.abs(c1[1] - c2[1]) + Math.abs(c1[2] - c2[2]))
       );
     }
 
@@ -1980,12 +1992,7 @@
     const rr = (hueCx - x) * (hueCx - x) + (hueCy - y) * (hueCy - y);
     if (hueMinR * hueMinR < rr && rr < hueMaxR * hueMaxR) {
       hueMode = true;
-    } else if (
-      svX0 <= x &&
-      x <= svX0 + svSize &&
-      svY0 <= y &&
-      y <= svY0 + svSize
-    ) {
+    } else if (svX0 <= x && x <= svX0 + svSize && svY0 <= y && y <= svY0 + svSize) {
       svMode = true;
     }
     onColorSelecting(e);
@@ -2022,12 +2029,7 @@
       colorFillProperPieceIndex = calcIndexColorText(rgbProper);
       colorFillNormalPieceIndex = calcIndexColorText(rgb);
 
-      ctxColor.clearRect(
-        0,
-        0,
-        elems.canvasForColor.width,
-        elems.canvasForColor.height
-      );
+      ctxColor.clearRect(0, 0, elems.canvasForColor.width, elems.canvasForColor.height);
       drawHSV();
       updateColors();
     }
@@ -2064,14 +2066,8 @@
 
         ctxColor.beginPath();
         ctxColor.moveTo(hueCx, hueCy);
-        ctxColor.lineTo(
-          hueCx + 2 * hueR * Math.sin(currRad),
-          hueCy - 2 * hueR * Math.cos(currRad)
-        );
-        ctxColor.lineTo(
-          hueCx + 2 * hueR * Math.sin(nextRad),
-          hueCy - 2 * hueR * Math.cos(nextRad)
-        );
+        ctxColor.lineTo(hueCx + 2 * hueR * Math.sin(currRad), hueCy - 2 * hueR * Math.cos(currRad));
+        ctxColor.lineTo(hueCx + 2 * hueR * Math.sin(nextRad), hueCy - 2 * hueR * Math.cos(nextRad));
         ctxColor.lineTo(hueCx, hueCy);
         ctxColor.fill();
         ctxColor.stroke();
@@ -2109,10 +2105,7 @@
       ctxColor.fillStyle = valGrad;
       ctxColor.fillRect(svX0, svY0, svSize, svSize);
 
-      drawSelectedCircle(
-        svX0 + (satValue / 255) * svSize,
-        svY0 + svSize - (valValue / 255) * svSize
-      );
+      drawSelectedCircle(svX0 + (satValue / 255) * svSize, svY0 + svSize - (valValue / 255) * svSize);
       ctxColor.restore();
     }
 
@@ -2120,10 +2113,7 @@
     drawSVRect();
     drawHSVStroke();
     const r = (hueMinR + hueMaxR) / 2;
-    drawSelectedCircle(
-      hueCx + r * Math.cos(hueRad),
-      hueCy + r * Math.sin(hueRad)
-    );
+    drawSelectedCircle(hueCx + r * Math.cos(hueRad), hueCy + r * Math.sin(hueRad));
   }
 
   function drawColorSelector() {
@@ -2137,20 +2127,12 @@
     elems.canvasForColor.addEventListener('pointermove', onColorSelecting);
     elems.canvasForColor.addEventListener('pointerup', onColorSelectEnd);
     elems.canvasForColor.addEventListener('pointercancel', onColorSelectEnd);
-    elems.canvasForColor.addEventListener(
-      'lostpointercapture',
-      onColorSelectEnd
-    );
+    elems.canvasForColor.addEventListener('lostpointercapture', onColorSelectEnd);
     drawHSV();
   }
 
   function onButtonClickDefaultColor() {
-    ctxColor.clearRect(
-      0,
-      0,
-      elems.canvasForColor.width,
-      elems.canvasForColor.height
-    );
+    ctxColor.clearRect(0, 0, elems.canvasForColor.width, elems.canvasForColor.height);
     colorFillProperPiece = colorFillProperPieceDefault;
     colorFillNormalPiece = colorFillNormalPieceDefault;
     colorStrokeLozenge = colorStrokeLozengeDefault;
