@@ -127,7 +127,7 @@
                   </g>
                 </svg>
               </button>
-              <input type="range" class="history-seek" id="historySeek" min="0" max="0" value="0" aria-label="再生位置"
+              <input type="range" class="range-slider" id="historySeek" min="0" max="0" value="0" aria-label="再生位置"
                 title="再生位置" disabled>
               <button type="button" class="playback-button" id="buttonHistoryEnd" aria-label="最後に進める" title="最後に進める"
                 disabled>
@@ -335,7 +335,11 @@
             <input type="button" class="option" value="1手動かす" id="buttonRandom">
             <input type="button" class="option" value="動かし続ける" id="buttonRandomInterval">
             <input type="button" class="option" value="停止" id="buttonRandomIntervalStop" style="visibility: hidden">
-            <p>←遅い <input type="range" id="rangeRandom" min="50" max="500"> 速い→</p>
+            <div class="random-speed">
+              低速
+              <input type="range" class="range-slider" id="rangeRandom" min="50" max="500" aria-label="ランダム動作の速度">
+              高速
+            </div>
           </div>
         </div>
 

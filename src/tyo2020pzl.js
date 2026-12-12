@@ -1606,6 +1606,13 @@
   function randomIntervalMs() {
     return 550 - Number(elems.rangeRandom.value);
   }
+  function updateRandomSpeed() {
+    const range = elems.rangeRandom;
+    const min = Number(range.min);
+    const progress = (range.valueAsNumber - min) / (Number(range.max) - min);
+    range.style.setProperty('--seek-progress', progress);
+    range.setAttribute('aria-valuetext', `1手あたり${randomIntervalMs()}ミリ秒`);
+  }
   function setTimerRandom() {
     timerRandom = setInterval(moveRandom, randomIntervalMs());
   }
@@ -1625,6 +1632,7 @@
   }
   function oninputRange(event) {
     event.preventDefault();
+    updateRandomSpeed();
     if (bRandomInterval) {
       clearInterval(timerRandom);
       setTimerRandom();
@@ -2135,6 +2143,7 @@
 
   function setSectionExpanded(id, expanded) {
     if (id === 'savedata' && !expanded) setHistoryPlaying(false);
+    if (id === 'random' && expanded) updateRandomSpeed();
     document.getElementById(id).style.display = expanded ? 'block' : 'none';
     const title = document.getElementById(`${id}Title`);
     title.parentElement.setAttribute('aria-expanded', String(expanded));

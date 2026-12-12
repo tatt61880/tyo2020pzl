@@ -125,6 +125,10 @@ input[type="button"].savedata {
 }
 
 .history-playback {
+  --seek-color: green;
+  --seek-track-color: #cbd9cf;
+  --seek-shadow: #205d30;
+
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto;
   gap: 6px;
@@ -150,9 +154,24 @@ input[type="button"].savedata {
   display: inline;
 }
 
-.history-seek {
-  --seek-color: green;
-  --seek-track-color: #cbd9cf;
+.random-speed {
+  --seek-color: #246aab;
+  --seek-track-color: #c6d9eb;
+  --seek-shadow: #315779;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  max-width: 300px;
+  padding: 0 15px;
+  margin: 0 auto 6px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #245a8d;
+}
+
+.range-slider {
   --seek-position: calc(10px + (100% - 20px) * var(--seek-progress, 0));
   --seek-background: linear-gradient(to right, var(--seek-color) var(--seek-position), var(--seek-track-color) var(--seek-position));
 
@@ -168,17 +187,17 @@ input[type="button"].savedata {
   border: none;
 }
 
-.history-seek::-webkit-slider-runnable-track {
+.range-slider::-webkit-slider-runnable-track {
   height: 6px;
   background: var(--seek-background);
   border-radius: 3px;
 }
 
-.history-seek:enabled {
-  filter: drop-shadow(0 1px 1px #205d30);
+.range-slider:enabled {
+  filter: drop-shadow(0 1px 1px var(--seek-shadow));
 }
 
-.history-seek::-webkit-slider-thumb {
+.range-slider::-webkit-slider-thumb {
   width: 20px;
   height: 20px;
   margin-top: -7px;
@@ -188,13 +207,13 @@ input[type="button"].savedata {
   border-radius: 50%;
 }
 
-.history-seek::-moz-range-track {
+.range-slider::-moz-range-track {
   height: 6px;
   background: var(--seek-background);
   border-radius: 3px;
 }
 
-.history-seek::-moz-range-thumb {
+.range-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
   background: var(--seek-color);
@@ -202,13 +221,13 @@ input[type="button"].savedata {
   border-radius: 50%;
 }
 
-.history-seek::-moz-range-progress {
+.range-slider::-moz-range-progress {
   background: transparent;
   border: none;
 }
 
 @media (forced-colors: active) {
-  .history-seek {
+  .range-slider {
     --seek-color: ButtonText;
     --seek-track-color: GrayText;
 
@@ -218,7 +237,7 @@ input[type="button"].savedata {
 
 .history-button:disabled,
 .playback-button:disabled,
-.history-seek:disabled {
+.range-slider:disabled {
   cursor: default;
   opacity: 0.45;
 }
