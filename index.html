@@ -329,45 +329,48 @@
             <span id="levelSelectTitle">レベル</span>
           </button>
           <div id="levelSelect" style="display: none; clear: both; padding-bottom: 5px">
-            <p>現在はレベル<output id="currentLevel">12</output>です。各レベルは別タブで開きます。</p>
-            <form action="./index.html" method="get" target="_blank" rel="noopener">
-              <button type="submit" class="level-open" name="level" value="6">レベル6（イージーモード）</button>
+            <p>現在はレベル<output id="currentLevel">12</output>です。</p>
+            <form class="level-row" action="./index.html" method="get" target="_blank" rel="noopener">
+              <div class="level-label">レベル6（イージーモード）</div>
+              <table class="level-preview">
+                <tr>
+                  <th scope="col">初期状態</th>
+                  <th scope="col">完成状態</th>
+                </tr>
+                <tr>
+                  <td><img src="./images/para6.png" alt="イージーモードの初期状態"></td>
+                  <td><img src="./images/olym6.png" alt="イージーモードの完成状態"></td>
+                </tr>
+              </table>
+              <button type="submit" class="level-open" name="level" value="6" aria-label="レベル6を別タブで開く">
+                別タブで開く
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path id="open-tab" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" d="M14 3h7v7M21 3 10 14M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5" />
+                </svg>
+              </button>
             </form>
-            <table
-              style="margin-left: auto; margin-right: auto; border: 1px solid #ddf; border-collapse: collapse; background-color: white;">
-              <tr>
-                <th class="level">初期状態</th>
-                <th class="level">完成状態</th>
-              </tr>
-              <tr>
-                <td style="text-align: center;">
-                  <img class="vertical-middle" src="./images/para6.png" alt="（イージーモードの初期状態の画像）">
-                </td>
-                <td style="text-align: center;">
-                  <img class="vertical-middle" src="./images/olym6.png" alt="（イージーモードの完成状態の画像）">
-                </td>
-              </tr>
-            </table>
-            <form action="./index.html" method="get" target="_blank" rel="noopener">
-              <button type="submit" class="level-open" name="level" value="12">レベル12（ノーマルモード）</button>
+            <form class="level-row" action="./index.html" method="get" target="_blank" rel="noopener">
+              <div class="level-label">レベル12（ノーマルモード）</div>
+              <table class="level-preview">
+                <tr>
+                  <th scope="col">初期状態</th>
+                  <th scope="col">完成状態</th>
+                </tr>
+                <tr>
+                  <td><img src="./images/para.svg?2026.12.05" alt="ノーマルモードの初期状態"></td>
+                  <td><img src="./images/olym.svg?2026.12.05" alt="ノーマルモードの完成状態"></td>
+                </tr>
+              </table>
+              <button type="submit" class="level-open" name="level" value="12" aria-label="レベル12を別タブで開く">
+                別タブで開く
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#open-tab" />
+                </svg>
+              </button>
             </form>
-            <table
-              style="margin-left: auto; margin-right: auto; border: 1px solid #ddf; border-collapse: collapse; background-color: white;">
-              <tr>
-                <th class="level">初期状態</th>
-                <th class="level">完成状態</th>
-              </tr>
-              <tr>
-                <td style="text-align: center;">
-                  <img class="vertical-middle" src="./images/para.svg?2026.12.05" alt="（ノーマルモードの初期状態の画像）">
-                </td>
-                <td style="text-align: center;">
-                  <img class="vertical-middle" src="./images/olym.svg?2026.12.05" alt="（ノーマルモードの完成状態の画像）">
-                </td>
-              </tr>
-            </table>
-            <form class="level-picker" action="./index.html" method="get" target="_blank" rel="noopener">
-              <label for="selectLevel">レベルを選択</label>
+            <form class="level-row level-picker" action="./index.html" method="get" target="_blank" rel="noopener">
+              <label class="level-label" for="selectLevel">レベルを選択</label>
               <div class="level-choice">
                 <svg class="level-symbol" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"
                   aria-hidden="true">
@@ -389,11 +392,10 @@
                   <option value="30">レベル30</option>
                 </select>
               </div>
-              <button type="submit" class="level-open">
+              <button type="submit" class="level-open" aria-label="選択したレベルを別タブで開く">
                 別タブで開く
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 3h7v7M21 3 10 14M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5" />
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#open-tab" />
                 </svg>
               </button>
               <p>完成状態があるのはレベル6と12だけです。</p>

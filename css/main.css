@@ -279,15 +279,6 @@ hr.option {
   border-top: 1px solid #c9dced;
 }
 
-button.level-open {
-  margin: 5px 10px;
-  background-color: #dbe7f5;
-}
-
-th.level {
-  background-color: #dbe7f5;
-}
-
 input[type="radio"],
 input[type="checkbox"] {
   flex: none;
@@ -358,27 +349,62 @@ textarea {
   border-radius: 6px;
 }
 
-.level-picker {
+.level-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) max(128px, 37%);
   gap: 10px;
   align-items: center;
   margin: 14px 10px 6px;
   color: #245a8d;
 }
 
-.level-picker label {
+.level-label {
+  display: flex;
   grid-column: 1 / -1;
+  gap: 7px;
+  align-items: center;
   max-width: none;
   margin: 0;
   font-weight: bold;
 }
 
-.level-picker label::before,
-.level-picker label::after {
+.level-label::before,
+.level-label::after {
   flex: 1;
   content: "";
   border-top: 1px solid #b7cee4;
+}
+
+.level-preview {
+  width: 100%;
+  margin: 0;
+  overflow: clip;
+  table-layout: fixed;
+  border-spacing: 0;
+  background-color: white;
+  border: 1px solid #b7cee4;
+  border-radius: 10px;
+}
+
+.level-preview th {
+  padding: 3px 0;
+  background-color: #e0edfa;
+}
+
+.level-preview td {
+  padding: 2px;
+}
+
+.level-preview th + th,
+.level-preview td + td {
+  border-left: 1px solid #c9dced;
+}
+
+.level-preview img {
+  display: block;
+  width: 100%;
+  max-width: 100px;
+  margin: auto;
 }
 
 .level-choice {
@@ -422,7 +448,7 @@ textarea {
   border-radius: 12px;
 }
 
-.level-picker .level-open {
+.level-row .level-open {
   display: flex;
   gap: 6px;
   align-items: center;
