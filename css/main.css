@@ -75,16 +75,6 @@ body {
   background-color: white;
 }
 
-div.savedata {
-  background-color: #f0f7ff;
-}
-
-button.savedata-category {
-  font-weight: bold;
-  color: #245a8d;
-  background-color: #dbeafe;
-}
-
 input[type="button"].savedata {
   display: block;
   height: 48px;
@@ -265,21 +255,6 @@ input[type="file"]:enabled:is(:active, .is-held)::file-selector-button,
   }
 }
 
-div.option {
-  background-color: #f3f8fd;
-}
-
-div.savedata-sub,
-div.option-sub {
-  border: 5px solid #d8e8f7;
-}
-
-button.option-category {
-  font-weight: bold;
-  color: #245a8d;
-  background-color: #d8e8f7;
-}
-
 input[type="button"].option,
 button.level-open {
   height: 48px;
@@ -299,18 +274,9 @@ button.level-open {
 }
 
 hr.option {
+  margin: 8px 10px;
   border: none;
-  border-top: dashed 5px #d8e8f7;
-}
-
-div.level {
-  background-color: #f0f5fc;
-}
-
-button.level-category {
-  font-weight: bold;
-  color: #245a8d;
-  background-color: #dbe7f5;
+  border-top: 1px solid #c9dced;
 }
 
 button.level-open {
@@ -342,11 +308,6 @@ select {
   cursor: pointer;
 }
 
-div.round {
-  margin: 3px 5px;
-  border-radius: 10px;
-}
-
 .move-count span {
   margin: 0;
 }
@@ -356,16 +317,16 @@ div.round {
   vertical-align: -1px;
 }
 
-li > .move-point:first-child {
-  margin-inline-start: 0;
-}
-
 .count-detail {
   white-space: nowrap;
 }
 
 .count-detail .move-point {
   margin-inline: 0 0.2em;
+}
+
+li > .move-point:first-child {
+  margin-inline-start: 0;
 }
 
 img.vertical-middle {
@@ -479,39 +440,113 @@ textarea {
   text-align: center;
 }
 
+.panel {
+  margin: 8px;
+  background-color: #f2f7fd;
+  border: 1px solid #b7cee4;
+  border-radius: 12px;
+}
+
+.sub-panel {
+  margin: 8px;
+  background-color: white;
+  border: 1px solid #ccdeee;
+  border-radius: 9px;
+}
+
 button.round {
-  display: block;
-  width: calc(100% - 10px);
-  min-height: 36px;
-  padding: 0 5px 0 10px;
-  margin: 3px 5px;
+  --header-bg: white;
+
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 5px 12px;
+  font-weight: bold;
+  color: #245a8d;
   text-align: left;
+  touch-action: manipulation;
   cursor: pointer;
+  background-color: var(--header-bg);
   border: none;
+  border-radius: 8px;
 }
 
 button.round span {
-  margin: 0;
+  margin: 0 auto 0 0;
 }
 
-button[aria-expanded] > span::before {
-  display: inline-block;
-  height: 14px;
+.panel > button.round {
+  --header-bg: #e9f3ff;
+  --tile: rgb(0 64 128 / 8%);
+
+  min-height: 48px;
+  padding-inline: 13px 15px;
+  font-size: 16px;
+  color: #164c81;
+
+  /* 見出しの右側に市松模様を入れ、三角形の手前でぼかす。 */
+  background-image:
+    linear-gradient(to left, var(--header-bg) 36px, transparent 60px, var(--header-bg) 132px),
+    conic-gradient(var(--tile) 25%, transparent 0 50%, var(--tile) 0 75%, transparent 0);
+  background-position: right center;
+  background-size: 100% 100%, 24px 24px;
+  border-radius: 11px;
+}
+
+.panel-icon {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  button.round:hover {
+    --header-bg: #dbeafe;
+  }
+}
+
+button.round[aria-expanded="true"] {
+  --header-bg: #e0edfa;
+
+  color: #163b60;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.panel > button.round[aria-expanded="true"] {
+  --header-bg: #004080;
+  --tile: rgb(255 255 255 / 10%);
+
+  color: white;
+}
+
+button.round::after {
+  flex: none;
+  height: 11px;
   aspect-ratio: cos(30deg);
-  margin-right: 6px;
-  vertical-align: -1px;
   forced-color-adjust: preserve-parent-color;
   content: "";
   background-color: currentcolor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-button[aria-expanded="true"] > span::before {
+.panel > button.round::after {
+  height: 14px;
+}
+
+button.round[aria-expanded="true"]::after {
   transform: rotate(90deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  button[aria-expanded] > span::before {
+  button.round::after {
     transition: transform 150ms ease;
   }
 }
@@ -575,12 +610,6 @@ button[aria-expanded="true"] > span::before {
   resize: vertical;
 }
 
-button.pattern-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .current-shape {
   display: flex;
   gap: 5px;
@@ -589,8 +618,12 @@ button.pattern-toggle {
   padding: 1px 9px;
   font-size: 13px;
   color: #163b60;
-  background-color: white;
+  background-color: #e9f3ff;
   border-radius: 12px;
+}
+
+[aria-expanded="true"] > .current-shape {
+  background-color: white;
 }
 
 .current-shape .shape-sample,

@@ -56,14 +56,18 @@
 
       <div id="right">
         <!-- セーブデータ -->
-        <div class="round savedata" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedata')" class="round savedata-category"
+        <div class="panel savedata">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedata')" class="round"
             aria-controls="savedata" aria-expanded="false">
+            <svg class="panel-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+              <path d="M7 3v6h9V3M7 21v-7h10v7" />
+            </svg>
             <span id="savedataTitle">セーブデータ</span>
           </button>
           <div id="savedata" style="display: none; clear: both;">
-            <div class="round savedata-sub">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr')" class="round savedata-category"
+            <div class="sub-panel">
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedataStr')" class="round"
                 aria-controls="savedataStr" aria-expanded="false">
                 <span id="savedataStrTitle">テキストエリア</span>
               </button>
@@ -137,9 +141,9 @@
                 </svg>
               </button>
             </div>
-            <div class="round savedata-sub">
+            <div class="sub-panel">
               <button type="button" onclick="tyo2020pzl.onClickOpenClose('usageForSavedata')"
-                class="round savedata-category" aria-controls="usageForSavedata" aria-expanded="false">
+                class="round" aria-controls="usageForSavedata" aria-expanded="false">
                 <span id="usageForSavedataTitle">セーブデータの使い方</span>
               </button>
               <div id="usageForSavedata" style="display: none; clear: both;">
@@ -155,15 +159,21 @@
         </div>
 
         <!-- オプション -->
-        <div class="round option" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('option')" class="round option-category"
+        <div class="panel option">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('option')" class="round"
             aria-controls="option" aria-expanded="false">
+            <svg class="panel-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 5h3m4 0h11M3 12h11m4 0h3M3 19h5m4 0h9" />
+              <circle cx="8" cy="5" r="2" />
+              <circle cx="16" cy="12" r="2" />
+              <circle cx="10" cy="19" r="2" />
+            </svg>
             <span id="optionTitle">オプション</span>
           </button>
           <div id="option" style="display: none; clear: both;">
-            <div class="round option-sub">
+            <div class="sub-panel">
               <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('HueCircle')"
-                class="round option-category" aria-controls="HueCircle" aria-expanded="false">
+                class="round" aria-controls="HueCircle" aria-expanded="false">
                 <span id="HueCircleTitle">色</span>
               </button>
               <div id="HueCircle" style="display: none; clear: both;">
@@ -176,8 +186,8 @@
               </div>
             </div>
 
-            <div class="round option-sub">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('pattern')" class="round option-category pattern-toggle"
+            <div class="sub-panel">
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('pattern')" class="round"
                 aria-controls="pattern" aria-expanded="false">
                 <span id="patternTitle">模様</span>
                 <small id="currentShape" class="current-shape"></small>
@@ -226,8 +236,8 @@
               </div>
             </div>
 
-            <div class="round option-sub">
-              <button type="button" onclick="tyo2020pzl.onClickOpenClose('otherOptions')" class="round option-category"
+            <div class="sub-panel">
+              <button type="button" onclick="tyo2020pzl.onClickOpenClose('otherOptions')" class="round"
                 aria-controls="otherOptions" aria-expanded="false">
                 <span id="otherOptionsTitle">その他</span>
               </button>
@@ -284,9 +294,13 @@
         </div>
 
         <!-- ランダム動作 -->
-        <div class="round option" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('random')" class="round option-category"
+        <div class="panel option">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('random')" class="round"
             aria-controls="random" aria-expanded="false">
+            <svg class="panel-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3" />
+              <path d="M3 18h2c2 0 3.5-1.5 5-3.5m4-5C15.5 7.5 17 6 19 6h2m-3-3 3 3-3 3" />
+            </svg>
             <span id="randomTitle">ランダム動作</span>
           </button>
           <div id="random" style="display: none; clear: both; text-align: center;">
@@ -302,9 +316,16 @@
         </div>
 
         <!-- レベル -->
-        <div class="round level" style="margin-bottom: 5px; padding: 1px 0px;">
-          <button type="button" onclick="tyo2020pzl.onClickOpenClose('levelSelect')" class="round level-category"
+        <div class="panel level">
+          <button type="button" onclick="tyo2020pzl.onClickOpenClose('levelSelect')" class="round"
             aria-controls="levelSelect" aria-expanded="false">
+            <svg class="panel-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <g id="level-layers" fill="currentColor" stroke="none">
+                <path d="M12 1 23 7 12 13 1 7Z" />
+                <path d="m1 12 2.5-1.4 8.5 4.6 8.5-4.6L23 12l-11 6Z" opacity=".75" />
+                <path d="m1 17 2.5-1.4 8.5 4.6 8.5-4.6L23 17l-11 6Z" opacity=".5" />
+              </g>
+            </svg>
             <span id="levelSelectTitle">レベル</span>
           </button>
           <div id="levelSelect" style="display: none; clear: both; padding-bottom: 5px">
@@ -350,9 +371,7 @@
               <div class="level-choice">
                 <svg class="level-symbol" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"
                   aria-hidden="true">
-                  <path d="M12 1 23 7 12 13 1 7Z" />
-                  <path d="m1 12 2.5-1.4 8.5 4.6 8.5-4.6L23 12l-11 6Z" opacity=".75" />
-                  <path d="m1 17 2.5-1.4 8.5 4.6 8.5-4.6L23 17l-11 6Z" opacity=".5" />
+                  <use href="#level-layers" />
                 </svg>
                 <select id="selectLevel" name="level">
                   <option value="6">レベル6</option>
