@@ -270,22 +270,6 @@
         }
       }
 
-      if (num === 6 || num === 12) {
-        document.getElementById('upper-title').style.display = 'block';
-        document.getElementById('lower-title').style.display = 'none';
-      } else {
-        document.getElementById('upper-title').style.display = 'none';
-        document.getElementById('lower-title').style.display = 'block';
-        options.target = '';
-        for (const elem of document.getElementsByName('options-target')) {
-          elem.checked = false;
-        }
-        document.getElementById('target-location').style.display = 'none';
-        document.getElementById('colored-proper-pieces').style.display = 'none';
-        document.getElementById('options-colored-proper-pieces').checked = false;
-        options.coloredProperPieces = false;
-      }
-      // console.log("level = " + num);
       numPrev = num;
       numChanged();
 
@@ -329,7 +313,8 @@
   function initScale() {
     centerX = boardMain.viewBox.baseVal.width / 2;
     centerY = boardMain.viewBox.baseVal.height / 2;
-    scale = (centerX * 3) / 2 / num;
+    // レベル4の正方形は上下左右の頂点が切れないように縮小する。
+    scale = num === 4 ? centerX / 3 : (centerX * 3) / 2 / num;
     pointSize = (10 * scale) / 25;
     if (pointSize > 15) pointSize = 15;
     if (pointSize < 4) pointSize = 4;
@@ -443,7 +428,95 @@
     calcClickPoints();
   }
 
-  function setTargetState() {
+  // 方向ごとに平行な辺をつないだ帯が2本ある。片方を内側、もう片方を外側とする。
+  // 内側同士の交点は白い菱形。外側の帯をたどれば、藍色の菱形をすべて配置できる。
+  function setRingTargetState() {
+    // 「いろんな模様」の公開手順から取り出した帯の交差順。先頭の符号は外側の帯の位置。
+    // A, B, ... は外側、a, b, ... は内側で、同じ文字の大小は平行な2本を表す。
+    const published = {
+      8: ['-DdcbCB', '+cDdCaA', '+DdBaAb', '-CBcbaA'],
+      20: [
+        '-jIHihgDEfedGFcJbCB',
+        '+cDEdCefHIghGFijaJA',
+        '+DEdBefHIghijaGFJAb',
+        '-CBcHIbajihgAJEfGFe',
+        '-dCBcHIbajihgAJDfGF',
+        '+gHIhGBijaCbcAJdeDE',
+        '+HIhFBijaCbcAJdeDEf',
+        '-GFgBCfedcEDbaIjAJi',
+        '-hGFgBCfedcEDbaHjAJ',
+        '+aBCbAcFGdefEDghiHI',
+      ],
+    }[num];
+
+    // 穴の中心のずれは、各方向の単位ベクトルに符号を付けた和の -1/2 倍。
+    // 2のべき乗では最も中心に近い位置を採用する。4だけは初期位置の反対側にする。
+    const closest = { 4: '--', 16: '-++--++-', 32: '+--+-++--++-+--+', 64: '++---+-+-+--++-++-++--+-+-+---++' }[num];
+    const count = num / 2;
+    // count = block × 奇数。block 本おきに符号を交互にすると正奇数角形の辺の和が0になる。
+    const block = count & -count;
+    const bands = Array.from({ length: count }, (_, i) => {
+      const sign = published?.[i][0] ?? closest?.[i];
+      const positive = sign ? sign === '+' : Math.floor(i / block) % 2 === 0;
+      return { side: positive ? 1 : -1, x: scale * cos[2 * i + 1], y: scale * sin[2 * i + 1] };
+    });
+
+    function crossings(i) {
+      if (published) {
+        return Array.from(published[i].slice(1), (letter) => ({
+          j: letter.toUpperCase().charCodeAt(0) - 65,
+          outer: letter === letter.toUpperCase(),
+        }));
+      }
+
+      // 各帯を、その辺方向を法線とする直線で表す。外側は単位円、内側は小円に接する。
+      // 内側同士の交点がすべて単位円の内側に入るように半径を選び、穴を正多角形に保つ。
+      const radius = sin[1] / 2;
+      const order = [];
+      for (let j = 0; j < count; j++) {
+        if (j === i) continue;
+        const angle = (2 * (j - i) + 2 * num) % (2 * num);
+        const offset = bands[i].side * cos[angle];
+        for (const outer of [false, true]) {
+          const distance = bands[j].side * (outer ? 1 : radius);
+          order.push({ j, outer, position: (distance - offset) / sin[angle] });
+        }
+      }
+      return order.sort((a, b) => a.position - b.position);
+    }
+
+    let idx = 0;
+    for (const [i, band] of bands.entries()) {
+      // 盤面の右半周にある帯の入口（辺の中点）から、反対側までたどる。
+      let x = centerX + band.side * band.x;
+      let y = centerY + band.side * band.y;
+      for (const [j, other] of bands.entries()) {
+        x += 2 * Math.sign(i - j) * other.x;
+        y += 2 * Math.sign(i - j) * other.y;
+      }
+      for (const { j, outer } of crossings(i)) {
+        const dx = Math.sign(j - i) * bands[j].x;
+        const dy = Math.sign(j - i) * bands[j].y;
+        // 外側同士の交点は2度通るため、先に通ったときだけ記録する。
+        if (!outer || i < j) {
+          const gap = Math.abs(i - j);
+          targetRectTypes[idx] = Math.min(gap, count - gap) - 1;
+          targetRots[idx] = i + j + 1 + (2 * gap > count ? count : 0);
+          targetCxs[idx] = x + dx;
+          targetCys[idx] = y + dy;
+          targetUnusedFlags[idx] = false;
+          idx++;
+        }
+        x += 2 * dx;
+        y += 2 * dy;
+      }
+    }
+    // 穴の内側の白い菱形は完成判定に使わない。
+    targetUnusedFlags.length = pieceNum;
+    targetUnusedFlags.fill(true, idx);
+  }
+
+  function setOlympicTargetState() {
     const rot1X = [];
     const rot1Y = [];
     const rot2X = [];
@@ -712,7 +785,8 @@
     }
 
     initializeState();
-    setTargetState();
+    if (num % 6 === 0) setOlympicTargetState();
+    else setRingTargetState();
     initProperFlags();
   }
 
@@ -1264,7 +1338,8 @@
     line.querySelector('.count-detail').hidden = false;
   }
 
-  const eps = 0.001;
+  // 高レベルでは異なる配置の座標差が0.001未満になることがある。
+  const eps = 1e-6;
   function nearlyEqual(a, b) {
     return Math.abs(a - b) < eps;
   }
@@ -1369,7 +1444,7 @@
       targetRectTypes[targetId] === rectTypes[pieceId] &&
       nearlyEqual(targetCxs[targetId], cxs[pieceId]) &&
       nearlyEqual(targetCys[targetId], cys[pieceId]) &&
-      nearlyEqualForRot(targetRots[targetId], rots[pieceId], (rectTypes[targetId] + 1) * 4 === num ? 4 : 2)
+      nearlyEqualForRot(targetRots[targetId], rots[pieceId], (targetRectTypes[targetId] + 1) * 4 === num ? 4 : 2)
     );
   }
 
@@ -1395,7 +1470,6 @@
     }
   }
   function isFinished() {
-    if (num !== 6 && num !== 12) return false;
     for (let targetId = 0; targetId < pieceNum; targetId++) {
       if (targetUnusedFlags[targetId]) continue;
       if (properFlagsTarget[targetId] === -1) return false;
