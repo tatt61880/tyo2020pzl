@@ -268,8 +268,12 @@ button.level-open {
   border-radius: 12px;
 }
 
-:where(#random) input[type='button'] {
-  min-width: 8em;
+:where(#random) input[type='button'].option {
+  min-width: 7em;
+  padding-inline: 5px;
+  font-size: 16px;
+  border-width: 2px;
+  border-radius: 10px;
 }
 
 /* stylelint-disable-next-line selector-id-pattern -- 既存の「1手動かす」ボタンの ID */
