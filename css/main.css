@@ -36,6 +36,10 @@ h6 {
 }
 
 h1 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
   font-size: 1.3em;
   font-weight: bold;
   color: #163b60;
@@ -45,6 +49,12 @@ h1 {
 h1 span {
   display: inline-block;
   margin: 0;
+}
+
+#title-level {
+  font-size: 1rem;
+  color: #456581;
+  white-space: nowrap;
 }
 
 h2 {

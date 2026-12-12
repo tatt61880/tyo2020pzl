@@ -266,6 +266,11 @@
       dataLoad = params.get('s') || '';
       if (params.has('s')) setSectionExpanded('savedata', true);
 
+      if (level !== 12) {
+        const titleLevel = document.getElementById('title-level');
+        titleLevel.textContent = `Lv. ${level}`;
+        titleLevel.hidden = false;
+      }
       document.getElementById('current-level').value = String(level);
       const selectLevel = document.getElementById('select-level');
       for (let i = 4; i <= MAX_SELECTABLE_LEVEL; i++) {
