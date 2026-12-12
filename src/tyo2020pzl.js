@@ -1040,10 +1040,12 @@
       );
     }
     if (options.showIndex) {
+      // レベル12のサイズ14を基準に、ピースと同じ比率で拡大・縮小する。
       label = svg('text', {
-        x: -4,
-        y: 4,
-        'font-size': 10,
+        y: '0.35em',
+        'text-anchor': 'middle',
+        'font-size': (14 * 12) / num,
+        'font-weight': 'bold',
         'font-family': 'sans-serif',
         fill: unusedFlags[id] ? colorFillUnusedPieceIndex : 'var(--index-color)',
       });
