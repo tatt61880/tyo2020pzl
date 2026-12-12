@@ -3,6 +3,8 @@
   "rules": {
     "element-case": "error",
     "attr-case": "error",
+    "id-pattern": "error",
+    "class-pattern": "error",
     "attr-quotes": ["error", { "style": "double" }]
   }
 }
