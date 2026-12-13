@@ -358,6 +358,29 @@ button.savedata {
   margin: 0;
 }
 
+#band-direction {
+  min-height: 34px;
+  font-size: 16px;
+}
+
+.proof-bands {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.proof-bands .band-0 {
+  stroke: #0057aa;
+  stroke-width: 5.6;
+}
+
+.proof-bands .band-1 {
+  stroke: #b94312;
+  stroke-width: 5.6;
+}
+
 .hint-ring {
   fill: none;
   stroke: #ffbf00;

@@ -61,6 +61,7 @@
 
   const elems = {
     currentStatus: {},
+    bandDirection: { change: updateBands },
     buttonHint: { click: toggleHint },
     hintText: {},
     finish: {},
@@ -276,6 +277,7 @@
     }
 
     document.getElementById('hint').hidden = level !== 6;
+    document.getElementById('band-controls').hidden = level !== 12;
     boardMain = document.getElementById('board-main');
     boardTarget = document.getElementById('board-target');
     boardMain.addEventListener('click', onClick);
@@ -306,6 +308,7 @@
           if (file) loadShapeImage(file, true);
           else showCurrentShape();
         }
+        updateBands();
         updateRandomSpeed();
         elems.historySeek.value = historyIndex;
         if (saved && saved.draft !== null && dataLoad.length < maxLength) {
@@ -365,7 +368,7 @@
     if (icon) current.prepend(icon.cloneNode(true));
   }
 
-  function initializePairVartex() {
+  function getPieceVertices() {
     const pieceVertexX = [];
     const pieceVertexY = [];
     for (let idx = 0; idx < pieceNum; idx++) {
@@ -383,6 +386,11 @@
       pieceVertexX[idx] = [cx + xc - ys, cx - xc - ys, cx - xc + ys, cx + xc + ys];
       pieceVertexY[idx] = [cy + xs + yc, cy - xs + yc, cy - xs - yc, cy + xs - yc];
     }
+    return { pieceVertexX, pieceVertexY };
+  }
+
+  function initializePairVertices() {
+    const { pieceVertexX, pieceVertexY } = getPieceVertices();
 
     for (let i = 0; i < pieceNum * 4; i++) {
       pairVertex[i] = -1;
@@ -826,7 +834,7 @@
       if (num % 6 === 0) setOlympicTargetState();
       else setRingTargetState();
     }
-    initializePairVartex();
+    initializePairVertices();
     calcClickPoints();
     initProperFlags();
   }
@@ -1222,9 +1230,38 @@
     lines.setAttribute('d', d);
   }
 
+  // 菱形の辺の中点は、内接する長方形の頂点。左の外周を上から A0、A1、…、F1 とする。
+  function updateBands() {
+    if (level !== 12) return;
+    bands.replaceChildren();
+    const direction = elems.bandDirection.selectedIndex - 1;
+    if (direction < 0) return;
+    const { pieceVertexX, pieceVertexY } = getPieceVertices();
+    const x = (id) => pieceVertexX[Math.floor(id / 4)][id & 3];
+    const y = (id) => pieceVertexY[Math.floor(id / 4)][id & 3];
+    const starts = [];
+    for (let id = 0; id < pairVertex.length; id++) {
+      if (pairVertex[id] === -1 && x(id) < centerX) starts.push(id);
+    }
+    starts.sort((a, b) => y(a) - y(b));
+    for (let i = 0; i < 2; i++) {
+      let id = starts[2 * direction + i];
+      const points = [x(id), y(id)];
+      while (id !== -1) {
+        const piece = Math.floor(id / 4);
+        const opposite = id ^ 2;
+        points.push(cxs[piece], cys[piece], x(opposite), y(opposite));
+        id = pairVertex[opposite];
+      }
+      const attrs = { points: points.join(' ') };
+      bands.append(svg('polyline', attrs), svg('polyline', { ...attrs, class: `band-${i}` }));
+    }
+  }
+
   const pieceViews = [];
   const targetViews = [];
   let targetGroup;
+  let bands;
   let redPoints;
   let greenPoints;
   let lines;
@@ -1274,6 +1311,10 @@
     boardMain.append(pieces);
     if (options.target === 'front') targetGroup = createTarget(boardMain);
 
+    if (level === 12) {
+      bands = svg('g', { class: 'proof-bands' });
+      boardMain.append(bands);
+    }
     if (options.showPoints) {
       redPoints = svg('path', { fill: colorFillPoint3, stroke: colorStrokePoint3 });
       greenPoints = svg('path', { fill: colorFillPoint2, stroke: colorStrokePoint2 });
@@ -1363,6 +1404,7 @@
     for (let i = 0; i < targetViews.length; i++) {
       targetViews[i]?.classList.toggle('proper', options.coloredProperPieces && properFlagsTarget[i] !== -1);
     }
+    updateBands();
     if (options.showPoints) updatePoints();
     if (options.showLines) updateLines();
     if (options.target === 'topLeft') targetGroup.style.display = completedFlag ? 'none' : '';
@@ -1398,23 +1440,7 @@
   function calcClickPoints(clickID = null) {
     clickPoints = [];
 
-    const pieceVertexX = [];
-    const pieceVertexY = [];
-    for (let idx = 0; idx < pieceNum; idx++) {
-      const x = rects[rectTypes[idx]].w / 2;
-      const y = rects[rectTypes[idx]].h / 2;
-      const cx = cxs[idx];
-      const cy = cys[idx];
-      const rot = rots[idx];
-      const c = cos[rot];
-      const s = sin[rot];
-      const xc = x * c;
-      const xs = x * s;
-      const yc = y * c;
-      const ys = y * s;
-      pieceVertexX[idx] = [cx + xc - ys, cx - xc - ys, cx - xc + ys, cx + xc + ys];
-      pieceVertexY[idx] = [cy + xs + yc, cy - xs + yc, cy - xs - yc, cy + xs - yc];
-    }
+    const { pieceVertexX, pieceVertexY } = getPieceVertices();
     pointNum = 0;
     for (let p11 = 0; p11 < pieceNum * 4; p11++) {
       const piece1id = Math.floor(p11 / 4);
