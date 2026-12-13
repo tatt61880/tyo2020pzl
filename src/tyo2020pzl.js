@@ -36,6 +36,7 @@
   let dataCurrent = '';
   let history = [];
   let historyIndex = 0;
+  let pendingHistory = null;
   let playbackTimer = null;
   let firstCompletion = null;
 
@@ -68,6 +69,7 @@
     buttonTweet: {},
     buttonTweet2: {},
     buttonLoad: { click: onButtonClickSavedataLoad },
+    buttonRestoreHistory: { click: restorePendingHistory },
     buttonCopyText: {},
     buttonCopyUrl: {},
     buttonUndo: {},
@@ -84,7 +86,13 @@
         if (playbackTimer !== null) startPlaybackTimer();
       },
     },
-    textareaSavedata: { focus: stopAutoMoves, input: updateCopyButton },
+    textareaSavedata: {
+      focus: stopAutoMoves,
+      input: () => {
+        if (pendingHistory) pendingHistory.draft = elems.textareaSavedata.value;
+        updateCopyButton();
+      },
+    },
 
     buttonDefaultColor: { click: onButtonClickDefaultColor },
     buttonResetShape: { click: () => document.getElementById('options-shape-default').click() },
@@ -234,9 +242,14 @@
   // 「戻る」で文書が作り直されても、再生位置より先の手順と未読込の入力を区別して残す。
   function savePageState() {
     stopAutoMoves();
-    const moves = history.map((entry) => entry.token).join('');
-    const draft = elems.textareaSavedata.value;
-    const state = { level, moves, index: historyIndex, draft: draft === dataCurrent ? null : draft };
+    // 復元前にもう一度ページを離れても、空の盤面で元の手順を上書きしない。
+    const text = elems.textareaSavedata.value;
+    const state = pendingHistory ?? {
+      level,
+      moves: history.map((entry) => entry.token).join(''),
+      index: historyIndex,
+      draft: text === dataCurrent ? null : text,
+    };
     try {
       window.history.replaceState({ ...window.history.state, puzzle: state }, '');
     } catch (error) {
@@ -314,7 +327,9 @@
         updateBands();
         updateRandomSpeed();
         elems.historySeek.value = historyIndex;
-        if (saved && saved.draft !== null && dataLoad.length < maxLength) {
+        if (pendingHistory) {
+          elems.textareaSavedata.value = pendingHistory.draft ?? pendingHistory.moves;
+        } else if (saved && saved.draft !== null) {
           elems.textareaSavedata.value = saved.draft;
         }
         updateCopyButton();
@@ -326,9 +341,13 @@
       refreshState();
     } else if (length < maxLength) {
       elems.textareaSavedata.value = dataLoad;
-      if (loadData(dataLoad) && saved && saved.index < history.length) {
-        seekHistory(saved.index);
-      }
+      loadData(dataLoad, saved?.index);
+    } else if (saved) {
+      pendingHistory = { ...saved };
+      setSectionExpanded('savedata', true);
+      elems.buttonRestoreHistory.hidden = false;
+      elems.textareaSavedata.value = saved.draft ?? saved.moves;
+      refreshState({ updateText: false });
     } else {
       window.alert(`読み込もうとしたデータは${length}文字のデータです。
   ${maxLength}文字以上のデータは自動では読み込みません。
@@ -1855,7 +1874,14 @@
       if (hint) clearHint();
       elems.buttonHint.disabled = completedFlag;
     }
-    if (updateText) elems.textareaSavedata.value = dataCurrent;
+    if (updateText) {
+      // 盤面を動かすか読み込みに成功したときだけ、復元待ちの手順を置き換える。
+      if (pendingHistory) {
+        pendingHistory = null;
+        elems.buttonRestoreHistory.hidden = true;
+      }
+      elems.textareaSavedata.value = dataCurrent;
+    }
     updateCopyButton();
     elems.buttonUndo.disabled = historyIndex === 0;
     elems.buttonRedo.disabled = historyIndex === history.length;
@@ -1998,7 +2024,17 @@
     return moves;
   }
 
-  function loadData(dataStr) {
+  function restorePendingHistory() {
+    if (!pendingHistory) return;
+    const { moves, index, draft } = pendingHistory;
+    if (!loadData(moves, index)) return;
+    if (draft !== null) {
+      elems.textareaSavedata.value = draft;
+      updateCopyButton();
+    }
+  }
+
+  function loadData(dataStr, index = null) {
     stopAutoMoves();
     let moves;
     try {
@@ -2038,8 +2074,12 @@
       }
       movePieces(id);
     }
-    calcClickPoints();
-    refreshState();
+    if (index !== null && index < history.length) {
+      seekHistory(index, false);
+    } else {
+      calcClickPoints();
+      refreshState();
+    }
     return true;
   }
 
@@ -2060,7 +2100,7 @@
     seekHistory(index);
   }
 
-  function seekHistory(index) {
+  function seekHistory(index, animate = true) {
     if (index === historyIndex) return;
     const delta = index - historyIndex;
     while (historyIndex > index) {
@@ -2074,7 +2114,7 @@
       dataCurrent += entry.token;
     }
     calcClickPoints();
-    refreshState({ direction: Math.abs(delta) === 1 ? delta : 0 });
+    refreshState({ direction: animate && Math.abs(delta) === 1 ? delta : 0 });
   }
 
   function playbackIntervalMs() {

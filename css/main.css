@@ -308,7 +308,7 @@ button.level-open {
   border-radius: 12px;
 }
 
-button.savedata {
+button.savedata:where(:not([hidden])) {
   --button-border: 2px;
 
   display: block;
@@ -378,6 +378,11 @@ button.savedata {
   background-color: white;
 }
 
+#button-restore-history {
+  margin-top: 9px;
+}
+
+#button-restore-history,
 #button-copy-url {
   width: min(15em, 95%);
 }
