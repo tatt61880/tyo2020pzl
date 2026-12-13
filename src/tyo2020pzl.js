@@ -61,6 +61,8 @@
 
   const elems = {
     currentStatus: {},
+    buttonHint: { click: toggleHint },
+    hintText: {},
     finish: {},
     buttonTweet: {},
     buttonTweet2: {},
@@ -273,6 +275,7 @@
       selectLevel.value = String(Math.min(level, MAX_SELECTABLE_LEVEL));
     }
 
+    document.getElementById('hint').hidden = level !== 6;
     boardMain = document.getElementById('board-main');
     boardTarget = document.getElementById('board-target');
     boardMain.addEventListener('click', onClick);
@@ -1288,6 +1291,7 @@
     boardMain.append(completion);
     updateColors();
     updateBoard();
+    if (hint) boardMain.append(hint);
   }
 
   const turnAnimations = [];
@@ -1604,6 +1608,19 @@
     const token = String(itoa(clickID));
     dataCurrent += token;
 
+    if (point.trio) clickCount.red++;
+    else clickCount.green++;
+    turnPieces(point);
+    completedFlag = isFinished();
+    if (completedFlag && firstCompletion === null) {
+      firstCompletion = { count: { ...clickCount }, data: dataCurrent };
+    }
+    history.length = historyIndex;
+    history.push({ token, before, after: captureState(ids, [...vertexIds]) });
+    historyIndex++;
+  }
+
+  function turnPieces(point) {
     function f(iId, oId) {
       const po = pairVertex[oId];
       if (po !== -1) pairVertex[po] = iId;
@@ -1613,13 +1630,12 @@
       if (aId !== -1) pairVertex[aId] = bId;
       if (bId !== -1) pairVertex[bId] = aId;
     }
-    if (clickPoints[clickID].trio) {
-      clickCount.red++;
-      const px = clickPoints[clickID].px;
-      const py = clickPoints[clickID].py;
-      const piece1id = Math.floor(clickPoints[clickID].id1 / 4);
-      const piece2id = Math.floor(clickPoints[clickID].id2 / 4);
-      const piece3id = Math.floor(clickPoints[clickID].id3 / 4);
+    if (point.trio) {
+      const px = point.px;
+      const py = point.py;
+      const piece1id = Math.floor(point.id1 / 4);
+      const piece2id = Math.floor(point.id2 / 4);
+      const piece3id = Math.floor(point.id3 / 4);
 
       cxs[piece1id] = 2 * px - cxs[piece1id];
       cys[piece1id] = 2 * py - cys[piece1id];
@@ -1640,15 +1656,15 @@
       updateProperFlags(piece2id);
       updateProperFlags(piece3id);
 
-      const p11 = clickPoints[clickID].id1;
+      const p11 = point.id1;
       const p12 = nextId[p11];
       const p13 = nextId[p12];
       const p14 = nextId[p13];
-      const p21 = clickPoints[clickID].id2;
+      const p21 = point.id2;
       const p22 = nextId[p21];
       const p23 = nextId[p22];
       const p24 = nextId[p23];
-      const p31 = clickPoints[clickID].id3;
+      const p31 = point.id3;
       const p32 = nextId[p31];
       const p33 = nextId[p32];
       const p34 = nextId[p33];
@@ -1663,9 +1679,8 @@
       g(p23, p14);
       g(p33, p24);
     } else {
-      clickCount.green++;
-      const piece1id = Math.floor(clickPoints[clickID].id1 / 4);
-      const piece2id = Math.floor(clickPoints[clickID].id2 / 4);
+      const piece1id = Math.floor(point.id1 / 4);
+      const piece2id = Math.floor(point.id2 / 4);
       cxs[piece1id] = [cxs[piece2id], (cxs[piece2id] = cxs[piece1id])][0];
       cys[piece1id] = [cys[piece2id], (cys[piece2id] = cys[piece1id])][0];
       if (properFlags[piece1id] !== -1) {
@@ -1677,11 +1692,11 @@
       updateProperFlags(piece1id);
       updateProperFlags(piece2id);
 
-      const p11 = clickPoints[clickID].id1;
+      const p11 = point.id1;
       const p12 = nextId[p11];
       const p13 = nextId[p12];
       const p14 = nextId[p13];
-      const p21 = clickPoints[clickID].id2;
+      const p21 = point.id2;
       const p22 = nextId[p21];
       const p23 = nextId[p22];
       const p24 = nextId[p23];
@@ -1701,14 +1716,6 @@
       g(p24, pp12);
       g(p13, p23);
     }
-
-    completedFlag = isFinished();
-    if (completedFlag && firstCompletion === null) {
-      firstCompletion = { count: { ...clickCount }, data: dataCurrent };
-    }
-    history.length = historyIndex;
-    history.push({ token, before, after: captureState(ids, [...vertexIds]) });
-    historyIndex++;
   }
 
   // 各手で変わるピースと接続だけを記録する。盤面全体を手数分複製しない。
@@ -1736,7 +1743,75 @@
     firstCompletion = state.firstCompletion;
   }
 
+  // レベル6では全ピースが同じ形。番号と画像の半回転を除き、位置・向き・白かどうかで局面を区別する。
+  function easyBoardKey() {
+    return cxs
+      .map((x, i) => `${Math.round(x)},${Math.round(cys[i])},${rots[i] % num},${Number(unusedFlags[i])}`)
+      .sort()
+      .join(';');
+  }
+
+  function findEasyHint() {
+    const ids = [...cxs.keys()];
+    const vertices = [...pairVertex.keys()];
+    const start = captureState(ids, vertices);
+    const queue = [{ state: start, steps: 0, first: null }];
+    const seen = new Set([easyBoardKey()]);
+    // 幅優先探索。履歴には触れず、各経路の最初の操作点だけを持ち回る。
+    try {
+      for (const { state, steps, first } of queue) {
+        restoreState(state);
+        calcClickPoints();
+        for (const point of clickPoints) {
+          turnPieces(point);
+          if (isFinished()) return { point: first ?? point, steps: steps + 1 };
+          const key = easyBoardKey();
+          if (!seen.has(key)) {
+            seen.add(key);
+            queue.push({ state: captureState(ids, vertices), steps: steps + 1, first: first ?? point });
+          }
+          restoreState(state);
+        }
+      }
+      return null;
+    } finally {
+      restoreState(start);
+      calcClickPoints();
+    }
+  }
+
+  let hint = null;
+
+  function clearHint() {
+    hint?.remove();
+    hint = null;
+    elems.buttonHint.textContent = 'ヒント';
+    elems.hintText.textContent = '';
+  }
+
+  function toggleHint() {
+    if (level !== 6 || completedFlag) return;
+    if (hint) {
+      clearHint();
+      return;
+    }
+    stopAutoMoves();
+    const result = findEasyHint();
+    if (!result) return;
+    const { point, steps } = result;
+    const ring = { cx: point.px, cy: point.py, r: 22 };
+    hint = svg('g');
+    hint.append(svg('circle', { ...ring, class: 'hint-ring hint-outline' }), svg('circle', { ...ring, class: 'hint-ring' }));
+    boardMain.append(hint);
+    elems.buttonHint.textContent = 'ヒントを隠す';
+    elems.hintText.textContent = `最短であと${steps}手`;
+  }
+
   function refreshState({ updateText = true, direction = 0 } = {}) {
+    if (level === 6) {
+      if (hint) clearHint();
+      elems.buttonHint.disabled = completedFlag;
+    }
     if (updateText) elems.textareaSavedata.value = dataCurrent;
     elems.buttonUndo.disabled = historyIndex === 0;
     elems.buttonRedo.disabled = historyIndex === history.length;

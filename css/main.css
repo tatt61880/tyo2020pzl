@@ -337,6 +337,38 @@ button.savedata {
   border-radius: 10px;
 }
 
+#hint:not([hidden]) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 8px 8px;
+}
+
+#hint-text {
+  margin: 0;
+  color: #163b60;
+}
+
+#hint-text:empty {
+  display: none;
+}
+
+#button-hint {
+  height: 38px;
+  margin: 0;
+}
+
+.hint-ring {
+  fill: none;
+  stroke: #ffbf00;
+  stroke-width: 6;
+}
+
+.hint-outline {
+  stroke: #163b60;
+  stroke-width: 10;
+}
+
 #button-copy-url {
   width: min(15em, 95%);
 }
