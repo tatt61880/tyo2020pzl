@@ -82,6 +82,7 @@
   }
   picker.addEventListener('change', () => showTable(picker.value));
   showTable(picker.value);
+  window.addEventListener('pageshow', () => showTable(picker.value));
   for (const controls of document.querySelectorAll('.controls')) {
     controls.hidden = false;
   }

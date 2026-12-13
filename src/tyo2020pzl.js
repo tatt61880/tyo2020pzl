@@ -45,7 +45,8 @@
   };
 
   // for Options
-  const options = {
+  const options = {};
+  const optionSettings = {
     target: { type: OptionType.radio, onchange: onOptionTargetChanged },
     shape: { type: OptionType.radio, onchange: onOptionShapeChanged },
 
@@ -155,78 +156,59 @@
     initRepeatControls();
 
     const myFile = document.getElementById('my-file');
-    // 画像ファイル選択時の処理です。
-    myFile.addEventListener(
-      'change',
-      function () {
-        const file = myFile.files[0];
-        if (!file) return;
-        removeShapeImage();
-        const selected = document.querySelector('input[name="options-shape"]:checked');
-        if (selected) selected.checked = false;
-        const blobUrl = window.URL.createObjectURL(file);
-        imageUrl = blobUrl;
-        myImg.onload = function () {
-          if (imageUrl !== blobUrl) return;
-          bShapeImage = true;
-          myImg.alt = '';
-          myImg.title = file.name;
-          document.getElementById('current-shape').replaceChildren(myImg, '画像');
-          draw();
-        };
-        myImg.onerror = function () {
-          if (imageUrl !== blobUrl) return;
-          onOptionShapeChanged();
-          window.alert('この画像を読み込めませんでした。別の画像を選択してください。');
-        };
-        myImg.src = blobUrl;
-      },
-      false,
-    );
+    myFile.addEventListener('change', () => loadShapeImage(myFile.files[0]));
   }
 
-  // オプションの初期化
+  function loadShapeImage(file, restoring = false) {
+    if (!file) return;
+    removeShapeImage();
+    const selected = document.querySelector('input[name="options-shape"]:checked');
+    if (selected) selected.checked = false;
+    const blobUrl = window.URL.createObjectURL(file);
+    imageUrl = blobUrl;
+    myImg.onload = function () {
+      if (imageUrl !== blobUrl) return;
+      bShapeImage = true;
+      myImg.alt = '';
+      myImg.title = file.name;
+      document.getElementById('current-shape').replaceChildren(myImg, '画像');
+      draw();
+    };
+    myImg.onerror = function () {
+      if (imageUrl !== blobUrl) return;
+      onOptionShapeChanged();
+      if (!restoring) window.alert('この画像を読み込めませんでした。別の画像を選択してください。');
+    };
+    myImg.src = blobUrl;
+  }
+
+  function readOptions() {
+    let changed = false;
+    for (const [name, setting] of Object.entries(optionSettings)) {
+      const id = `options-${toKebabCase(name)}`;
+      const value =
+        setting.type === OptionType.checkbox
+          ? document.getElementById(id).checked
+          : (document.querySelector(`input[name="${id}"]:checked`)?.value ?? '');
+      if (options[name] !== value) {
+        options[name] = value;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
   function initOptions() {
-    for (const optionName in options) {
-      const controlName = `options-${toKebabCase(optionName)}`;
-      const optionType = options[optionName].type;
-      const optionOnchange = options[optionName].onchange;
-      switch (optionType) {
-        case OptionType.checkbox:
-          {
-            const elem = document.getElementById(controlName);
-            options[optionName] = elem.checked;
-            elem.addEventListener(
-              'change',
-              function () {
-                options[optionName] = elem.checked;
-                optionOnchange();
-              },
-              false,
-            );
-          }
-          break;
-        case OptionType.radio:
-          {
-            const elems = document.getElementsByName(controlName);
-            options[optionName] = '';
-            for (const elem of elems) {
-              if (elem.checked) {
-                options[optionName] = elem.value;
-              }
-              elem.addEventListener(
-                'change',
-                function () {
-                  if (elem.checked) {
-                    options[optionName] = elem.value;
-                  }
-                  optionOnchange();
-                },
-                false,
-              );
-            }
-          }
-          break;
+    readOptions();
+    for (const [name, setting] of Object.entries(optionSettings)) {
+      const id = `options-${toKebabCase(name)}`;
+      const checkbox = setting.type === OptionType.checkbox;
+      const controls = checkbox ? [document.getElementById(id)] : document.getElementsByName(id);
+      for (const elem of controls) {
+        elem.addEventListener('change', () => {
+          options[name] = checkbox ? elem.checked : elem.value;
+          setting.onchange();
+        });
       }
     }
 
@@ -240,6 +222,19 @@
     }
     syncTurnPreference();
     reducedMotion.addEventListener('change', syncTurnPreference);
+  }
+
+  // 「戻る」で文書が作り直されても、再生位置より先の手順と未読込の入力を区別して残す。
+  function savePageState() {
+    stopAutoMoves();
+    const moves = history.map((entry) => entry.token).join('');
+    const draft = elems.textareaSavedata.value;
+    const state = { level, moves, index: historyIndex, draft: draft === dataCurrent ? null : draft };
+    try {
+      window.history.replaceState({ ...window.history.state, puzzle: state }, '');
+    } catch (error) {
+      console.warn('ページ履歴に手順を保存できませんでした。', error);
+    }
   }
 
   function onLoad() {
@@ -286,12 +281,43 @@
 
     init();
     const maxLength = 10000;
+    const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    const entry = returning ? window.history.state?.puzzle : null;
+    const saved =
+      entry?.level === level && typeof entry.moves === 'string' && Number.isInteger(entry.index) && entry.index >= 0 ? entry : null;
+    if (saved) dataLoad = saved.moves;
+    window.addEventListener('pagehide', savePageState);
+    window.addEventListener(
+      'pageshow',
+      (event) => {
+        if (event.persisted) return;
+        // フォームの復元は DOMContentLoaded よりも後になることがある。
+        if (readOptions()) {
+          updateTargetLocation();
+          draw();
+        }
+        if (!imageUrl) {
+          // ブラウザーがファイルの選択を復元しなかった場合は、通常の模様に戻す。
+          const file = document.getElementById('my-file').files[0];
+          if (file) loadShapeImage(file, true);
+          else showCurrentShape();
+        }
+        updateRandomSpeed();
+        elems.historySeek.value = historyIndex;
+        if (saved && saved.draft !== null && dataLoad.length < maxLength) {
+          elems.textareaSavedata.value = saved.draft;
+        }
+      },
+      { once: true },
+    );
     const length = dataLoad.length;
     if (length === 0) {
       refreshState();
     } else if (length < maxLength) {
       elems.textareaSavedata.value = dataLoad;
-      loadData(dataLoad);
+      if (loadData(dataLoad) && saved && saved.index < history.length) {
+        seekHistory(saved.index);
+      }
     } else {
       window.alert(`読み込もうとしたデータは${length}文字のデータです。
   ${maxLength}文字以上のデータは自動では読み込みません。
@@ -313,12 +339,6 @@
   }
 
   function updateTargetLocation() {
-    options.target = '';
-    for (const elem of document.getElementsByName('options-target')) {
-      if (elem.checked) {
-        options.target = elem.value;
-      }
-    }
     document.getElementById('div-target-board').style.display = options.target === 'other' ? 'block' : 'none';
   }
 
