@@ -11,6 +11,13 @@
   <meta name="viewport" content="width=400">
   <link rel="icon" type="image/png" href="../images/olym6.png?2026.12.05">
 
+  <script>
+    // 初回描画前に、iOSのホーム画面からWebアプリとして起動したかを判定する。
+    if (navigator.standalone === true) {
+      document.documentElement.classList.add('ios-standalone');
+    }
+  </script>
+  <link rel="stylesheet" href="../css/ios-status-bar.css" media="screen">
   <link rel="stylesheet" href="./main.css">
   <link rel="stylesheet" href="../css/profile.css">
 
@@ -19,6 +26,7 @@
 </head>
 
 <body>
+  <div class="ios-status-bar" aria-hidden="true"></div>
   <div id="container">
     <h1>東京2020オリンピックのエンブレムの拡張？</h1>
     <form>

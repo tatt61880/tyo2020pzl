@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
 
+  --title-bg: #dbeafe;
   --navy: #163b60;
   --ink: #203348;
   --muted: #50667b;
@@ -43,7 +44,7 @@ article {
   font-weight: 600;
   color: var(--muted);
   letter-spacing: 0.045em;
-  background: #dbeafe;
+  background: var(--title-bg);
 }
 
 h1,

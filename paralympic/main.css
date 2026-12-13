@@ -1,3 +1,7 @@
+:root {
+  --title-bg: #e1eaf2;
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -30,7 +34,7 @@ h3 {
 h1 {
   font-weight: bold;
   color: #294966;
-  background-color: #e1eaf2;
+  background-color: var(--title-bg);
 }
 
 h2 {
