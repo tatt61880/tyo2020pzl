@@ -392,6 +392,10 @@ button.savedata {
   stroke-width: 10;
 }
 
+#button-copy-text:enabled {
+  background-color: white;
+}
+
 #button-copy-url {
   width: min(15em, 95%);
 }

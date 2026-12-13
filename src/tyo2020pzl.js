@@ -68,7 +68,8 @@
     buttonTweet: {},
     buttonTweet2: {},
     buttonLoad: { click: onButtonClickSavedataLoad },
-    buttonCopyUrl: { click: copyCurrentUrl },
+    buttonCopyText: {},
+    buttonCopyUrl: {},
     buttonUndo: {},
     buttonRedo: {},
     buttonHistoryStart: { click: () => goToHistoryStep(0) },
@@ -83,7 +84,7 @@
         if (playbackTimer !== null) startPlaybackTimer();
       },
     },
-    textareaSavedata: { focus: stopAutoMoves },
+    textareaSavedata: { focus: stopAutoMoves, input: updateCopyButton },
 
     buttonDefaultColor: { click: onButtonClickDefaultColor },
     buttonResetShape: { click: () => document.getElementById('options-shape-default').click() },
@@ -158,6 +159,8 @@
       elems[elemName] = elem;
     }
     initRepeatControls();
+    initCopyButton(elems.buttonCopyText, () => elems.textareaSavedata.value);
+    initCopyButton(elems.buttonCopyUrl, () => boardUrl(dataCurrent));
 
     const myFile = document.getElementById('my-file');
     myFile.addEventListener('change', () => loadShapeImage(myFile.files[0]));
@@ -314,6 +317,7 @@
         if (saved && saved.draft !== null && dataLoad.length < maxLength) {
           elems.textareaSavedata.value = saved.draft;
         }
+        updateCopyButton();
       },
       { once: true },
     );
@@ -330,8 +334,8 @@
   ${maxLength}文字以上のデータは自動では読み込みません。
   （処理に時間がかかる可能性があるためです。）
   読み込みたい場合は、セーブデータからロードしてください。`);
-      refreshState();
       elems.textareaSavedata.value = dataLoad;
+      refreshState({ updateText: false });
     }
   }
 
@@ -1583,22 +1587,35 @@
     return url.href;
   }
 
-  let copyTimer;
+  function updateCopyButton() {
+    elems.buttonCopyText.disabled = elems.textareaSavedata.textLength === 0;
+  }
 
-  async function copyCurrentUrl() {
-    const url = boardUrl(dataCurrent);
-    const button = elems.buttonCopyUrl;
-    try {
-      await navigator.clipboard.writeText(url);
-    } catch {
-      window.prompt('現在の盤面のURLをコピーしてください。', url);
-      return;
-    }
-    clearTimeout(copyTimer);
-    button.textContent = 'コピーしました';
-    copyTimer = setTimeout(() => {
-      button.textContent = '現在の盤面のURLをコピー';
-    }, 1500);
+  function initCopyButton(button, getText) {
+    const label = button.textContent;
+    let timer;
+    button.addEventListener('click', async () => {
+      const text = getText();
+      if (!text) return;
+      let message = 'コピーしました';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        if (button === elems.buttonCopyUrl) {
+          window.prompt('現在の盤面のURLをコピーしてください。', text);
+          return;
+        }
+        // 改行を保ったまま手動でコピーできるようにする。
+        elems.textareaSavedata.focus();
+        elems.textareaSavedata.select();
+        message = '手動でコピー';
+      }
+      clearTimeout(timer);
+      button.textContent = message;
+      timer = setTimeout(() => {
+        button.textContent = label;
+      }, 1500);
+    });
   }
 
   function itoa(n) {
@@ -1839,6 +1856,7 @@
       elems.buttonHint.disabled = completedFlag;
     }
     if (updateText) elems.textareaSavedata.value = dataCurrent;
+    updateCopyButton();
     elems.buttonUndo.disabled = historyIndex === 0;
     elems.buttonRedo.disabled = historyIndex === history.length;
     elems.buttonHistoryStart.disabled = historyIndex === 0;

@@ -84,7 +84,10 @@
               </button>
               <div id="savedata-str" hidden>
                 <textarea id="textarea-savedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"></textarea>
-                <button type="button" class="savedata" id="button-load">読み込む</button>
+                <div class="option-actions">
+                  <button type="button" class="savedata" id="button-load">読み込む</button>
+                  <button type="button" class="savedata" id="button-copy-text" aria-live="polite" disabled>コピー</button>
+                </div>
               </div>
             </div>
             <div class="savedata-controls">
@@ -162,6 +165,7 @@
                 <ul>
                   <li>テキストエリア内の文字列がセーブデータです。適宜更新されます。通常は1文字が1手に相当します。括弧で囲まれた数字も1手です。</li>
                   <li>テキストエリアにセーブデータを貼り付けて「読み込む」を押すと、盤面と手順を再現できます。</li>
+                  <li>「コピー」を押すと、読み込む前の編集内容も含めてテキストエリアの全文をコピーできます。</li>
                   <li>半角のピリオド「.」でランダムな手が使えます。</li>
                   <li>ショートカットキー<br>Z または ←: 1手戻す<br>Y または →: 1手進める<br>キー操作もボタン操作も長押しで繰り返せます。</li>
                 </ul>
