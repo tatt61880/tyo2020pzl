@@ -110,6 +110,23 @@ body {
   background-color: white;
 }
 
+.centered,
+#random {
+  text-align: center;
+}
+
+#text-finish-count {
+  color: #ff0000;
+}
+
+.target-caption {
+  margin: 1px 10px;
+}
+
+#level-select {
+  padding-bottom: 5px;
+}
+
 .savedata-controls {
   display: flex;
   flex-wrap: wrap;
@@ -738,7 +755,10 @@ button.round[aria-expanded='true']::after {
 
 .savedata-input {
   box-sizing: border-box;
+  width: 98%;
+  margin: 5px 1%;
   resize: vertical;
+  border: 1px solid #b0d4e5;
 }
 
 .current-color {

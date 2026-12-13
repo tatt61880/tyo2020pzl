@@ -27,12 +27,10 @@
           <span>東京2020オリンピック・<span>エンブレム・パズル</span></span>
           <small id="title-level" hidden></small>
         </h1>
-        <div id="div-target-board" style="display: none;">
+        <div id="div-target-board" hidden>
           <svg id="board-target" class="target-board" viewBox="0 0 600 600" aria-label="完成見本"></svg>
         </div>
-        <div style="display: block;">
-          <svg id="board-main" class="puzzle-board" viewBox="0 0 600 600" aria-label="パズル盤面"></svg>
-        </div>
+        <svg id="board-main" class="puzzle-board" viewBox="0 0 600 600" aria-label="パズル盤面"></svg>
         <div id="current-status" class="move-status">
           <span id="text-click-count" class="move-count"><span class="count-label">初期化中…</span><span
               class="count-detail" hidden>（<img class="move-point" src="./images/red-move-point.svg?2026.12.05"
@@ -48,7 +46,7 @@
           </a>
         </div>
         <div id="finish" class="move-status" hidden>
-          <span id="text-finish-count" class="move-count" style="color: #f00"><span class="count-label"></span><span
+          <span id="text-finish-count" class="move-count"><span class="count-label"></span><span
               class="count-detail" hidden>（<img class="move-point" src="./images/red-move-point.svg?2026.12.05"
                 alt="赤い点"><span class="red-count">0</span>, <img class="move-point"
                 src="./images/green-move-point.svg?2026.12.05" alt="緑の点"><span
@@ -74,15 +72,14 @@
             </svg>
             <span id="savedata-title">セーブデータ</span>
           </button>
-          <div id="savedata" style="display: none; clear: both;">
+          <div id="savedata" hidden>
             <div class="sub-panel">
               <button type="button" onclick="tyo2020pzl.onClickOpenClose('savedata-str')" class="round"
                 aria-controls="savedata-str" aria-expanded="false">
                 <span id="savedata-str-title">テキストエリア</span>
               </button>
-              <div id="savedata-str" style="display: none; clear: both;">
-                <textarea id="textarea-savedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
-                  style="width: 98%; margin: 5px 1%; border: 1px solid #b0d4e5"></textarea>
+              <div id="savedata-str" hidden>
+                <textarea id="textarea-savedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"></textarea>
                 <button type="button" class="savedata" id="button-load">読み込む</button>
               </div>
             </div>
@@ -156,7 +153,7 @@
                 aria-controls="usage-for-savedata" aria-expanded="false">
                 <span id="usage-for-savedata-title">セーブデータの使い方</span>
               </button>
-              <div id="usage-for-savedata" style="display: none; clear: both;">
+              <div id="usage-for-savedata" hidden>
                 <ul>
                   <li>テキストエリア内の文字列がセーブデータです。適宜更新されます。通常は1文字が1手に相当します。括弧で囲まれた数字も1手です。</li>
                   <li>テキストエリアにセーブデータを貼り付けて「読み込む」を押すと、盤面と手順を再現できます。</li>
@@ -180,15 +177,15 @@
             </svg>
             <span id="option-title">オプション</span>
           </button>
-          <div id="option" style="display: none; clear: both;">
+          <div id="option" hidden>
             <div class="sub-panel">
               <button type="button" onclick="tyo2020pzl.drawColorSelector(); tyo2020pzl.onClickOpenClose('hue-circle')"
                 class="round" aria-controls="hue-circle" aria-expanded="false">
                 <span id="hue-circle-title">色</span>
                 <small id="current-color" class="current-color" aria-hidden="true"></small>
               </button>
-              <div id="hue-circle" style="display: none; clear: both;">
-                <div style="display: block; text-align: center;">
+              <div id="hue-circle" hidden>
+                <div class="centered">
                   <canvas id="canvas-for-color" class="color-canvas" height="240" width="240"></canvas>
                 </div>
                 <div class="option-actions">
@@ -203,7 +200,7 @@
                 <span id="pattern-title">模様</span>
                 <small id="current-shape" class="current-shape"></small>
               </button>
-              <div id="pattern" style="display: none; clear: both;">
+              <div id="pattern" hidden>
                 <div class="shape-picker" role="radiogroup" aria-labelledby="pattern-title">
                   <label><input type="radio" name="options-shape" value="" id="options-shape-default" checked
                       aria-label="標準"></label>
@@ -277,9 +274,9 @@
                 aria-controls="other-options" aria-expanded="false">
                 <span id="other-options-title">その他</span>
               </button>
-              <div id="other-options" style="display: none; clear: both;">
+              <div id="other-options" hidden>
                 <div id="target-location">
-                  <div style="margin: 1px 10px">
+                  <div class="target-caption">
                     完成状態の表示位置
                   </div>
                   <label for="options-target-top-left">
@@ -337,7 +334,7 @@
             </svg>
             <span id="random-title">ランダム動作</span>
           </button>
-          <div id="random" style="display: none; clear: both; text-align: center;">
+          <div id="random" hidden>
             <div class="option-actions">
               <button type="button" class="option" id="button-random">1手動かす</button>
               <button type="button" class="option" id="button-random-interval">動かし続ける</button>
@@ -363,7 +360,7 @@
             </svg>
             <span id="level-select-title">レベル</span>
           </button>
-          <div id="level-select" style="display: none; clear: both; padding-bottom: 5px">
+          <div id="level-select" hidden>
             <p>現在はレベル<output id="current-level">12</output>です。</p>
             <form class="level-row" action="./index.html" method="get" target="_blank" rel="noopener">
               <div class="level-label">レベル6（イージーモード）</div>
@@ -438,7 +435,7 @@
       <ul>
         <li>
           このパズルは、菱形の形状をしたピースが敷き詰められた構造になっています。菱形の中に何も描かれていないピースと、藍色の長方形が描かれているピースがあります。（※オプションにより、薄い色で表示されているピースが存在する場合があります。）
-          <div style="text-align: center;">
+          <div class="centered">
             <img src="./images/pieces.svg?2026.12.05" alt="（ピースの図）">
           </div>
         </li>
@@ -448,13 +445,13 @@
         </li>
         <li><img class="move-point" src="./images/red-move-point.svg?2026.12.05" alt="赤い点">⇒
           3つの互いに隣接したピースの位置を、その点を中心として180度入れ替えます。<br>
-          <div style="text-align: center;">
+          <div class="centered">
             <img src="./images/red_point.svg?2026.12.05" alt="（赤い点の説明図）">
           </div>
         </li>
         <li><img class="move-point" src="./images/green-move-point.svg?2026.12.05" alt="緑の点">⇒
           2つの隣接したピースの位置を、その点を中心として180度入れ替えます。（偶数レベルのみ）<br>
-          <div style="text-align: center;">
+          <div class="centered">
             <img src="./images/green_point.svg?2026.12.05" alt="（緑の点の説明図）">
           </div>
         </li>

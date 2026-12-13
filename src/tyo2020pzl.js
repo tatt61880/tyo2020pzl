@@ -339,7 +339,7 @@
   }
 
   function updateTargetLocation() {
-    document.getElementById('div-target-board').style.display = options.target === 'other' ? 'block' : 'none';
+    document.getElementById('div-target-board').hidden = options.target !== 'other';
   }
 
   function initShapePicker() {
@@ -2254,8 +2254,7 @@
   }
 
   function onClickOpenClose(clickId) {
-    const closed = document.getElementById(clickId).style.display === 'none';
-    setSectionExpanded(clickId, closed);
+    setSectionExpanded(clickId, document.getElementById(clickId).hidden);
   }
 
   function setSectionExpanded(id, expanded) {
@@ -2264,7 +2263,7 @@
       if (expanded) updateRandomSpeed();
       else stopRandom();
     }
-    document.getElementById(id).style.display = expanded ? 'block' : 'none';
+    document.getElementById(id).hidden = !expanded;
     const title = document.getElementById(`${id}-title`);
     title.parentElement.setAttribute('aria-expanded', String(expanded));
   }
