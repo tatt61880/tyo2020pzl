@@ -1545,7 +1545,7 @@
     }
 
     const url = boardUrl(completion?.data ?? dataCurrent);
-    return new URLSearchParams({ text, url, via: 'tatt61880', hashtags: 'tyo2020pzl' }).toString();
+    return new URLSearchParams({ text: `${text}\n#tyo2020pzl\n${url}` }).toString();
   }
 
   function boardUrl(savedata) {
