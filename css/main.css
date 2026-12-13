@@ -1,6 +1,8 @@
 @charset "UTF-8";
 
 html {
+  --title-bg: #dbeafe;
+
   padding: 0;
   margin: 0;
   font-family: Meiryo, Arial, Verdana, 'Hiragino Kaku Gothic Pro', Osaka, 'MS PGothic', sans-serif;
@@ -43,7 +45,7 @@ h1 {
   font-size: 1.3em;
   font-weight: bold;
   color: #163b60;
-  background-color: #dbeafe;
+  background-color: var(--title-bg);
 }
 
 h1 span {
@@ -86,21 +88,30 @@ body {
 
 /* iOS 27のホーム画面起動時に、ステータスバーのぼかしがタイトルにかかるのを防ぐ。
    https://bugs.webkit.org/show_bug.cgi?id=329103 */
-@media (display-mode: standalone) {
-  @supports (-webkit-touch-callout: none) and (background-clip: text) {
+@supports (-webkit-touch-callout: none) and (background-clip: text) {
+  .ios-status-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: none;
+
+    /* WebKitは高さが10pxを超える固定要素の背景色を参照する。 */
+    height: 11px;
+    pointer-events: none;
+    background-color: var(--title-bg);
+
+    /* 空要素の文字部分だけに背景を限定し、ページ上には何も描かない。 */
+    background-clip: text;
+  }
+
+  @media (display-mode: standalone) {
     .ios-status-bar {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 1;
-
-      /* WebKitは高さが10pxを超える固定要素の背景色を参照する。 */
-      height: 11px;
-      pointer-events: none;
-      background-color: inherit;
-
-      /* 空要素の文字部分だけに背景を限定し、ページ上には何も描かない。 */
-      background-clip: text;
+      display: block;
     }
+  }
+
+  .ios-standalone .ios-status-bar {
+    display: block;
   }
 }
 
