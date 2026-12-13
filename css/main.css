@@ -337,6 +337,10 @@ button.savedata {
   border-radius: 10px;
 }
 
+#button-copy-url {
+  width: min(15em, 95%);
+}
+
 hr.option {
   margin: 8px 10px;
   border: none;

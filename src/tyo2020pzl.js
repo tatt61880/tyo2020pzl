@@ -65,6 +65,7 @@
     buttonTweet: {},
     buttonTweet2: {},
     buttonLoad: { click: onButtonClickSavedataLoad },
+    buttonCopyUrl: { click: copyCurrentUrl },
     buttonUndo: {},
     buttonRedo: {},
     buttonHistoryStart: { click: () => goToHistoryStep(0) },
@@ -1539,13 +1540,35 @@
       text = `${title}に挑戦中！ 現在${count.total}手目${detail}`;
     }
 
+    const url = boardUrl(completion?.data ?? dataCurrent);
+    return new URLSearchParams({ text, url, via: 'tatt61880', hashtags: 'tyo2020pzl' }).toString();
+  }
+
+  function boardUrl(savedata) {
     const url = new URL(location.href);
     url.search = '';
     url.hash = '';
     url.searchParams.set('level', level);
-    const savedata = completion?.data ?? dataCurrent;
     if (savedata !== '') url.searchParams.set('s', savedata);
-    return new URLSearchParams({ text, url: url.href, via: 'tatt61880', hashtags: 'tyo2020pzl' }).toString();
+    return url.href;
+  }
+
+  let copyTimer;
+
+  async function copyCurrentUrl() {
+    const url = boardUrl(dataCurrent);
+    const button = elems.buttonCopyUrl;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      window.prompt('現在の盤面のURLをコピーしてください。', url);
+      return;
+    }
+    clearTimeout(copyTimer);
+    button.textContent = 'コピーしました';
+    copyTimer = setTimeout(() => {
+      button.textContent = '現在の盤面のURLをコピー';
+    }, 1500);
   }
 
   function itoa(n) {
