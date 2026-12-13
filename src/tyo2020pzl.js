@@ -1113,7 +1113,9 @@
   }
 
   function createShape(board, type, unused, overlay) {
-    if (!bShapeImage && options.shape === 'none') return null;
+    const href = `#${board.id}-shape-${type}`;
+    if (bShapeImage) return svg('use', { href, class: 'piece-image' });
+    if (options.shape === 'none') return null;
     let fill = 'currentColor';
     let stroke = 'none';
     if (unused) {
@@ -1129,8 +1131,8 @@
     } else if (['div', 'lines', 'lines2'].includes(options.shape)) {
       stroke = 'none';
     }
-    if (!unused && !overlay && !bShapeImage) stroke = `var(--piece-outline, ${stroke})`;
-    return svg('use', { href: `#${board.id}-shape-${type}`, fill, stroke });
+    if (!unused && !overlay) stroke = `var(--piece-outline, ${stroke})`;
+    return svg('use', { href, fill, stroke });
   }
 
   function createPiece(id) {
@@ -1246,6 +1248,11 @@
 
   // 形や表示オプションを変更したときだけSVGの構成を作り直す。
   function draw() {
+    // 地色が一定しない画像や中央が抜けた模様は、番号の輪郭でコントラストを確保する。
+    boardMain.classList.toggle(
+      'outlined-indices',
+      bShapeImage || ['none', 'circle5', 'circle6', 'lines', 'lines2'].includes(options.shape),
+    );
     resetBoard(boardMain);
     boardTarget.replaceChildren();
     targetViews.length = 0;

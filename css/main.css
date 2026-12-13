@@ -726,6 +726,19 @@ button.round[aria-expanded='true']::after {
   color: var(--proper-color);
 }
 
+.proper > .piece-image,
+.piece-image.proper {
+  opacity: 0.5;
+}
+
+.outlined-indices text {
+  fill: #000000;
+  stroke: #ffffff;
+  stroke-width: 0.18em;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
 .pale-pieces {
   --piece-outline: #405a76;
 
