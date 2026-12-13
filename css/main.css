@@ -120,10 +120,14 @@ body {
 
 .savedata-controls,
 #random,
-#button-random {
+button,
+a.share-button,
+:where(.shape-picker) label,
+.shape-file {
   /* stylelint-disable-next-line property-no-vendor-prefix -- Safariでの長押しによる文字選択を防ぐ */
   -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .history-button {
@@ -260,20 +264,22 @@ body {
 
 #button-random {
   touch-action: none;
-  -webkit-touch-callout: none;
 }
 
-:is(button.round, button.level-open, input[type='button']):enabled:is(:active, .is-held),
-a.share-button:is(:active, .is-held) {
-  filter: brightness(0.9) url('#button-press-offset');
-}
-
-#button-random:enabled:is(:active, .is-held),
-input[type='file']:enabled:is(:active, .is-held)::file-selector-button,
+:is(a.share-button, .shape-picker label, .shape-file):is(:active, .is-held),
+:is(button.round, button.level-open, button.option, button.savedata):enabled:is(:active, .is-held),
 .history-button:enabled:is(:active, .is-held) svg,
 .playback-button:enabled:is(:active, .is-held) svg {
   filter: brightness(0.9);
   transform: translateY(1px);
+}
+
+/* 枠ごと下げたときも元の上端を押せるように、枠の内側から上に透明な領域を補う。 */
+:is(a.share-button, .shape-picker label, .shape-file):is(:active, .is-held)::before,
+:is(button.round, button.level-open, button.option, button.savedata):enabled:is(:active, .is-held)::before {
+  position: absolute;
+  inset: calc(-1px - var(--button-border, 0px)) 0 100%;
+  content: '';
 }
 
 .history-key {
@@ -287,9 +293,11 @@ input[type='file']:enabled:is(:active, .is-held)::file-selector-button,
   }
 }
 
-input[type='button'].option,
-input[type='button'].savedata,
+button.option,
+button.savedata,
 button.level-open {
+  --button-border: 3px;
+
   height: 48px;
   padding: 0 10px;
   margin: 15px 5px;
@@ -297,17 +305,18 @@ button.level-open {
   color: #245a8d;
   cursor: pointer;
   background-color: #d8e8f7;
-  border: 3px solid #245a8d;
+  border: var(--button-border) solid #245a8d;
   border-radius: 12px;
 }
 
-input[type='button'].savedata {
+button.savedata {
+  --button-border: 2px;
+
   display: block;
   min-width: 7em;
   padding-inline: 5px;
   margin: 0 auto 9px;
   font-size: 16px;
-  border-width: 2px;
   border-radius: 10px;
 }
 
@@ -786,6 +795,8 @@ button.round[aria-expanded='true']::after {
 
 .shape-picker label,
 .shape-file {
+  --button-border: 1px;
+
   position: relative;
   justify-content: center;
   max-width: none;
@@ -793,11 +804,8 @@ button.round[aria-expanded='true']::after {
   font-weight: bold;
   color: #004080;
   touch-action: manipulation;
-  /* stylelint-disable-next-line property-no-vendor-prefix -- Safariでの長押しによる文字選択を防ぐ */
-  -webkit-user-select: none;
-  user-select: none;
   background-color: white;
-  border: 1px solid #b7cee4;
+  border: var(--button-border) solid #b7cee4;
   border-radius: 9px;
 }
 
@@ -811,13 +819,15 @@ button.round[aria-expanded='true']::after {
 }
 
 .shape-file,
-.option-actions input[type='button'] {
+.option-actions button {
+  --button-border: 2px;
+
   box-sizing: border-box;
   height: 44px;
   padding: 0;
   margin: 0;
   color: #245a8d;
-  border: 2px solid #245a8d;
+  border: var(--button-border) solid #245a8d;
   border-radius: 10px;
 }
 
@@ -826,7 +836,7 @@ button.round[aria-expanded='true']::after {
   margin: 15px 18px;
 }
 
-:where(#random) input[type='button'].option {
+:where(#random) button.option {
   min-width: 0;
   height: 48px;
   font-size: 16px;
@@ -856,11 +866,6 @@ button.round[aria-expanded='true']::after {
   }
 }
 
-.shape-picker label:active,
-.shape-file:active {
-  filter: brightness(0.9) url('#button-press-offset');
-}
-
 .shape-picker label:has(:checked),
 .shape-picker:not(:has(:checked)) + .option-actions .shape-file {
   color: white;
@@ -878,7 +883,8 @@ button.round[aria-expanded='true']::after {
   }
 }
 
-input[type='button']:disabled {
+button.option:disabled,
+button.savedata:disabled {
   color: #67788b;
   cursor: default;
   background-color: #e8eef5;

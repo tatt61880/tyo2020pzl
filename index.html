@@ -20,14 +20,6 @@
 
 <body>
   <div class="ios-status-bar" aria-hidden="true"></div>
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
-    <filter id="button-press-offset">
-      <feOffset dy="1" result="pressed" />
-      <!-- 押下中もボタンの元の上端をクリックできるよう、透明な背景を残す。 -->
-      <feFlood flood-opacity="0" result="clear" />
-      <feComposite in="pressed" in2="clear" operator="over" />
-    </filter>
-  </svg>
   <div id="contents">
     <div class="puzzle-layout">
       <div id="left">
@@ -91,7 +83,7 @@
               <div id="savedata-str" style="display: none; clear: both;">
                 <textarea id="textarea-savedata" class="savedata-input" rows="5" aria-label="セーブデータ" spellcheck="false"
                   style="width: 98%; margin: 5px 1%; border: 1px solid #b0d4e5"></textarea>
-                <input type="button" class="savedata" value="読み込む" id="button-load">
+                <button type="button" class="savedata" id="button-load">読み込む</button>
               </div>
             </div>
             <div class="savedata-controls">
@@ -200,7 +192,7 @@
                   <canvas id="canvas-for-color" class="color-canvas" height="240" width="240"></canvas>
                 </div>
                 <div class="option-actions">
-                  <input type="button" class="option" value="リセット" aria-label="色をリセット" id="button-default-color">
+                  <button type="button" class="option" aria-label="色をリセット" id="button-default-color">リセット</button>
                 </div>
               </div>
             </div>
@@ -275,7 +267,7 @@
                     画像を選ぶ
                     <input type="file" accept="image/*" id="my-file">
                   </label>
-                  <input type="button" class="option" value="リセット" aria-label="模様をリセット" id="button-reset-shape">
+                  <button type="button" class="option" aria-label="模様をリセット" id="button-reset-shape">リセット</button>
                 </div>
               </div>
             </div>
@@ -347,8 +339,8 @@
           </button>
           <div id="random" style="display: none; clear: both; text-align: center;">
             <div class="option-actions">
-              <input type="button" class="option" value="1手動かす" id="button-random">
-              <input type="button" class="option" value="動かし続ける" id="button-random-interval">
+              <button type="button" class="option" id="button-random">1手動かす</button>
+              <button type="button" class="option" id="button-random-interval">動かし続ける</button>
             </div>
             <div class="random-speed">
               低速

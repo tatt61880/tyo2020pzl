@@ -131,9 +131,7 @@
 
   function updateButtonPressed(event) {
     if (!event.isPrimary || event.pointerType === 'mouse') return;
-    const button = event.target.closest?.(
-      'button.round, button.playback-button, button.level-open, input[type="button"], input[type="file"], a.share-button',
-    );
+    const button = event.target.closest?.('button, a.share-button, .shape-picker label, .shape-file');
     button?.classList.toggle('is-held', event.type === 'pointerdown' && event.button === 0);
   }
 
@@ -1785,14 +1783,14 @@
       return;
     }
     setHistoryPlaying(false);
-    elems.buttonRandomInterval.value = '停止';
+    elems.buttonRandomInterval.textContent = '停止';
     startRandomTimer();
   }
   function stopRandom() {
     if (timerRandom === null) return;
     clearInterval(timerRandom);
     timerRandom = null;
-    elems.buttonRandomInterval.value = '動かし続ける';
+    elems.buttonRandomInterval.textContent = '動かし続ける';
   }
   function stopAutoMoves() {
     setHistoryPlaying(false);
