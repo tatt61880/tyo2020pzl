@@ -2150,21 +2150,13 @@
   // ======================================================================
   // オプション
   function onOptionTargetChanged() {
-    let scrollDistance = -Math.max.apply(null, [
-      document.body.clientHeight,
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight,
-      document.documentElement.clientHeight,
-    ]);
+    // 2列表示では盤面の高さだけが変わるので、選択欄が実際に動いた分だけ補正する。
+    const radio = document.getElementById('options-target-other');
+    const top = radio.getBoundingClientRect().top;
     updateTargetLocation();
-    scrollDistance += Math.max.apply(null, [
-      document.body.clientHeight,
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight,
-      document.documentElement.clientHeight,
-    ]);
-    scrollBy(0, scrollDistance);
     draw();
+    const delta = radio.getBoundingClientRect().top - top;
+    if (delta !== 0) window.scrollBy(0, delta);
   }
 
   function removeShapeImage() {
