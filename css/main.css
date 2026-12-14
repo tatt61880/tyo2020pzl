@@ -319,6 +319,20 @@ button.savedata:where(:not([hidden])) {
   border-radius: 10px;
 }
 
+#lower-bound:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+  margin: 0 8px 8px;
+  font-variant-numeric: tabular-nums;
+  color: #163b60;
+  background: #edf4fb;
+  border-radius: 8px;
+}
+
 #hint:not([hidden]) {
   display: flex;
   gap: 12px;

@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="./css/profile.css">
 
   <script defer src="./src/tyo2020pzl.js"></script>
+  <script defer src="./src/lower-bound.js"></script>
 </head>
 
 <body>
@@ -63,6 +64,13 @@
               <use href="#x-mark" />
             </svg>に投稿
           </a>
+        </div>
+        <div id="lower-bound" hidden>
+          <span id="remaining-count" class="move-count"><span class="count-label"></span><span class="count-detail">（<img
+                class="move-point" src="./images/red-move-point.svg?2026.12.05" alt="赤い点"><span
+                class="red-count"></span>, <img class="move-point" src="./images/green-move-point.svg?2026.12.05"
+                alt="緑の点"><span class="green-count"></span>）</span></span>
+          <strong id="total-bound"></strong>
         </div>
         <div id="hint" hidden>
           <button type="button" class="savedata" id="button-hint">ヒント</button>
@@ -345,6 +353,10 @@
                     </select>
                   </label>
                   <a href="./proof/index.html#s1" target="_blank" rel="noopener noreferrer">帯とは？</a>
+                  <br>
+                  <label for="show-lower-bound">
+                    <input type="checkbox" id="show-lower-bound">手数の下限
+                  </label>
                 </div>
                 <hr class="option">
                 <label for="options-animate-turns">

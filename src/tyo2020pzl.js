@@ -63,6 +63,9 @@
   const elems = {
     currentStatus: {},
     bandDirection: { change: updateBands },
+    showLowerBound: { change: updateBands },
+    lowerBound: {},
+    totalBound: {},
     buttonHint: { click: toggleHint },
     hintText: {},
     finish: {},
@@ -1258,7 +1261,8 @@
     if (level !== 12) return;
     bands.replaceChildren();
     const direction = elems.bandDirection.selectedIndex - 1;
-    if (direction < 0) return;
+    elems.lowerBound.hidden = !elems.showLowerBound.checked;
+    if (direction < 0 && elems.lowerBound.hidden) return;
     const { pieceVertexX, pieceVertexY } = getPieceVertices();
     const x = (id) => pieceVertexX[Math.floor(id / 4)][id & 3];
     const y = (id) => pieceVertexY[Math.floor(id / 4)][id & 3];
@@ -1267,6 +1271,13 @@
       if (pairVertex[id] === -1 && x(id) < centerX) starts.push(id);
     }
     starts.sort((a, b) => y(a) - y(b));
+    if (!elems.lowerBound.hidden) {
+      const count = window.tyo2020pzl.getMoveLowerBound(starts, pairVertex, unusedFlags);
+      const remaining = count.red + count.green;
+      updateMoveCount('remaining-count', completedFlag ? '残り0手' : `残り${remaining}手以上`, count);
+      elems.totalBound.textContent = `合計${clickCount.total + remaining}手${completedFlag ? '' : '以上'}`;
+    }
+    if (direction < 0) return;
     for (let i = 0; i < 2; i++) {
       let id = starts[2 * direction + i];
       const points = [x(id), y(id)];
