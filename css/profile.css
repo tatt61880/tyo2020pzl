@@ -1,34 +1,82 @@
 .profile {
-  margin: 10px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 0.65em;
+  align-items: center;
+  padding: 10px;
+  container-type: inline-size;
   line-height: 1.5;
 }
 
-.profile-with-icon {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
+.profile-icon {
+  grid-row: span 2;
+  height: auto;
 }
 
-.profile-with-icon > div {
-  flex: 1;
+.profile-name {
+  margin: 0;
+  font-weight: bold;
 }
 
-.profile dl {
+.profile-links {
   display: grid;
-  grid-template-columns: max-content auto;
-  gap: 2px 8px;
-  margin: 2px 0 0;
-}
-
-.profile dt {
-  text-align: right;
-}
-
-.profile dd {
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 0.65em;
+  align-items: baseline;
   margin: 0;
 }
 
-.profile a {
-  white-space: nowrap;
+.profile-links dt {
+  text-align: right;
+}
+
+.profile-links dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8em;
+  align-items: baseline;
+  margin: 0;
+}
+
+.profile-links span {
+  margin: 0;
+}
+
+.profile-links a[target='_blank'] {
+  display: inline-flex;
+  gap: 0.2em;
+  align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-underline-offset: 0.15em;
+}
+
+.profile-links a[target='_blank']::after {
+  content: '↗';
+}
+
+@supports (mask: none) {
+  .profile-links a[target='_blank']::after {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    content: '';
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.5 9v5.5h-11v-11H7m0 5.5 7.5-7.5m-5.5 0h5.5V7' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+}
+
+/* エンブレム拡張ページはPCでも本文幅が400px。 */
+@container (width <= 42em) {
+  .profile-icon {
+    grid-row: auto;
+    justify-self: end;
+    width: 56px;
+  }
+
+  .profile-links {
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+  }
 }
