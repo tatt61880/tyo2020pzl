@@ -22,7 +22,7 @@ html {
   line-height: 1.94;
   color: var(--ink);
   scroll-padding-top: 1rem;
-  background: #edf4fb;
+  background-color: #edf4fb;
   text-size-adjust: 100%;
 }
 
