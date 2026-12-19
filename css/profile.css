@@ -79,12 +79,26 @@
   text-underline-offset: 0.15em;
 }
 
-.profile-links a[target='_blank']::after {
+/* 本文では前後の括弧が行末・行頭に残らないよう、リンクをインラインのままにする。 */
+a[rel~='external'] {
+  white-space: nowrap;
+  text-underline-offset: 0.15em;
+}
+
+a[rel~='external']::after {
+  display: inline-block;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.15em;
+}
+
+.profile-links a[target='_blank']::after,
+a[rel~='external']::after {
   content: '↗';
 }
 
 @supports (mask: none) {
-  .profile-links a[target='_blank']::after {
+  .profile-links a[target='_blank']::after,
+  a[rel~='external']::after {
     flex: none;
     width: 1em;
     height: 1em;
