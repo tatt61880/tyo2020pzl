@@ -23,6 +23,7 @@
 
   <script defer src="../src/emblem-step-button.js"></script>
   <script defer src="./main.js"></script>
+  <script defer src="../src/author.js"></script>
 </head>
 
 <body>
@@ -74,7 +75,9 @@
     <section aria-labelledby="author-heading">
       <h2 id="author-heading">このプログラムの作者</h2>
       <div class="profile">
-        <img class="profile-icon" src="../images/tatt61880.png" width="96" height="96" alt="Tattアイコン">
+        <button type="button" class="profile-icon" aria-label="Tattの隠し芸を再生" disabled>
+          <img src="../images/tatt61880.png" width="96" height="96" alt="Tattアイコン">
+        </button>
         <p class="profile-name">Tatt（たっと）</p>
 
         <dl class="profile-links">

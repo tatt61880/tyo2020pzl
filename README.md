@@ -48,6 +48,7 @@
 
 本体の盤面生成、操作履歴、セーブデータの読み書きは [src/tyo2020pzl.js](src/tyo2020pzl.js) にあります。
 関連ページは [proof/](proof/)、[olympic/](olympic/)、[paralympic/](paralympic/) に分かれています。両エンブレムの拡張ページは、[スタイルシート](css/emblem.css) と [増減ボタンの処理](src/emblem-step-button.js) を共有します。
+本編と両拡張ページの[作者アイコンの演出](src/author.js)は、プレイ中の盤面や手数に影響しません。
 
 リポジトリ直下で `python -m http.server 8000 --bind 127.0.0.1` を実行し、ブラウザで <http://127.0.0.1:8000/> を開きます。
 Node.jsとnpmを使い、`npm ci` の後に `npm run lint` を実行すると、HTMLの検査とJavaScript・CSSの検査および自動整形ができます。
