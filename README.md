@@ -42,7 +42,7 @@
 ## 関連ページ
 
 - [なぜ83手が最短なのか](https://tatt61880.github.io/tyo2020pzl/proof/) では、ノーマルモードで必要な手数を図と表で説明しています。
-- [オリンピック](https://tatt61880.github.io/tyo2020pzl/olympic/) と [パラリンピック](https://tatt61880.github.io/tyo2020pzl/paralympic/) のエンブレムの拡張ページでは、もとになる多角形を変えて模様を見比べられます。
+- [東京2020オリンピック・エンブレムの拡張？](https://tatt61880.github.io/tyo2020pzl/olympic/) と [東京2020パラリンピック・エンブレムの拡張](https://tatt61880.github.io/tyo2020pzl/paralympic/) では、もとになる多角形を変えて模様を見比べられます。
 
 ## ファイルの構成と動作確認
 
