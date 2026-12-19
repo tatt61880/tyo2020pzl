@@ -18,7 +18,7 @@
     }
   </script>
   <link rel="stylesheet" href="../css/ios-status-bar.css" media="screen">
-  <link rel="stylesheet" href="./main.css">
+  <link rel="stylesheet" href="../css/emblem.css">
   <link rel="stylesheet" href="../css/profile.css">
 
   <script defer src="../src/emblem-step-button.js"></script>
@@ -29,46 +29,47 @@
   <div class="ios-status-bar" aria-hidden="true"></div>
   <div id="container">
     <h1>東京2020オリンピックのエンブレムの拡張？</h1>
-    <form>
-      <canvas id="main-canvas"></canvas>
+    <div class="emblem-layout">
+      <canvas id="main-canvas" width="1200" height="1200"></canvas>
+      <div>
+        <form class="option round">
+          <div class="option-polygon round">
+            <span id="num" class="option-polygon-num"></span>
+            <input type="button" value="-6" id="button-dec">
+            <input type="button" value="+6" id="button-inc">
+          </div>
 
-      <div class="option round">
-        <div class="option-polygon round">
-          <span id="num" class="option-polygon-num"></span>
-          <input type="button" value="-6" id="button-dec">
-          <input type="button" value="+6" id="button-inc">
-        </div>
+          <label for="options-draw-style-slow">
+            <input type="radio" id="options-draw-style-slow" name="options-draw-style" value="slow" checked>
+            徐々に描画する
+          </label>
+          <label for="options-draw-style-fast">
+            <input type="radio" id="options-draw-style-fast" name="options-draw-style" value="fast">
+            一気に描画する
+          </label>
+          <br>
+          <label for="options-show-lozenges"><input type="checkbox" id="options-show-lozenges">菱形を表示</label>
+          <label for="options-type-coloring"><input type="checkbox" id="options-type-coloring">色分け表示</label>
+          <label for="options-show-all-block"><input type="checkbox" id="options-show-all-block">全ブロックを表示</label>
+        </form>
 
-        <label for="options-draw-style-slow">
-          <input type="radio" id="options-draw-style-slow" name="options-draw-style" value="slow" checked>
-          徐々に描画する
-        </label>
-        <label for="options-draw-style-fast">
-          <input type="radio" id="options-draw-style-fast" name="options-draw-style" value="fast">
-          一気に描画する
-        </label>
-        <br>
-        <label for="options-show-lozenges"><input type="checkbox" id="options-show-lozenges">菱形を表示</label>
-        <label for="options-type-coloring"><input type="checkbox" id="options-type-coloring">色分け表示</label>
-        <label for="options-show-all-block"><input type="checkbox" id="options-show-all-block">全ブロックを表示</label>
+        <h2>謝辞</h2>
+        <ul>
+          <li>エンブレム作者の野老朝雄さん（<a href="https://twitter.com/asaoTOKOLO">@asaoTOKOLO</a>）がいなければ、このプログラムが作られることはありませんでした。</li>
+          <li>Twitterでエンブレムの話題が盛り上がっていたことが、このプログラムを作成するモチベーションになりました。また、Twitter上でのエンブレム解析情報は、このプログラムを作成する上でとても参考になりました。</li>
+        </ul>
+        <p>
+          皆様に厚くお礼申し上げます。ありがとうございました。
+        </p>
+
+        <h2>リンク集</h2>
+        <ul>
+          <li><a href="../index.html">東京2020オリンピック・エンブレム・パズル</a></li>
+          <li><a href="../paralympic/index.html">東京2020パラリンピックのエンブレムの拡張</a></li>
+          <li aria-current="page">東京2020オリンピックのエンブレムの拡張？</li>
+        </ul>
       </div>
-    </form>
-
-    <h2>謝辞</h2>
-    <ul>
-      <li>エンブレム作者の野老朝雄さん（<a href="https://twitter.com/asaoTOKOLO">@asaoTOKOLO</a>）がいなければ、このプログラムが作られることはありませんでした。</li>
-      <li>Twitterでエンブレムの話題が盛り上がっていたことが、このプログラムを作成するモチベーションになりました。また、Twitter上でのエンブレム解析情報は、このプログラムを作成する上でとても参考になりました。</li>
-    </ul>
-    <p>
-      皆様に厚くお礼申し上げます。ありがとうございました。
-    </p>
-
-    <h2>リンク集</h2>
-    <ul>
-      <li><a href="../index.html">東京2020オリンピック・エンブレム・パズル</a></li>
-      <li><a href="../paralympic/index.html">東京2020パラリンピックのエンブレムの拡張</a></li>
-      <li aria-current="page">東京2020オリンピックのエンブレムの拡張？</li>
-    </ul>
+    </div>
 
     <section aria-labelledby="author-heading">
       <h2 id="author-heading">このプログラムの作者</h2>

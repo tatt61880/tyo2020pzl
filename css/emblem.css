@@ -29,10 +29,10 @@ h1,
 h2,
 h3 {
   padding: 2px 10px;
+  font-weight: bold;
 }
 
 h1 {
-  font-weight: bold;
   color: #294966;
   background-color: var(--title-bg);
 }
@@ -61,7 +61,7 @@ pre {
 }
 
 body {
-  width: 400px;
+  max-width: 600px;
   margin: auto;
   background-color: #edf4fb;
 }
@@ -71,6 +71,28 @@ body {
   margin: 0;
   line-height: 150%;
   background-color: white;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 900px) {
+  body {
+    max-width: 1000px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  .emblem-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: center;
+  }
 }
 
 input[type='radio'] {
@@ -89,23 +111,22 @@ input[type='button'] {
   border-radius: 0.5em;
 }
 
+label {
+  white-space: nowrap;
+}
+
 input,
 label {
   cursor: pointer;
 }
 
-div.round {
+.round {
   margin: 3px 5px;
   border-radius: 0.5em;
 }
 
-canvas {
-  margin: auto;
-}
-
 .option {
   padding: 5px;
-  margin: 5px;
   background-color: #ddddff;
 }
 

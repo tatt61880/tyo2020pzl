@@ -63,7 +63,15 @@
   window.onload = function () {
     initOptions();
 
+    // 描画中にウィンドウ幅が変わっても、表示サイズだけをCSSで調整する。
     elemCanvas = document.getElementById('main-canvas');
+    centerX = elemCanvas.width / 2;
+    centerY = elemCanvas.height / 2;
+    ctx = elemCanvas.getContext('2d');
+    ctx.fillStyle = '#048';
+    ctx.lineWidth = elemCanvas.width / 400; // 従来の表示幅400pxで菱形の線が1pxになる太さ
+    ctx.translate(centerX, centerY);
+
     elemDec = document.getElementById('button-dec');
     elemInc = document.getElementById('button-inc');
 
@@ -120,20 +128,6 @@
   function update() {
     clearTimeout(timerId);
     document.getElementById('num').innerHTML = `${num}角形ベース`;
-
-    let csize = document.documentElement.clientWidth;
-    if (csize <= 0) csize = 400;
-    if (csize > 400) csize = 400;
-    document.getElementById('container').setAttribute('width', csize);
-
-    elemCanvas.setAttribute('width', csize);
-    elemCanvas.setAttribute('height', csize);
-
-    centerX = elemCanvas.width / 2;
-    centerY = elemCanvas.height / 2;
-    ctx = elemCanvas.getContext('2d');
-    ctx.fillStyle = '#048';
-    ctx.translate(centerX, centerY);
 
     const scale = (centerX * 3) / 2 / num;
     if (options.drawStyle === 'slow') {
