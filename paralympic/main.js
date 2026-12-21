@@ -37,7 +37,8 @@
     radio: 2,
   };
 
-  const options = {
+  const options = {};
+  const optionSettings = {
     drawStyle: {
       id: 'options-draw-style',
       type: OptionType.radio,
@@ -83,46 +84,37 @@
 
   // オプションの初期化
   function initOptions() {
-    for (const optionName in options) {
-      const optionType = options[optionName].type;
-      const optionOnchange = options[optionName].onchange;
-      switch (optionType) {
-        case OptionType.checkbox:
-          {
-            const elem = document.getElementById(options[optionName].id);
-            options[optionName] = elem.checked;
-            elem.addEventListener(
-              'change',
-              function () {
-                options[optionName] = elem.checked;
-                optionOnchange();
-              },
-              false,
-            );
-          }
-          break;
-        case OptionType.radio:
-          {
-            const elems = document.getElementsByName(options[optionName].id);
-            for (const elem of elems) {
-              if (elem.checked) {
-                options[optionName] = elem.value;
-              }
-              elem.addEventListener(
-                'change',
-                function () {
-                  if (elem.checked) {
-                    options[optionName] = elem.value;
-                  }
-                  optionOnchange();
-                },
-                false,
-              );
-            }
-          }
-          break;
+    readOptions();
+    for (const [name, setting] of Object.entries(optionSettings)) {
+      const checkbox = setting.type === OptionType.checkbox;
+      const controls = checkbox ? [document.getElementById(setting.id)] : document.getElementsByName(setting.id);
+      for (const elem of controls) {
+        elem.addEventListener('change', () => {
+          options[name] = checkbox ? elem.checked : elem.value;
+          setting.onchange();
+        });
       }
     }
+
+    // 戻る操作でブラウザーがフォームを復元してから描き直す。
+    window.addEventListener('pageshow', () => {
+      requestAnimationFrame(() => {
+        if (readOptions()) update();
+      });
+    });
+  }
+
+  function readOptions() {
+    let changed = false;
+    for (const [name, { id, type }] of Object.entries(optionSettings)) {
+      const value =
+        type === OptionType.checkbox ? document.getElementById(id).checked : document.querySelector(`input[name="${id}"]:checked`).value;
+      if (options[name] !== value) {
+        changed = true;
+        options[name] = value;
+      }
+    }
+    return changed;
   }
 
   function update() {
