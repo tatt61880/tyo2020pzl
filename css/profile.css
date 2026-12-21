@@ -85,20 +85,33 @@ a[rel~='external'] {
   text-underline-offset: 0.15em;
 }
 
-a[rel~='external']::after {
+/* 長いアカウント名は必要なときだけ途中で折り返し、末尾と記号を離さない。 */
+a[rel~='external'].long-handle {
+  white-space: normal;
+}
+
+.long-handle span {
+  margin: 0;
+  white-space: nowrap;
+}
+
+a[rel~='external']:not(.long-handle)::after,
+.long-handle span::after {
   display: inline-block;
   margin-inline-start: 0.2em;
   vertical-align: -0.15em;
 }
 
 .profile-links a[target='_blank']::after,
-a[rel~='external']::after {
+a[rel~='external']:not(.long-handle)::after,
+.long-handle span::after {
   content: '↗';
 }
 
 @supports (mask: none) {
   .profile-links a[target='_blank']::after,
-  a[rel~='external']::after {
+  a[rel~='external']:not(.long-handle)::after,
+  .long-handle span::after {
     flex: none;
     width: 1em;
     height: 1em;
