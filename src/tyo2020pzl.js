@@ -751,9 +751,9 @@
         button.setPointerCapture(event.pointerId);
         startRepeat(button, event);
       });
-      // ポインターは押した時点で処理済み。キーボードや支援技術からのクリックも受け付ける。
+      // 初回のタップでも detail が 0 になることがある。ポインターは押した時点で処理済み。
       button.addEventListener('click', (event) => {
-        if (event.detail === 0) stepButton(button);
+        if (event.detail === 0 && !event.pointerType) stepButton(button);
       });
     }
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {

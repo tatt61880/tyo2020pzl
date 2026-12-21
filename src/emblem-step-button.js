@@ -55,7 +55,7 @@
     });
     // ポインターとキーは押した時点で処理済み。支援技術などからのクリックはここで受け付ける。
     button.addEventListener('click', (event) => {
-      if (event.detail === 0) step();
+      if (event.detail === 0 && !event.pointerType) step();
     });
     button.addEventListener('blur', stop);
     window.addEventListener('blur', stop);
