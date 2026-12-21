@@ -59,6 +59,8 @@
     });
     button.addEventListener('blur', stop);
     window.addEventListener('blur', stop);
+    window.matchMedia('(orientation: portrait)').addEventListener('change', stop);
+    window.screen.orientation?.addEventListener('change', stop);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stop();
     });

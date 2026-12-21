@@ -105,7 +105,7 @@ input[type='button'] {
   font-size: 150%;
   font-weight: bold;
   color: #294966;
-  touch-action: manipulation;
+  touch-action: none;
   background-color: #f0f4f8;
   border: 2px solid #657d93;
   border-radius: 0.5em;

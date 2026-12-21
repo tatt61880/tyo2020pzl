@@ -748,6 +748,7 @@
         if (!event.isPrimary || event.button !== 0) return;
         event.preventDefault();
         button.focus({ preventScroll: true });
+        // ボタンの外でも、押し始めた指を離すまで長押しを続ける。
         button.setPointerCapture(event.pointerId);
         startRepeat(button, event);
       });
@@ -808,6 +809,8 @@
       }
     });
     window.addEventListener('blur', stopRepeat);
+    window.matchMedia('(orientation: portrait)').addEventListener('change', stopRepeat);
+    window.screen.orientation?.addEventListener('change', stopRepeat);
   }
 
   function init() {
