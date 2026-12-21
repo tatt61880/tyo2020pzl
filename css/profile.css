@@ -92,10 +92,6 @@
   object-fit: contain;
 }
 
-.profile-links .x-logo {
-  filter: brightness(0);
-}
-
 /* 本文では前後の括弧が行末・行頭に残らないよう、リンクをインラインのままにする。 */
 a[rel~='external'] {
   white-space: nowrap;
