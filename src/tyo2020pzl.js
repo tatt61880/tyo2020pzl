@@ -140,7 +140,7 @@
   const targetCys = [];
   const targetUnusedFlags = [];
 
-  const myImg = new Image();
+  let pendingImageUrl = null;
   let bShapeImage = false;
   let imageUrl = null;
 
@@ -187,13 +187,18 @@
 
   function loadShapeImage(file, restoring = false) {
     if (!file) return;
-    removeShapeImage();
-    const selected = document.querySelector('input[name="options-shape"]:checked');
-    if (selected) selected.checked = false;
+    // 読み込みが成功するまでは今の模様とそのURLを保持する。
+    cancelPendingImage();
+    const myImg = new Image();
     const blobUrl = window.URL.createObjectURL(file);
-    imageUrl = blobUrl;
+    pendingImageUrl = blobUrl;
     myImg.onload = function () {
-      if (imageUrl !== blobUrl) return;
+      if (pendingImageUrl !== blobUrl) return;
+      pendingImageUrl = null;
+      removeShapeImage();
+      imageUrl = blobUrl;
+      const selected = document.querySelector('input[name="options-shape"]:checked');
+      if (selected) selected.checked = false;
       bShapeImage = true;
       myImg.alt = '';
       myImg.title = file.name;
@@ -201,8 +206,9 @@
       draw();
     };
     myImg.onerror = function () {
-      if (imageUrl !== blobUrl) return;
-      onOptionShapeChanged();
+      if (pendingImageUrl !== blobUrl) return;
+      cancelPendingImage();
+      document.getElementById('my-file').value = '';
       if (!restoring) window.alert('この画像を読み込めませんでした。別の画像を選択してください。');
     };
     myImg.src = blobUrl;
@@ -332,7 +338,7 @@
           updateTargetLocation();
           draw();
         }
-        if (!imageUrl) {
+        if (!imageUrl && !pendingImageUrl) {
           // ブラウザーがファイルの選択を復元しなかった場合は、通常の模様に戻す。
           const file = document.getElementById('my-file').files[0];
           if (file) loadShapeImage(file, true);
@@ -2184,10 +2190,14 @@
     if (delta !== 0) window.scrollBy(0, delta);
   }
 
+  function cancelPendingImage() {
+    if (pendingImageUrl !== null) window.URL.revokeObjectURL(pendingImageUrl);
+    pendingImageUrl = null;
+  }
+
   function removeShapeImage() {
+    cancelPendingImage();
     bShapeImage = false;
-    myImg.onload = null;
-    myImg.onerror = null;
     if (imageUrl !== null) window.URL.revokeObjectURL(imageUrl);
     imageUrl = null;
   }
