@@ -173,6 +173,14 @@
     initCopyButton(elems.buttonCopyText, () => elems.textareaSavedata.value);
     initCopyButton(elems.buttonCopyUrl, () => boardUrl(dataCurrent));
 
+    // 縦横の切り替えで訂正中の欄が見えなくなったときだけ表示位置を補う。
+    window.matchMedia('(orientation: portrait)').addEventListener('change', () => {
+      const textarea = elems.textareaSavedata;
+      if (document.activeElement === textarea && textarea.selectionStart !== textarea.selectionEnd) {
+        textarea.scrollIntoView({ block: 'nearest' });
+      }
+    });
+
     const myFile = document.getElementById('my-file');
     myFile.addEventListener('change', () => loadShapeImage(myFile.files[0]));
   }
