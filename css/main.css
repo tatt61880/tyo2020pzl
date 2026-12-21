@@ -7,6 +7,7 @@ html {
   margin: 0;
   font-family: Meiryo, Arial, Verdana, 'Hiragino Kaku Gothic Pro', Osaka, 'MS PGothic', sans-serif;
   font-size: 14px;
+  scroll-padding-top: var(--header-height, 42px);
 }
 
 p,
@@ -37,23 +38,52 @@ h6 {
   font-weight: normal;
 }
 
-h1 {
-  display: flex;
-  gap: 8px;
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 6px;
   align-items: center;
-  justify-content: space-between;
-  font-size: 1.3em;
-  font-weight: bold;
-  color: #163b60;
+  padding: 1px 10px 1px 1px;
+  touch-action: manipulation;
   background-color: var(--title-bg);
 }
 
+.page-header img {
+  background-color: white;
+}
+
+h1 {
+  justify-self: start;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+  line-height: 1.14;
+  color: #163b60;
+}
+
+#page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: none;
+}
+
+#page-title:focus-visible {
+  outline-offset: -2px;
+}
+
 h1 span {
-  display: inline-block;
   margin: 0;
 }
 
 #title-level {
+  justify-self: end;
   font-size: 1rem;
   color: #456581;
   white-space: nowrap;
