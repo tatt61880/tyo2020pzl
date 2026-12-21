@@ -2041,16 +2041,20 @@
       else if (char === '.') id = null;
       else if (char === '(') {
         const end = dataStr.indexOf(')', i + 1);
-        const digits = dataStr.slice(i + 1, end);
+        const digits = end === -1 ? '' : dataStr.slice(i + 1, end);
         if (end === -1 || !/^\d+$/.test(digits) || !Number.isSafeInteger(Number(digits))) {
-          throw new Error(`${i + 1}文字目からの括弧内には整数を指定し、閉じ括弧を付けてください。`);
+          throw Object.assign(new Error(`${i + 1}文字目からの括弧内には整数を指定し、閉じ括弧を付けてください。`), {
+            start,
+            end: end === -1 ? dataStr.length : end + 1,
+          });
         }
         id = Number(digits);
         i = end;
       } else {
-        throw new Error(`${i + 1}文字目（${char}）が想定外です。`);
+        const invalid = String.fromCodePoint(dataStr.codePointAt(i));
+        throw Object.assign(new Error(`${i + 1}文字目（${invalid}）が想定外です。`), { start, end: start + invalid.length });
       }
-      moves.push({ id, position: start + 1 });
+      moves.push({ id, start, end: i + 1 });
     }
     return moves;
   }
@@ -2065,14 +2069,25 @@
     }
   }
 
+  function showInvalidMove(dataStr, { start, end }, message) {
+    window.alert(message);
+    const textarea = elems.textareaSavedata;
+    if (textarea.value !== dataStr || start === undefined) return;
+    setSectionExpanded('savedata', true);
+    setSectionExpanded('savedata-str', true);
+    textarea.focus();
+    textarea.setSelectionRange(start, end);
+    textarea.scrollIntoView({ block: 'nearest' });
+  }
+
   function loadData(dataStr, index = null) {
     stopAutoMoves();
     let moves;
     try {
       moves = parseSavedata(dataStr);
     } catch (error) {
-      window.alert(error.message);
       refreshState({ updateText: false });
+      showInvalidMove(dataStr, error, error.message);
       return false;
     }
     const previous = {
@@ -2100,7 +2115,7 @@
         historyIndex = previous.index;
         calcClickPoints();
         refreshState({ updateText: false });
-        window.alert(`${move.position}文字目の操作は、この盤面では使えません。読み込む前の状態を保持しました。`);
+        showInvalidMove(dataStr, move, `${move.start + 1}文字目の操作は、この盤面では使えません。読み込む前の状態を保持しました。`);
         return false;
       }
       movePieces(id);
