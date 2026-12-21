@@ -262,7 +262,9 @@
       draft: text === dataCurrent ? null : text,
     };
     try {
-      window.history.replaceState({ ...window.history.state, puzzle: state }, '');
+      const entry = window.navigation?.currentEntry;
+      if (entry) window.navigation.updateCurrentEntry({ state: { ...entry.getState(), puzzle: state } });
+      else window.history.replaceState({ ...window.history.state, puzzle: state }, '');
     } catch (error) {
       console.warn('ページ履歴に手順を保存できませんでした。', error);
     }
@@ -315,11 +317,12 @@
     init();
     const maxLength = 10000;
     const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-    const entry = returning ? window.history.state?.puzzle : null;
+    const entry = returning ? (window.navigation?.currentEntry?.getState()?.puzzle ?? window.history.state?.puzzle) : null;
     const saved =
       entry?.level === level && typeof entry.moves === 'string' && Number.isInteger(entry.index) && entry.index >= 0 ? entry : null;
     if (saved) dataLoad = saved.moves;
-    window.addEventListener('pagehide', savePageState);
+    // WebKit では pagehide の時点で replaceState しても移動前の履歴に反映されない。
+    window.addEventListener(window.navigation?.currentEntry ? 'pagehide' : 'beforeunload', savePageState);
     window.addEventListener(
       'pageshow',
       (event) => {
