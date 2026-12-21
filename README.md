@@ -44,6 +44,10 @@
 - [なぜ83手が最短なのか](https://tatt61880.github.io/tyo2020pzl/proof/) では、ノーマルモードで必要な手数を図と表で説明しています。
 - [東京2020オリンピック・エンブレムの拡張？](https://tatt61880.github.io/tyo2020pzl/olympic/) と [東京2020パラリンピック・エンブレムの拡張](https://tatt61880.github.io/tyo2020pzl/paralympic/) では、もとになる多角形を変えて模様を見比べられます。
 
+## 作者欄のロゴ
+
+[X](https://about.x.com/ja/who-we-are/brand-toolkit)、[Bluesky](https://bsky.social/about/support/icons)、[GitHub](https://brand.github.com/foundations/logo) のロゴの権利は各社に帰属します。
+
 ## ファイルの構成と動作確認
 
 本体の盤面生成、操作履歴、セーブデータの読み書きは [src/tyo2020pzl.js](src/tyo2020pzl.js) にあります。
