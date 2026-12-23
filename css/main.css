@@ -51,8 +51,16 @@ h6 {
   background-color: var(--title-bg);
 }
 
+#emblem-icon {
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  background: white;
+  border: 0;
+}
+
 .page-header img {
-  background-color: white;
+  display: block;
 }
 
 h1 {
@@ -79,6 +87,7 @@ h1 {
   text-decoration: none;
 }
 
+#emblem-icon:focus-visible,
 #page-title:focus-visible {
   outline-offset: -2px;
 }

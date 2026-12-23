@@ -1,16 +1,6 @@
 (function () {
   'use strict';
 
-  const button = document.querySelector('.profile-icon');
-  const icon = button.querySelector('img');
-
-  function enable() {
-    if (icon.naturalWidth === 96 && icon.naturalHeight === 96) button.disabled = false;
-  }
-  if (icon.complete) enable();
-  else icon.addEventListener('load', enable, { once: true });
-  button.addEventListener('click', play);
-
   // 記録集の83手解（ChatGPT 6 Pro）。レベル12の盤面と同じ600×600の座標で、
   // 完成形の15枚を120度ずつ回して全45枚を描く。先頭3枚だけが最後の一手で動く。
   const pieces = [
@@ -39,7 +29,42 @@
   const [iconX, iconY] = [204, 174];
   const turnStart = 1.18;
   const turnEnd = 1.74;
+  const turn120 = (2 * Math.PI) / 3;
   const navy = '#004080';
+
+  // [ピース番号, 上側の扇形に移す120度回転の回数]。奥から順に置き、着地済みのピースを隠さない。
+  const beats = [
+    [7, 0],
+    [14, 1],
+    [12, 0],
+    [5, -1],
+    [8, 1],
+    [10, -1],
+    [9, 1],
+    [2, 0],
+    [4, 1],
+    [13, -1],
+    [0, 0],
+    [6, 0],
+    [1, 0],
+    [11, 0],
+    [3, 0],
+  ];
+
+  bind('.profile-icon', 96, { x: iconX, y: iconY, size: 192, paint: draw, still: 2.57 });
+  bind('#emblem-icon', 100, { x: 0, y: 0, size: 600, paint: assemble, still: 3.5 });
+
+  function bind(selector, pixels, animation) {
+    const button = document.querySelector(selector);
+    if (!button) return; // 拡張ページには作者アイコンのみ。
+    const icon = button.querySelector('img');
+    function enable() {
+      if (icon.naturalWidth === pixels && icon.naturalHeight === pixels) button.disabled = false;
+    }
+    if (icon.complete) enable();
+    else icon.addEventListener('load', enable, { once: true });
+    button.addEventListener('click', () => play(icon, animation));
+  }
 
   function ease(t) {
     const u = Math.min(1, Math.max(0, t));
@@ -54,31 +79,60 @@
     return a + (b - a) * t;
   }
 
+  function tile(ctx, i, tilt = 0) {
+    const [x, y, angle, type] = pieces[i];
+    const [w, h] = sizes[type];
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((angle * Math.PI) / 180 + tilt);
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+
+  function assemble(ctx, t) {
+    const spread = ease((t + 0.2) / 0.39);
+    const scale = 1 - 0.34 * spread * (1 - ease((t - 2.91) / 0.45));
+    ctx.clearRect(-20, -20, 640, 640);
+    ctx.save();
+    ctx.translate(300, 300);
+    ctx.scale(scale, scale);
+    for (let k = 0; k < 3; k++) {
+      for (const [beat, [i, turn]] of beats.entries()) {
+        const movement = (t - 0.24 - beat * 0.16) / 0.4;
+        const distance = spread * (1 - ease(movement));
+        const light = arc(movement);
+        const red = Math.round(121 * distance * (1 - light));
+        const green = Math.round(64 + 110 * distance + 39 * light);
+        const blue = Math.round(128 + 91 * distance + 62 * light);
+        ctx.fillStyle = `rgb(${red} ${green} ${blue})`;
+        ctx.save();
+        ctx.translate(0, -160 * distance);
+        ctx.rotate(turn * turn120);
+        ctx.translate(-300, -300);
+        tile(ctx, i, 0.45 * light ** 2);
+        ctx.restore();
+      }
+      ctx.rotate(turn120);
+    }
+    ctx.restore();
+  }
+
   function emblem(ctx, t) {
     const turn = ease((t - turnStart) / (turnEnd - turnStart));
     const glow = ease((t - turnEnd) / 0.34);
     ctx.save();
     ctx.fillStyle = `rgb(0 ${Math.round(mix(126, 64, glow))} ${Math.round(mix(202, 128, glow))})`;
-    function tile(i) {
-      const [x, y, angle, type] = pieces[i];
-      const [w, h] = sizes[type];
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate((angle * Math.PI) / 180);
-      ctx.fillRect(-w / 2, -h / 2, w, h);
-      ctx.restore();
-    }
     for (let k = 0; k < 3; k++) {
-      for (let i = k === 0 ? 3 : 0; i < pieces.length; i++) tile(i);
+      for (let i = k === 0 ? 3 : 0; i < pieces.length; i++) tile(ctx, i);
       ctx.translate(300, 300);
-      ctx.rotate((2 * Math.PI) / 3);
+      ctx.rotate(turn120);
       ctx.translate(-300, -300);
     }
     ctx.translate(pivotX, pivotY);
     ctx.rotate((turn - 1) * Math.PI);
     ctx.translate(-pivotX, -pivotY);
     ctx.fillStyle = navy;
-    for (let i = 0; i < 3; i++) tile(i);
+    for (let i = 0; i < 3; i++) tile(ctx, i);
     ctx.restore();
     if (t < 1.22) {
       ctx.save();
@@ -108,7 +162,7 @@
     ctx.restore();
   }
 
-  function draw(ctx, icon, t) {
+  function draw(ctx, t, icon) {
     const launch = (t - 0.52) / 0.61;
     const back = (t - 1.69) / 0.55;
     const hop = arc((t - 2.32) / 0.52);
@@ -208,10 +262,10 @@
     }
   }
 
-  function play() {
+  function play(icon, animation) {
     if (document.querySelector('.author-move')) return;
     const rect = icon.getBoundingClientRect();
-    const initial = rect.width / 192;
+    const initial = rect.width / animation.size;
     const zoom = Math.min(1, (window.innerWidth - 12) / 640, (window.innerHeight - 12) / 640);
     if (zoom <= 0) return;
 
@@ -249,7 +303,10 @@
       { signal, capture: true },
     );
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    motion.addEventListener('change', stop, { signal });
+    document.addEventListener('visibilitychange', stop, { signal });
+    const reduced = motion.matches;
     const transition = 0.32;
     const duration = 2 * transition + 3.73;
     const start = performance.now();
@@ -264,11 +321,11 @@
       }
       const amount = reduced ? 1 : ease(Math.min(elapsed, duration - elapsed) / transition);
       // 盤面内のアイコンの左上と元の画像を合わせてから中央へ。
-      const x = mix(rect.left - (iconX + 20) * initial, (window.innerWidth - 640 * zoom) / 2, amount);
-      const y = mix(rect.top - (iconY + 20) * initial, (window.innerHeight - 640 * zoom) / 2, amount);
+      const x = mix(rect.left - (animation.x + 20) * initial, (window.innerWidth - 640 * zoom) / 2, amount);
+      const y = mix(rect.top - (animation.y + 20) * initial, (window.innerHeight - 640 * zoom) / 2, amount);
       stage.style.backgroundColor = `rgb(255 255 255 / ${amount})`;
       canvas.style.transform = `translate(${x}px, ${y}px) scale(${mix(initial, zoom, amount)})`;
-      draw(ctx, icon, reduced ? 2.57 : elapsed - transition);
+      animation.paint(ctx, reduced ? animation.still : elapsed - transition, icon);
       if (reduced) frame = window.setTimeout(stop, 1200);
       else frame = requestAnimationFrame(tick);
     }
