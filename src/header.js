@@ -8,6 +8,9 @@
     document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
   }).observe(header);
 
+  // 証明ページから本編へ移動するリンクは、スクロール後もそのまま使う。
+  if (title.hasAttribute('href')) return;
+
   function updateTitleLink() {
     title.toggleAttribute('href', window.scrollY > 0);
   }

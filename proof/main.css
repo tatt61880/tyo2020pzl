@@ -21,7 +21,7 @@ html {
   font-size: 17px;
   line-height: 1.94;
   color: var(--ink);
-  scroll-padding-top: 1rem;
+  scroll-padding-top: calc(var(--header-height, 42px) + 1rem);
   background-color: #edf4fb;
   text-size-adjust: 100%;
 }
@@ -37,14 +37,31 @@ article {
   background: white;
 }
 
-.eyebrow {
-  padding: 0.62rem 2rem;
+.page-header {
   margin: 0 -2rem 1.1rem;
-  font-size: 0.83rem;
-  font-weight: 600;
-  color: var(--muted);
-  letter-spacing: 0.045em;
-  background: var(--title-bg);
+  font-size: 14px;
+}
+
+.proof-icon {
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+}
+
+.proof-icon > * {
+  grid-area: 1 / 1;
+}
+
+:where(.proof-icon) span {
+  padding-bottom: 4px;
+  font:
+    bold 12px/1 Arial,
+    sans-serif;
+  pointer-events: none;
+}
+
+.mode-short {
+  display: none;
 }
 
 h1,
@@ -164,8 +181,8 @@ nav a {
   color: var(--accent);
 }
 
-.eyebrow a {
-  color: var(--navy);
+#page-title:hover {
+  text-decoration: underline;
 }
 
 a:hover {
@@ -544,11 +561,6 @@ footer {
   border-top: 1px solid var(--border);
 }
 
-.eyebrow span {
-  display: inline-block;
-  margin-left: 1em;
-}
-
 .cs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -595,11 +607,16 @@ footer {
     padding: 0 1.1rem 2rem;
   }
 
-  .eyebrow {
-    padding: 0.6rem 1.1rem;
+  .page-header {
     margin: 0 -1.1rem 1rem;
-    font-size: 0.79rem;
-    letter-spacing: 0.01em;
+  }
+
+  .mode-name {
+    display: none;
+  }
+
+  .mode-short {
+    display: inline;
   }
 
   h1 {
@@ -700,11 +717,6 @@ footer {
   li {
     padding: 0;
   }
-
-  .eyebrow span {
-    display: block;
-    margin-left: 0;
-  }
 }
 
 @page {
@@ -743,9 +755,27 @@ footer {
     margin: 0;
   }
 
-  .eyebrow {
+  .page-header {
     padding: 0.3rem 0.75rem;
     margin: 0;
+    font-size: 0.83rem;
+    font-weight: 600;
+    line-height: 1.62;
+    color: var(--muted);
+    letter-spacing: 0.045em;
+    background: var(--title-bg);
+  }
+
+  .page-header a {
+    color: var(--navy);
+  }
+
+  #title-level {
+    margin-left: 1em;
+  }
+
+  .proof-icon {
+    display: none;
   }
 
   h1 {
