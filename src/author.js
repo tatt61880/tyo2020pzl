@@ -56,7 +56,7 @@
 
   function bind(selector, pixels, animation) {
     const button = document.querySelector(selector);
-    if (!button) return; // 拡張ページには作者アイコンのみ。
+    if (!button) return; // 拡張ページでアニメーションするのは作者アイコンのみ。
     const icon = button.querySelector('img');
     function enable() {
       if (icon.naturalWidth === pixels && icon.naturalHeight === pixels) button.disabled = false;

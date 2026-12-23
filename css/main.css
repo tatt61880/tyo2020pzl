@@ -1,13 +1,10 @@
 @charset "UTF-8";
 
 html {
-  --title-bg: #dbeafe;
-
   padding: 0;
   margin: 0;
   font-family: Meiryo, Arial, Verdana, 'Hiragino Kaku Gothic Pro', Osaka, 'MS PGothic', sans-serif;
   font-size: 14px;
-  scroll-padding-top: var(--header-height, 42px);
 }
 
 p,
@@ -36,71 +33,6 @@ h6 {
   margin: 0;
   font-size: 1em;
   font-weight: normal;
-}
-
-.page-header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  gap: 6px;
-  align-items: center;
-  padding: 1px 10px 1px 1px;
-  touch-action: manipulation;
-  background-color: var(--title-bg);
-}
-
-#emblem-icon {
-  padding: 0;
-  appearance: none;
-  cursor: pointer;
-  background: white;
-  border: 0;
-}
-
-.page-header img {
-  display: block;
-}
-
-h1 {
-  padding: 0;
-  container-type: inline-size;
-  font-size: 1.25rem;
-  font-weight: bold;
-  line-height: 1.14;
-  color: #163b60;
-}
-
-#page-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  align-items: center;
-  width: fit-content;
-  min-height: 40px;
-
-  /* アイコンとレベル表示の間に題名を収め、文字を拡大したときは折り返せるようにする。 */
-  font-size: clamp(0.85rem, 4.9cqi, 1em);
-  color: inherit;
-  letter-spacing: clamp(-0.08em, 4.7cqi - 1em, 0px);
-  text-decoration: none;
-}
-
-#emblem-icon:focus-visible,
-#page-title:focus-visible {
-  outline-offset: -2px;
-}
-
-h1 span {
-  margin: 0;
-}
-
-#title-level {
-  justify-self: end;
-  font-size: clamp(0.85rem, 3.2vw, 1rem);
-  color: #456581;
-  white-space: nowrap;
 }
 
 h2 {

@@ -19,8 +19,10 @@
   </script>
   <link rel="stylesheet" href="../css/ios-status-bar.css" media="screen">
   <link rel="stylesheet" href="../css/emblem.css">
+  <link rel="stylesheet" href="../css/header.css">
   <link rel="stylesheet" href="../css/profile.css">
 
+  <script defer src="../src/header.js"></script>
   <script defer src="../src/emblem-step-button.js"></script>
   <script defer src="./main.js"></script>
   <script defer src="../src/author.js"></script>
@@ -29,7 +31,10 @@
 <body>
   <div class="ios-status-bar" aria-hidden="true"></div>
   <div id="container">
-    <h1>東京2020パラリンピック・エンブレムの拡張</h1>
+    <header class="page-header">
+      <img src="../images/para.svg?2026.12.05" width="40" height="40" alt="">
+      <h1 id="upper-title"><a id="page-title"><span>東京2020パラリンピック・</span><span>エンブレムの拡張</span></a></h1>
+    </header>
     <div class="emblem-layout">
       <canvas id="main-canvas" width="1200" height="1200"></canvas>
       <div>
