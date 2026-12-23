@@ -51,6 +51,17 @@
   list-style: none;
 }
 
+@media (width > 42em) {
+  .profile-icon {
+    grid-row: span 2;
+    width: 100px;
+  }
+
+  .profile-links {
+    grid-column: auto;
+  }
+}
+
 /* 2つ目以降のリンクは、折り返してもアカウント名の左端にそろえる。 */
 .profile-links li {
   display: flex;
