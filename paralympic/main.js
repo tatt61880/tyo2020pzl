@@ -52,6 +52,8 @@
     },
   };
 
+  window.initExpansionIcon?.(numDiff, createLayout, position);
+
   window.onload = function () {
     initOptions();
 
