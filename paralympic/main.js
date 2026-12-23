@@ -13,20 +13,11 @@
   const numMin = 4;
   const numMax = 150;
 
-  let rotX = 0;
-  let rotY = 0;
-
   let countStep1 = 0;
   let countStep2 = 0;
   const countStep2Total = 30;
 
-  const rects = [];
-  const rots = [];
-  const cxs = [];
-  const cys = [];
-  const removeFlags = [];
-  const rotateFlags = [];
-
+  let layout;
   let timerId;
 
   let centerX;
@@ -121,7 +112,6 @@
     clearTimeout(timerId);
     document.getElementById('num').innerHTML = `${num}角形ベース`;
 
-    const scale = (centerX * 3) / 2 / num;
     if (options.drawStyle === 'slow') {
       countStep1 = 0;
       countStep2 = -10;
@@ -129,6 +119,15 @@
       countStep2 = countStep2Total + 1;
     }
 
+    layout = createLayout(num, centerX, centerY);
+    drawFrame();
+  }
+
+  // 描画の進行やフォームの設定に依存しない、1つの多角形の配置。
+  function createLayout(num, centerX, centerY) {
+    const pieces = [];
+    const rects = [];
+    const scale = (centerX * 3) / 2 / num;
     const points = [];
     for (let i = 0; i < num; i++) {
       points[i] = {
@@ -166,10 +165,8 @@
       );
     }
 
-    {
-      rotX = centerX;
-      rotY = (Math.pow(Math.pow(radius2[num / 2 - 1], 2.0) - Math.pow(radius[0] / 2.0, 2.0), 0.5) + rects[0].h / 2.0) / 2.0 + centerY;
-    }
+    const rotX = centerX;
+    const rotY = (Math.pow(Math.pow(radius2[num / 2 - 1], 2.0) - Math.pow(radius[0] / 2.0, 2.0), 0.5) + rects[0].h / 2.0) / 2.0 + centerY;
 
     for (let j = 0; j < num / 2 - 1; j++) {
       for (let i = 0; i < num; i++) {
@@ -188,24 +185,35 @@
         const cx = radius[j] * Math.cos(rot) + centerX;
         const cy = radius[j] * Math.sin(rot) + centerY;
 
-        const idx = i * num + j;
-        cxs[idx] = cx;
-        cys[idx] = cy;
-        rots[idx] = rot;
-        removeFlags[idx] = removeFlag;
-        rotateFlags[idx] = rotateFlag;
+        pieces.push({ cx, cy, rot, w: rects[j].w, h: rects[j].h, removeFlag, rotateFlag });
       }
     }
-    drawFrame();
+    return { pieces, rotX, rotY };
   }
 
-  function drawRect(idx) {
-    const rectType = idx % num;
-    const removeFlag = removeFlags[idx];
-    const rotateFlag = rotateFlags[idx];
-    let cx = cxs[idx];
-    let cy = cys[idx];
-    let rot = rots[idx];
+  function position(pattern, piece, step2 = countStep2Total + 1) {
+    const { rotX, rotY } = pattern;
+    const { w, h, rotateFlag } = piece;
+    let { cx, cy, rot } = piece;
+    if (rotateFlag && step2 > 0) {
+      let rotAdd;
+      if (step2 > countStep2Total) {
+        rotAdd = Math.PI;
+      } else {
+        rotAdd = (Math.PI * step2) / countStep2Total;
+      }
+      const cxOld = cx;
+      const cyOld = cy;
+      cx = (cxOld - rotX) * Math.cos(rotAdd) + (cyOld - rotY) * Math.sin(-rotAdd) + rotX;
+      cy = (cxOld - rotX) * Math.sin(rotAdd) + (cyOld - rotY) * Math.cos(rotAdd) + rotY;
+      rot += rotAdd;
+    }
+    return { cx, cy, rot, w, h };
+  }
+
+  function drawRect(piece) {
+    const { removeFlag, rotateFlag } = piece;
+    const { cx, cy, rot, w, h } = position(layout, piece, countStep2);
 
     ctx.save();
     if (removeFlag) {
@@ -228,19 +236,6 @@
       if (options.typeColoring) {
         ctx.fillStyle = '#8fb';
       }
-      if (countStep2 > 0) {
-        let rotAdd;
-        if (countStep2 > countStep2Total) {
-          rotAdd = Math.PI;
-        } else {
-          rotAdd = (Math.PI * countStep2) / countStep2Total;
-        }
-        const cxOld = cx;
-        const cyOld = cy;
-        cx = (cxOld - rotX) * Math.cos(rotAdd) + (cyOld - rotY) * Math.sin(-rotAdd) + rotX;
-        cy = (cxOld - rotX) * Math.sin(rotAdd) + (cyOld - rotY) * Math.cos(rotAdd) + rotY;
-        rot += rotAdd;
-      }
     } else {
       if (options.typeColoring) {
         ctx.fillStyle = '#8bf';
@@ -250,15 +245,15 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.translate(cx, cy);
     ctx.rotate(rot);
-    ctx.fillRect(-rects[rectType].w / 2, -rects[rectType].h / 2, rects[rectType].w, rects[rectType].h);
+    ctx.fillRect(-w / 2, -h / 2, w, h);
 
     if (options.showLozenges) {
       ctx.strokeStyle = colorLozenge;
       ctx.beginPath();
-      ctx.moveTo(0, rects[rectType].h);
-      ctx.lineTo(rects[rectType].w, 0);
-      ctx.lineTo(0, -rects[rectType].h);
-      ctx.lineTo(-rects[rectType].w, 0);
+      ctx.moveTo(0, h);
+      ctx.lineTo(w, 0);
+      ctx.lineTo(0, -h);
+      ctx.lineTo(-w, 0);
       ctx.closePath();
       ctx.stroke();
     }
@@ -269,13 +264,9 @@
     ctx.clearRect(-centerX, -centerY, elemCanvas.width, elemCanvas.height);
     const isSlow = options.drawStyle === 'slow';
 
-    for (let j = 0; j < num / 2 - 1; j++) {
-      for (let i = 0; i < num; i++) {
-        if (isSlow && j * num + i >= countStep1) {
-          return false;
-        }
-        drawRect(i * num + j);
-      }
+    for (let i = 0; i < layout.pieces.length; i++) {
+      if (isSlow && i >= countStep1) return false;
+      drawRect(layout.pieces[i]);
     }
     return true;
   }
