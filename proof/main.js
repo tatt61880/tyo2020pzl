@@ -100,3 +100,48 @@
     showTable(picker.value);
   });
 })();
+
+(function () {
+  'use strict';
+
+  const duration = 3;
+  window.initIconAnimation?.('#proof-icon', { paint, duration, still: duration / 2 });
+
+  function ease(t) {
+    const u = Math.min(1, Math.max(0, t));
+    return u * u * (3 - 2 * u);
+  }
+
+  function paint(ctx, time, icon) {
+    const t = Math.min(time, duration - time);
+    ctx.clearRect(-20, -20, 640, 640);
+    ctx.drawImage(icon, 0, 0, 600, 600);
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.translate(300, 270);
+    const navy = '#163b60';
+
+    // 左右の数字を少しずらして裏返し、それぞれ赤と緑の手数に替える。
+    function flip(side, delay, digit, count, color) {
+      const u = ease((t - delay) / 0.72);
+      const turn = Math.cos(Math.PI * u);
+      const size = 180 - 100 * u;
+      ctx.save();
+      ctx.translate(side * (50 + 26 * u), -60 * u * (1 - u));
+      ctx.scale(Math.abs(turn), 1);
+      ctx.font = 'bold ' + size + 'px Arial, sans-serif';
+      ctx.fillStyle = turn > 0 ? navy : color;
+      ctx.fillText(turn > 0 ? digit : count, 0, size * 0.35);
+      ctx.restore();
+    }
+
+    flip(-1, 0.2, '8', '63', '#cf2337');
+    flip(1, 0.32, '3', '20', '#00773b');
+    const plus = ease((t - 0.68) / 0.36);
+    ctx.fillStyle = navy;
+    ctx.scale(plus, plus);
+    ctx.fillRect(-18, -4, 36, 8);
+    ctx.fillRect(-4, -18, 8, 36);
+    ctx.restore();
+  }
+})();

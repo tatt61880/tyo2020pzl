@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../css/header.css" media="screen">
   <link rel="stylesheet" href="./main.css">
   <script defer src="../src/header.js"></script>
+  <script defer src="../src/icon-animation.js"></script>
   <script defer src="./main.js"></script>
 </head>
 
@@ -28,10 +29,12 @@
   <main>
     <article id="top">
       <div class="page-header">
-        <span class="proof-icon" aria-hidden="true">
-          <img src="../images/olym.svg?2026.12.05" width="40" height="40" alt="">
-          <span>83</span>
-        </span>
+        <button type="button" id="proof-icon" aria-label="83手が赤の63手と緑の20手に分かれるアニメーションを再生" disabled>
+          <span class="proof-icon" aria-hidden="true">
+            <img src="../images/olym.svg?2026.12.05" width="40" height="40" alt="">
+            <span>83</span>
+          </span>
+        </button>
         <span id="upper-title"><a id="page-title" href="../index.html"><span>東京2020オリンピック・</span><span>エンブレム・パズル</span></a></span>
         <span id="title-level"><span class="mode-name">ノーマルモード（レベル12）</span><span class="mode-short">Lv. 12</span></span>
       </div>

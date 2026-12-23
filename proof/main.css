@@ -336,7 +336,7 @@ figcaption {
   margin-right: 0.35em;
 }
 
-button,
+.controls button,
 select {
   height: 2.4rem;
   font:
@@ -351,12 +351,12 @@ select {
   border-radius: 5px;
 }
 
-button {
+.controls button {
   width: 2.55rem;
   padding: 0;
 }
 
-button[aria-pressed='true'] {
+.controls button[aria-pressed='true'] {
   color: #ffffff;
   background: var(--navy);
   border-color: var(--navy);
@@ -366,7 +366,7 @@ select {
   padding: 0 0.7rem;
 }
 
-button:active,
+.controls button:active,
 select:active {
   transform: translateY(1px);
 }
@@ -657,7 +657,7 @@ footer {
     font-size: 0.86rem;
   }
 
-  button {
+  .controls button {
     width: min(10.6vw, 2.8rem);
     height: 2.55rem;
   }
@@ -774,7 +774,8 @@ footer {
     margin-left: 1em;
   }
 
-  .proof-icon {
+  #proof-icon,
+  .author-move {
     display: none;
   }
 
