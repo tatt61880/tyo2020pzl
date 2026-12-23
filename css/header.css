@@ -70,3 +70,19 @@ html {
   color: #456581;
   white-space: nowrap;
 }
+
+.author-move {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.author-move canvas {
+  display: block;
+  width: 640px;
+  height: 640px;
+  transform-origin: 0 0;
+}
