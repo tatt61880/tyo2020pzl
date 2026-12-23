@@ -56,8 +56,8 @@ h6 {
 }
 
 h1 {
-  justify-self: start;
   padding: 0;
+  container-type: inline-size;
   font-size: 1.25rem;
   font-weight: bold;
   line-height: 1.14;
@@ -69,8 +69,13 @@ h1 {
   flex-wrap: wrap;
   align-content: center;
   align-items: center;
+  width: fit-content;
   min-height: 40px;
+
+  /* アイコンとレベル表示の間に題名を収め、文字を拡大したときは折り返せるようにする。 */
+  font-size: clamp(0.85rem, 4.9cqi, 1em);
   color: inherit;
+  letter-spacing: clamp(-0.08em, 4.7cqi - 1em, 0px);
   text-decoration: none;
 }
 
@@ -84,7 +89,7 @@ h1 span {
 
 #title-level {
   justify-self: end;
-  font-size: 1rem;
+  font-size: clamp(0.85rem, 3.2vw, 1rem);
   color: #456581;
   white-space: nowrap;
 }
