@@ -12,13 +12,6 @@
   <link rel="icon" type="image/png" href="./images/olym6.png?2026.12.05">
   <link rel="apple-touch-icon" sizes="100x100" href="./images/apple-touch-icon.png?2026.01.01">
 
-  <script>
-    // 初回描画前に、iOSのホーム画面からWebアプリとして起動したかを判定する。
-    if (navigator.standalone === true) {
-      document.documentElement.classList.add('ios-standalone');
-    }
-  </script>
-  <link rel="stylesheet" href="./css/ios-status-bar.css" media="screen">
   <link rel="stylesheet" href="./css/main.css">
   <link rel="stylesheet" href="./css/header.css">
   <link rel="stylesheet" href="./css/profile.css">
@@ -31,7 +24,6 @@
 </head>
 
 <body>
-  <div class="ios-status-bar" aria-hidden="true"></div>
   <div id="contents">
     <header class="page-header">
       <button type="button" id="emblem-icon" aria-label="45枚のピースが集まるアニメーションを再生" disabled>
