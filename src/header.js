@@ -9,14 +9,18 @@
   }).observe(header);
 
   // 証明ページから本編へ移動するリンクは、スクロール後もそのまま使う。
-  if (title.hasAttribute('href')) return;
+  const linksToGame = title.hasAttribute('href');
 
-  function updateTitleLink() {
-    title.toggleAttribute('href', window.scrollY > 0);
+  function updateHeader() {
+    const scrolled = window.scrollY > 0;
+    header.classList.toggle('is-scrolled', scrolled);
+    if (!linksToGame) title.toggleAttribute('href', scrolled);
   }
-  updateTitleLink();
-  window.addEventListener('scroll', updateTitleLink);
-  window.addEventListener('pageshow', updateTitleLink);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader);
+  window.addEventListener('pageshow', updateHeader);
+
+  if (linksToGame) return;
   title.addEventListener('click', (event) => {
     if (!title.hasAttribute('href') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
