@@ -87,6 +87,13 @@
   object-fit: contain;
 }
 
+@media (forced-colors: active) {
+  .profile-links img {
+    forced-color-adjust: none;
+    background-color: #ffffff;
+  }
+}
+
 /* 本文では前後の括弧が行末・行頭に残らないよう、リンクをインラインのままにする。 */
 a[rel~='external'] {
   white-space: nowrap;
