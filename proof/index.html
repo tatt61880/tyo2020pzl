@@ -23,14 +23,10 @@
   <main>
     <article id="top">
       <div class="page-header">
-        <button type="button" id="proof-icon" aria-label="83手が赤の63手と緑の20手に分かれるアニメーションを再生" disabled>
-          <span class="proof-icon" aria-hidden="true">
-            <img src="../images/olym.svg?2026.12.05" width="40" height="40" alt="">
-            <span>83</span>
-          </span>
-        </button>
-        <span id="upper-title"><a id="page-title"
-            href="../index.html"><span>東京2020オリンピック・</span><span>エンブレム・パズル</span></a></span>
+        <a class="puzzle-link" href="../index.html">
+          <img src="../images/apple-touch-icon.png?2026.01.01" width="40" height="40" alt="エンブレムパズルの本編に戻る">
+        </a>
+        <span id="upper-title"><a id="page-title"><span>東京2020オリンピック・</span><span>エンブレム・パズル</span></a></span>
         <span id="title-level"><span class="mode-name">ノーマルモード（レベル12）</span><span class="mode-short">Lv.
             12</span></span>
       </div>
@@ -48,9 +44,18 @@
         <p><strong><img class="move-point" src="../images/red-move-point.svg?2026.12.05"
               alt="">赤は最低63手</strong>、<strong><img class="move-point" src="../images/green-move-point.svg?2026.12.05"
               alt="">緑は最低20手</strong>が必要です。同時に達成できるので、最短は<strong>83手</strong>です。</p>
-        <p><a class="replay"
+        <p class="proof-actions">
+          <button type="button" class="play-animation" id="proof-icon" disabled>
+            <span class="proof-icon" aria-hidden="true">
+              <img src="../images/olym.svg?2026.12.05" width="40" height="40" alt="">
+              <span>83</span>
+            </span>
+            83手の内訳を再生
+          </button>
+          <a class="replay"
             href="../index.html?level=12&amp;s=EHGDBFC60H37C79C420165666F6C6F0F801GD80BEAA77CFC9C9EFEDGFFFCECD891J1H1H191AFHIAFB01"
-            target="_blank" rel="noopener noreferrer">83手の解をパズルで開く</a></p>
+            target="_blank" rel="noopener noreferrer">83手の解をパズルで開く</a>
+        </p>
         <p>83手で解けることは、手順を再生すれば分かります。では、82手以下では解けないことを、どうすれば示せるでしょうか。</p>
         <p>
           盤面に12本の線を引くと、緑の操作は「白いピースがどの線に乗るか」を変え、赤の操作は「線が交わる順序」を変えることが分かります。この二つの変化を別々に数えます。鍵は、<strong>同じ緑の1手を複数の表で同時に見る</strong>ことです。

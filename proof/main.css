@@ -50,6 +50,13 @@ article {
   margin-inline: calc(10px - var(--gutter));
 }
 
+.proof-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: center;
+}
+
 .proof-icon {
   display: grid;
   place-items: center;
@@ -780,6 +787,7 @@ footer {
     margin-left: 1em;
   }
 
+  .puzzle-link,
   #proof-icon,
   .author-move {
     display: none;

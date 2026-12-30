@@ -27,6 +27,7 @@ html {
   border-top: 1px solid white;
 }
 
+.puzzle-link,
 .page-header button {
   padding: 0;
   appearance: none;
@@ -64,6 +65,7 @@ html {
   text-decoration: none;
 }
 
+.puzzle-link:focus-visible,
 .page-header button:focus-visible,
 #page-title:focus-visible {
   outline-offset: -2px;
@@ -79,6 +81,28 @@ html {
   font-size: clamp(0.85em, 3.2vw, 1em);
   color: #456581;
   white-space: nowrap;
+}
+
+.play-animation {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  padding: 3px 0.75em 3px 0.5em;
+  font: inherit;
+  vertical-align: middle;
+  color: #163b60;
+  cursor: pointer;
+  background: white;
+  border: 1px solid #657d93;
+  border-radius: 4px;
+}
+
+.play-animation:hover {
+  background: #edf4fb;
+}
+
+.play-animation:disabled {
+  display: none;
 }
 
 .author-move {
