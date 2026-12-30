@@ -38,7 +38,7 @@
 @media (width > 42em) {
   .profile-icon {
     grid-row: span 2;
-    width: 100px;
+    width: 96px;
   }
 
   .profile-links {
