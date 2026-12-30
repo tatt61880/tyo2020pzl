@@ -56,3 +56,4 @@
 
 リポジトリ直下で `python -m http.server 8000 --bind 127.0.0.1` を実行し、ブラウザで <http://127.0.0.1:8000/> を開きます。
 Node.jsとnpmを使い、`npm ci` の後に `npm run lint` を実行すると、HTMLの検査とJavaScript・CSSの検査および自動整形ができます。
+`npm run lint:check` はファイルを書き換えずに検査します。GitHub Pages には、整形チェックを含む検査に合格したコミットだけを公開します。
