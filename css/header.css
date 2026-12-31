@@ -10,6 +10,7 @@ html {
   z-index: 1;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-auto-flow: column;
   gap: 6px;
   align-items: center;
   padding: 1px 10px 1px 1px;
@@ -58,8 +59,8 @@ html {
   width: fit-content;
   min-height: 40px;
 
-  /* アイコンとレベル表示の間に題名を収め、文字を拡大したときは折り返せるようにする。 */
-  font-size: clamp(0.68em, 4.9cqi, 1em);
+  /* アイコンとレベル・日付表示の間に題名を収め、文字を拡大したときは折り返せるようにする。 */
+  font-size: clamp(0.8em, 4.9cqi, 1em);
   color: inherit;
   letter-spacing: clamp(-0.08em, 4.7cqi - 1em, 0px);
   text-decoration: none;
@@ -81,6 +82,54 @@ html {
   font-size: clamp(0.85em, 3.2vw, 1em);
   color: #456581;
   white-space: nowrap;
+}
+
+#version-info {
+  margin: 0;
+  font-size: 0.9em;
+  font-weight: normal;
+  line-height: 1.4;
+  color: #163b60;
+  white-space: nowrap;
+}
+
+.version-info {
+  display: inline-block;
+  padding: 7px 0;
+  margin: -7px 0;
+  font-size: inherit;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.version-tooltip {
+  position: absolute;
+  top: 100%;
+  z-index: 2;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 8px);
+  padding: 6px 10px;
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: white;
+  text-align: center;
+  pointer-events: none;
+  background-color: #333366;
+  border-radius: 7px;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 20%);
+}
+
+.version-tooltip::before {
+  position: absolute;
+  bottom: 100%;
+  left: var(--arrow-left);
+  content: '';
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom-color: #333366;
+  transform: translateX(-50%);
 }
 
 .play-animation {

@@ -782,6 +782,8 @@ footer {
   }
 
   .puzzle-link,
+  #version-info,
+  .version-tooltip,
   #proof-icon,
   .author-move {
     display: none;

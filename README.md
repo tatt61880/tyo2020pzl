@@ -54,6 +54,8 @@
 関連ページは [proof/](proof/)、[olympic/](olympic/)、[paralympic/](paralympic/) に分かれています。両エンブレムの拡張ページは、[スタイルシート](css/emblem.css) と [増減ボタンの処理](src/emblem-step-button.js) を共有します。
 本編と両拡張ページの[作者アイコンの演出](src/author.js)は、プレイ中の盤面や手数に影響しません。
 
+公開版のヘッダーには、配信用のHTMLを生成した日付を日本時間で表示します。日付にマウスを合わせるかタップすると、時刻も確認できます。ローカル版は `LOCAL` と表示します。
+
 リポジトリ直下で `python -m http.server 8000 --bind 127.0.0.1` を実行し、ブラウザで <http://127.0.0.1:8000/> を開きます。
 Node.jsとnpmを使い、`npm ci` の後に `npm run lint` を実行すると、HTMLの検査とJavaScript・CSSの検査および自動整形ができます。
 `npm run lint:check` はファイルを書き換えずに検査します。GitHub Pages には、整形チェックを含む検査に合格したコミットだけを公開します。
