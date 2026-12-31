@@ -23,7 +23,8 @@
     "format:check": "npm run prettier:files -- --check",
     "prettier:files": "prettier eslint.config.js \"*/*.{js,css}\" \".github/scripts/*.mjs\"",
     "stylelint": "npm run stylelint:files -- --fix",
-    "stylelint:files": "stylelint \"*/*.css\""
+    "stylelint:files": "stylelint \"*/*.css\"",
+    "test": "node --test \".github/scripts/*.test.mjs\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
