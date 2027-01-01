@@ -5,6 +5,7 @@ html {
   margin: 0;
   font-family: Meiryo, Arial, Verdana, 'Hiragino Kaku Gothic Pro', Osaka, 'MS PGothic', sans-serif;
   font-size: 14px;
+  background-color: #edf4fb;
 }
 
 p,
@@ -59,13 +60,8 @@ pre {
 
 body {
   max-width: 1000px;
+  padding-bottom: 2px;
   margin: auto;
-  background-color: #edf4fb;
-}
-
-#contents {
-  padding: 0 0 2px;
-  margin: 0;
   background-color: white;
 }
 

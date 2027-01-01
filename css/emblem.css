@@ -83,6 +83,10 @@ canvas {
     grid-template-columns: minmax(0, 1fr) 400px;
     align-items: center;
   }
+
+  .emblem-layout noscript {
+    grid-column: 1 / -1;
+  }
 }
 
 input[type='radio'] {
