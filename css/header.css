@@ -52,10 +52,8 @@ html {
 }
 
 #page-title {
-  display: flex;
-  flex-wrap: wrap;
+  display: block;
   align-content: center;
-  align-items: center;
   width: fit-content;
   min-height: 40px;
 
@@ -72,9 +70,13 @@ html {
   outline-offset: -2px;
 }
 
+/* 折り返した題名も改行なしでコピーできるよう、前後をインラインで並べる。 */
 #page-title span {
+  display: inline-block;
+  max-width: 100%;
   margin: 0;
   font-size: inherit;
+  vertical-align: top;
 }
 
 #title-level {

@@ -299,7 +299,6 @@
       if (params.has('s')) setSectionExpanded('savedata', true);
 
       if (level !== 12) {
-        document.getElementById('title-prefix').hidden = true;
         const titleLevel = document.getElementById('title-level');
         titleLevel.textContent = `Lv. ${level}`;
         titleLevel.hidden = false;
@@ -1602,17 +1601,15 @@
   }
 
   function getPostParams(completion = null) {
-    let title;
-
-    if (level === 12) {
-      title = '「東京2020オリンピック・エンブレム・パズル」';
-    } else if (level === 6) {
-      title = '「東京2020オリンピック・エンブレム・パズル（イージーモード）」';
+    let mode = '';
+    if (level === 6) {
+      mode = '（イージーモード）';
     } else if (level % 2 === 1) {
-      title = `「東京2020オリンピック・エンブレム・パズル（レベル${level}・正${num}角形）」`;
-    } else {
-      title = `「東京2020オリンピック・エンブレム・パズル（${num}角形ベース）」`;
+      mode = `（レベル${level}・正${num}角形）`;
+    } else if (level !== 12) {
+      mode = `（${num}角形ベース）`;
     }
+    const title = `「${document.title}${mode}」`;
 
     const count = completion?.count ?? clickCount;
     const detail = level % 2 === 1 ? '' : `（赤${count.red}, 緑${count.green}）`;

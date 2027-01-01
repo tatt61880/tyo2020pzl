@@ -80,11 +80,6 @@ body > .page-header {
   letter-spacing: clamp(-0.08em, 3.25vw - 1em, 0px);
 }
 
-#page-title:has(#title-prefix[hidden]) {
-  font-size: clamp(0.8em, 4.5vw, 1em);
-  letter-spacing: normal;
-}
-
 #title-level {
   margin-inline-start: auto;
 }
