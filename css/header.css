@@ -8,9 +8,7 @@ html {
   position: sticky;
   top: 0;
   z-index: 1;
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  grid-auto-flow: column;
+  display: flex;
   gap: 6px;
   align-items: center;
   padding: 1px 10px 1px 1px;
@@ -42,9 +40,9 @@ html {
 }
 
 #upper-title {
+  min-width: 0;
   padding: 0;
   margin: 0;
-  container-type: inline-size;
   font-size: 1.25em;
   font-weight: bold;
   line-height: 1.14;
@@ -57,10 +55,10 @@ html {
   width: fit-content;
   min-height: 40px;
 
-  /* アイコンとレベル・日付表示の間に題名を収め、文字を拡大したときは折り返せるようにする。 */
-  font-size: clamp(0.8em, 4.9cqi, 1em);
+  /* アイコンとバージョンの間に題名を収め、文字を拡大したときは折り返せるようにする。 */
+  font-size: clamp(0.8em, 3.5vw, 1em);
   color: inherit;
-  letter-spacing: clamp(-0.08em, 4.7cqi - 1em, 0px);
+  letter-spacing: clamp(-0.08em, 3.25vw - 1em, 0px);
   text-decoration: none;
 }
 
@@ -80,7 +78,7 @@ html {
 }
 
 #title-level {
-  justify-self: end;
+  margin-inline-start: auto;
   font-size: clamp(0.85em, 3.2vw, 1em);
   color: #456581;
   white-space: nowrap;
