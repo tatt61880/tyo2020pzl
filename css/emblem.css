@@ -5,6 +5,10 @@
   font-size: 14px;
 }
 
+.profile * {
+  font-size: inherit;
+}
+
 p,
 pre,
 table,
