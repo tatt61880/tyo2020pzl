@@ -299,6 +299,7 @@
       if (params.has('s')) setSectionExpanded('savedata', true);
 
       if (level !== 12) {
+        document.getElementById('title-prefix').hidden = true;
         const titleLevel = document.getElementById('title-level');
         titleLevel.textContent = `Lv. ${level}`;
         titleLevel.hidden = false;

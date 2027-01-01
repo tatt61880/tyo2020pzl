@@ -65,6 +65,30 @@ body {
   background-color: white;
 }
 
+/* 題名とバージョンを並べ、レベルだけを右端に寄せる。 */
+body > .page-header {
+  display: flex;
+}
+
+.page-header #upper-title {
+  min-width: 0;
+  container-type: normal;
+}
+
+.page-header #page-title {
+  font-size: clamp(0.8em, 3.5vw, 1em);
+  letter-spacing: clamp(-0.08em, 3.25vw - 1em, 0px);
+}
+
+#page-title:has(#title-prefix[hidden]) {
+  font-size: clamp(0.8em, 4.5vw, 1em);
+  letter-spacing: normal;
+}
+
+#title-level {
+  margin-inline-start: auto;
+}
+
 .centered,
 #random {
   text-align: center;
