@@ -432,18 +432,6 @@ select:active {
   font-size: 25px;
 }
 
-summary {
-  font-weight: 600;
-  color: var(--navy);
-  cursor: pointer;
-}
-
-details {
-  padding: 0.3rem 0.8rem;
-  font-size: 0.9rem;
-  border-left: 3px solid var(--border);
-}
-
 .x {
   color: var(--x);
 }
@@ -933,8 +921,7 @@ footer {
     display: none;
   }
 
-  #s8 .diff,
-  details:not([open]) {
+  #s8 .diff {
     display: none;
   }
 
